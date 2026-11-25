@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+# Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.jks
+*.keystore
+# LaTeX
+*.aux
+*.log
+*.out
