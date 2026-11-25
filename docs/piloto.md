@@ -40,5 +40,6 @@ Todas con 198,8 a 198,9 Hz, 0 muestras perdidas y 0 toques.
 Observaciones:
 - Parlante: la primera ventana no tiene tono (0,0054). Hay que esperar a que suene antes de grabar.
 - Celular vibrando: no vibró de forma continua. Los 49,6 Hz pueden ser un alias: 198,83 - 49,6 = 149,2 Hz también se vería así. Por confirmar.
-- Bolsillo: entre los segundos 18 y 26 casi no hay movimiento; el inicio (0 a 4 s) también es bajo. Sin toques fantasma. Proximidad = 0 (tapado), frente a 8 en las demás.
-- Mano sin tocar r01: movimiento fuerte en los primeros 8 s y otro cerca del segundo 15. Por revisar.
+- Bolsillo: entre los segundos 18 y 26 casi no hay movimiento, porque quien grababa se detuvo a tomar agua; el inicio (0 a 4 s) también es bajo. Sin toques fantasma. Proximidad = 0 (tapado), frente a 8 en las demás.
+- Mano sin tocar r01: descartada por error de procedimiento (se levantó de golpe y con el cable conectado).
+- Las grabaciones descartadas no se borran: quedan anotadas con su motivo en `data/descartadas.csv`.
