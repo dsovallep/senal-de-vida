@@ -1,5 +1,6 @@
 """Load the trials recorded by the app and put every sensor on the same clock."""
 
+import csv
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,6 +32,23 @@ def load_trial(folder):
     touches["t"] = (touches["event_ns"] + offset - t0) / 1e9
     touches["arrival_t"] = (touches["arrival_ns"] + offset - t0) / 1e9
     return Trial(meta, acc, touches)
+
+
+def trial_status(folder, notes_csv):
+    """"buena", "parcial", "descartada" or "sin revisar".
+
+    The app saves its verdict in review.json. The notes file holds problems noticed later (or
+    recorded before the app could ask), so it wins.
+    """
+    folder = Path(folder)
+    with open(notes_csv, newline="") as f:
+        for row in csv.DictReader(f):
+            if row["id"] == folder.name:
+                return row["estado"]
+    review = folder / "review.json"
+    if not review.exists():
+        return "sin revisar"
+    return {"good": "buena", "discarded": "descartada"}[json.loads(review.read_text())["verdict"]]
 
 
 def timing_report(trial):

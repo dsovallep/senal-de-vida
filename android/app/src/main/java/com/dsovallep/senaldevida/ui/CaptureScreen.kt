@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,6 +22,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -37,10 +40,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dsovallep.senaldevida.capture.DiscardReason
 import com.dsovallep.senaldevida.capture.Phase
 import com.dsovallep.senaldevida.capture.Scenario
+import com.dsovallep.senaldevida.capture.Verdict
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
@@ -64,11 +70,19 @@ fun CaptureScreen(controller: CaptureController) {
                         onScenario = { scenario = it },
                         onStart = { scope.launch { controller.run(phase, scenario) } },
                     )
-                    is CaptureState.Countdown -> BigText("${state.secondsLeft}", scenario.label)
-                    is CaptureState.Recording ->
+                    is CaptureState.Countdown -> WithBanner(phase, scenario) {
+                        BigText("${state.secondsLeft}", scenario.instruction) {
+                            OutlinedButton(onClick = controller::cancelCountdown) { Text("Cancelar") }
+                        }
+                    }
+                    is CaptureState.Recording -> WithBanner(phase, scenario) {
                         if (scenario.showTargets) Targets(state.secondsLeft)
                         else BigText("Grabando", "${state.secondsLeft} s")
-                    CaptureState.Saving -> BigText("Guardando", "")
+                    }
+                    CaptureState.Saving -> WithBanner(phase, scenario) { BigText("Guardando", "") }
+                    is CaptureState.Review -> WithBanner(phase, scenario) {
+                        ReviewForm(state.summary, controller.message, controller::review)
+                    }
                 }
             }
         }
@@ -96,30 +110,93 @@ private fun Setup(
             }
         }
         Scenario.entries.forEach { s ->
-            Row(
-                Modifier.fillMaxWidth().selectable(selected = s == scenario, onClick = { onScenario(s) }),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = s == scenario, onClick = null, modifier = Modifier.padding(8.dp))
-                Text(s.label + if (s.manipulated) " (sí)" else " (no)")
-            }
+            Choice(s.label + if (s.manipulated) " (sí)" else " (no)", s == scenario) { onScenario(s) }
         }
         Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-            Text("Grabar repetición $rep (${CaptureController.DURATION_S} s)")
+            Text("Grabar «${scenario.label}», repetición $rep")
         }
         if (message.isNotEmpty()) Text(message, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
+/** Keeps the current scenario in sight, so a wrong choice is noticed in time. */
 @Composable
-private fun BigText(title: String, subtitle: String) {
+private fun WithBanner(phase: Phase, scenario: Scenario, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(if (scenario.manipulated) Color(0xFF1B5E20) else Color(0xFF8C3A00))
+                .padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(scenario.label, fontSize = 26.sp, color = Color.White, textAlign = TextAlign.Center)
+            Text(
+                "${phase.label} · manipulación: ${if (scenario.manipulated) "SÍ" else "NO"}",
+                color = Color.White,
+            )
+        }
+        Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+    }
+}
+
+/**
+ * Choosing and confirming are separate steps: a tap still aimed at a circle when the recording
+ * ends must not save a verdict by accident.
+ */
+@Composable
+private fun ReviewForm(summary: String, error: String, onConfirm: (Verdict) -> Unit) {
+    var selected by remember { mutableStateOf<Verdict?>(null) }
+    var note by remember { mutableStateOf("") }
+    val other = Verdict.Discarded(DiscardReason.OTHER)
+    val verdict = if (selected == other) other.copy(note = note) else selected
+
+    Column(
+        Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(summary, style = MaterialTheme.typography.bodyMedium)
+        Choice("Salió bien", selected == Verdict.Good) { selected = Verdict.Good }
+        Text("Descartar, por un error al grabar:", Modifier.padding(top = 8.dp))
+        DiscardReason.entries.forEach { reason ->
+            val option = Verdict.Discarded(reason)
+            Choice(reason.label, selected == option) { selected = option }
+        }
+        if (selected == other) {
+            OutlinedTextField(
+                note, { note = it }, Modifier.fillMaxWidth(), label = { Text("¿Qué pasó?") },
+            )
+        }
+        Button(
+            onClick = { verdict?.let(onConfirm) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = verdict?.isComplete == true,
+        ) { Text("Confirmar") }
+        if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
+    }
+}
+
+@Composable
+private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().selectable(selected = selected, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(8.dp))
+        Text(label)
+    }
+}
+
+@Composable
+private fun BigText(title: String, subtitle: String, extra: @Composable () -> Unit = {}) {
     Column(
         Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(title, fontSize = 56.sp)
-        Text(subtitle, fontSize = 20.sp)
+        Text(subtitle, Modifier.padding(16.dp), fontSize = 20.sp, textAlign = TextAlign.Center)
+        extra()
     }
 }
 

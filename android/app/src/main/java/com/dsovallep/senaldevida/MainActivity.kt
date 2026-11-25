@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        controller.abort()
+        controller.onBackground()
         super.onStop()
     }
 }

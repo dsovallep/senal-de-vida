@@ -8,7 +8,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** One trial is one folder: acc.csv, touch.csv, prox.csv and meta.json. */
+/** One trial is one folder: acc.csv, touch.csv, prox.csv, meta.json and, once judged, review.json. */
 class TrialWriter(private val root: File) {
 
     fun nextRep(phase: Phase, scenario: Scenario): Int {
@@ -66,5 +66,22 @@ class TrialWriter(private val root: File) {
         File(tmp, "meta.json").writeText(meta.toString(2))
         check(tmp.renameTo(File(root, id))) { "Could not save $id" }
         return id to stats
+    }
+
+    /** Saves the verdict next to the recording. A discarded trial keeps all its data. */
+    fun writeReview(trialId: String, verdict: Verdict) {
+        require(verdict.isComplete) { "The reason needs a note" }
+        val folder = File(root, trialId)
+        check(folder.isDirectory) { "Unknown trial $trialId" }
+        val json = JSONObject().put("reviewed_at", LocalDateTime.now().toString())
+        when (verdict) {
+            Verdict.Good -> json.put("verdict", "good")
+            is Verdict.Discarded -> json.put("verdict", "discarded")
+                .put("reason", verdict.reason.id)
+                .put("note", verdict.note.trim())
+        }
+        val tmp = File(folder, ".review.json.tmp")
+        tmp.writeText(json.toString(2))
+        check(tmp.renameTo(File(folder, "review.json"))) { "Could not save the review of $trialId" }
     }
 }

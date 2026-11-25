@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-11-25 (inicio del día). Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
+Última actualización: 2026-11-25. Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
 
 Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al terminar cada parte, actualizar la tabla y el estado.
 
@@ -29,8 +29,8 @@ En cada sesión, unos 30 minutos son para explicar el concepto del día desde ce
 
 ## Trabajo del miércoles 25
 
-1. App: al terminar cada grabación, botón "Salió bien / Descartar" con motivo, guardado junto a la grabación.
-2. App: mostrar con claridad qué escenario se está grabando, durante la cuenta regresiva y la grabación (la confusión de escenario causó un descarte).
+1. **Hecho.** App: al terminar cada grabación, botón "Salió bien / Descartar" con motivo, guardado junto a la grabación (`review.json`; se elige y luego se confirma, para que un toque tardío no guarde nada por error).
+2. **Hecho.** App: franja con el escenario (verde = sí, naranja = no), instrucción y botón Cancelar en la cuenta regresiva (la confusión de escenario causó un descarte).
 3. Gráficas del piloto: señal con los toques marcados, promedio sincronizado con el toque, curva de desfase con control, espectros por escenario.
 4. Guía paso a paso para la campaña de diseño (`docs/protocolo.md`).
 5. Explicar con esas gráficas: muestreo, energía y frecuencia.
@@ -39,7 +39,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 ## Estado actual
 
-- App de captura (`android/`) instalada en el A14. 4 pruebas JUnit y 4 de pytest pasan.
+- App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 6 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
 - Todavía no hay detector: la app solo graba.

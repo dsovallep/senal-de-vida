@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from trials import load_trial, timing_report
+from trials import load_trial, timing_report, trial_status
 
 T0 = 1_683_366_833_969_069  # realistic size: more than 19 days in nanoseconds
 OFFSET = 900_000_000_000_000
@@ -48,3 +48,24 @@ def test_a_recording_that_is_too_short_is_rejected(folder):
     p.write_text("\n".join(p.read_text().splitlines()[:2]) + "\n")
     with pytest.raises(ValueError, match="not enough"):
         load_trial(folder)
+
+
+@pytest.fixture
+def notes(tmp_path_factory):
+    p = tmp_path_factory.mktemp("notes") / "descartadas.csv"
+    p.write_text("id,estado,motivo\n")
+    return p
+
+
+def test_status_comes_from_the_app(folder, notes):
+    assert trial_status(folder, notes) == "sin revisar"
+    (folder / "review.json").write_text('{"verdict": "good"}')
+    assert trial_status(folder, notes) == "buena"
+    (folder / "review.json").write_text('{"verdict": "discarded", "reason": "cable", "note": ""}')
+    assert trial_status(folder, notes) == "descartada"
+
+
+def test_a_later_note_wins_over_the_app(folder, notes):
+    (folder / "review.json").write_text('{"verdict": "good"}')
+    notes.write_text(f'id,estado,motivo\n{folder.name},parcial,"Se detuvo, casi al final"\n')
+    assert trial_status(folder, notes) == "parcial"
