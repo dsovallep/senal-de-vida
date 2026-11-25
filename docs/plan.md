@@ -31,7 +31,7 @@ En cada sesión, unos 30 minutos son para explicar el concepto del día desde ce
 
 1. **Hecho.** App: al terminar cada grabación, botón "Salió bien / Descartar" con motivo, guardado junto a la grabación (`review.json`; se elige y luego se confirma, para que un toque tardío no guarde nada por error).
 2. **Hecho.** App: franja con el escenario (verde = sí, naranja = no), instrucción y botón Cancelar en la cuenta regresiva (la confusión de escenario causó un descarte).
-3. Gráficas del piloto: señal con los toques marcados, promedio sincronizado con el toque, curva de desfase con control, espectros por escenario.
+3. **Hecho** (`docs/figuras/piloto`, resultados en `docs/piloto.md`). Gráficas del piloto: señal con los toques marcados, promedio sincronizado con el toque, curva de desfase con control, espectros por escenario.
 4. Guía paso a paso para la campaña de diseño (`docs/protocolo.md`).
 5. Explicar con esas gráficas: muestreo, energía y frecuencia.
 
@@ -39,7 +39,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 ## Estado actual
 
-- App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 6 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
+- App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 20 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
 - Todavía no hay detector: la app solo graba.
@@ -51,6 +51,8 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - Correlación en tres niveles: promedio sincronizado con el toque, curva de desfase, información mutua sobre la tabla 2x2 como fracción de H(T). Siempre con control de toques desplazados.
 - Movimiento: restar el promedio de cada eje por ventana y sumar la potencia de los tres ejes (no magnitud menos g, que casi no ve el movimiento horizontal).
 - Ventanas de 2 s. Impulso: pico en ±100 ms dividido por la mediana de los 500 ms previos. El pico llega 10 a 20 ms antes de la hora del toque.
+- Potencia y espectro: con las muestras tal como llegan, sin pasarlas a una rejilla uniforme (la interpolación borraba vibraciones rápidas).
+- Curva de desfase: pasos de 10 ms, hasta 1 s; el control es el máximo de la curva con toques desplazados 1000 veces.
 - Reglas: R1 toques que coinciden = confirmado; R2 energía alta y frecuencia baja = probable; R3 energía alta y frecuencia alta = vibración, no; R4 energía baja = no.
 - Umbrales: se eligen con los datos de diseño por exactitud balanceada. El piloto no fija umbrales. Se separan los datos por grabación, no por ventana.
 - Resultados con intervalo de confianza de Wilson, por grabación y por escenario.
@@ -60,7 +62,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 ## Pendientes que no hay que olvidar
 
-- Celular vibrando: que vibre los 30 s. Los 49,6 Hz medidos pueden ser un alias de 149,2 Hz.
+- Celular vibrando: que vibre los 30 s. Los 50,0 Hz medidos pueden ser un alias de 148,8 Hz.
 - Parlante: iniciar el tono antes de grabar.
 - Verificar la referencia de Mathie et al. (2004), que se citó de memoria.
 - Corregir en el artículo lo que la propuesta tenía mal: fórmula del movimiento, máximo de la información mutua y elección del umbral por aciertos.
