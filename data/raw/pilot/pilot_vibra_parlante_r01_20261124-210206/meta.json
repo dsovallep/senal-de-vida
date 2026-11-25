@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "pilot_vibra_parlante_r01_20261124-210206",
+  "phase": "pilot",
+  "scenario": "vibra_parlante",
+  "manipulated": false,
+  "rep": 1,
+  "saved_at": "2026-11-24T21:02:06.219005",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5985,
+  "dropped": 0,
+  "mean_hz": 198.83351233814264,
+  "max_gap_ms": 5.065824,
+  "clock_offset_start_ns": 3515005499842173,
+  "clock_offset_end_ns": 3515005499841788
+}

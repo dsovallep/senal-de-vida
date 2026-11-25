@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "pilot_quieto_mesa_r01_20261124-204028",
+  "phase": "pilot",
+  "scenario": "quieto_mesa",
+  "manipulated": false,
+  "rep": 1,
+  "saved_at": "2026-11-24T20:40:28.018512",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5987,
+  "dropped": 0,
+  "mean_hz": 198.82467280478087,
+  "max_gap_ms": 5.248931,
+  "clock_offset_start_ns": 3515005499841096,
+  "clock_offset_end_ns": 3515005499843442
+}

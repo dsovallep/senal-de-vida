@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "pilot_mano_sin_toques_r01_20261124-205505",
+  "phase": "pilot",
+  "scenario": "mano_sin_toques",
+  "manipulated": true,
+  "rep": 1,
+  "saved_at": "2026-11-24T20:55:05.821905",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5987,
+  "dropped": 0,
+  "mean_hz": 198.81086921407314,
+  "max_gap_ms": 5.092462,
+  "clock_offset_start_ns": 3515005499842096,
+  "clock_offset_end_ns": 3515005499842019
+}

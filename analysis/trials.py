@@ -1,0 +1,63 @@
+"""Load the trials recorded by the app and put every sensor on the same clock."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+@dataclass
+class Trial:
+    meta: dict
+    acc: pd.DataFrame      # t (s), x, y, z, arrival_t (s)
+    touches: pd.DataFrame  # t (s), action, pointer_id, x, y, pressure, size, arrival_t (s)
+
+
+def load_trial(folder):
+    folder = Path(folder)
+    meta = json.loads((folder / "meta.json").read_text())
+    acc = pd.read_csv(folder / "acc.csv")
+    touches = pd.read_csv(folder / "touch.csv")
+    if len(acc) < 2:
+        raise ValueError(f"{folder.name}: not enough accelerometer samples")
+
+    # Time zero is the first accelerometer sample. Subtract integers first to keep full precision.
+    t0 = int(acc["sensor_ns"].iloc[0])
+    offset = int(meta["clock_offset_start_ns"])  # moves touch times to the sensor clock
+    acc["t"] = (acc["sensor_ns"] - t0) / 1e9
+    acc["arrival_t"] = (acc["arrival_ns"] - t0) / 1e9
+    touches["t"] = (touches["event_ns"] + offset - t0) / 1e9
+    touches["arrival_t"] = (touches["arrival_ns"] + offset - t0) / 1e9
+    return Trial(meta, acc, touches)
+
+
+def timing_report(trial):
+    """Numbers that tell whether the recording can be trusted. Times in milliseconds."""
+    dt = np.diff(trial.acc["t"]) * 1e3
+    acc_delay = (trial.acc["arrival_t"] - trial.acc["t"]) * 1e3
+    touch_delay = (trial.touches["arrival_t"] - trial.touches["t"]) * 1e3
+    drift = trial.meta["clock_offset_end_ns"] - trial.meta["clock_offset_start_ns"]
+    return {
+        "samples": len(trial.acc),
+        "dropped": trial.meta["dropped"],
+        "mean_hz": 1e3 / dt.mean(),
+        "dt_std_ms": dt.std(),
+        "dt_min_ms": dt.min(),
+        "dt_max_ms": dt.max(),
+        "acc_delay_median_ms": float(np.median(acc_delay)),
+        "acc_delay_min_ms": float(acc_delay.min()),
+        "touches_down": int((trial.touches["action"] == "down").sum()),
+        "touch_delay_median_ms": float(touch_delay.median()) if len(touch_delay) else float("nan"),
+        "clock_drift_ms": drift / 1e6,
+    }
+
+
+if __name__ == "__main__":
+    import sys
+
+    for folder in sys.argv[1:]:
+        print(folder)
+        for key, value in timing_report(load_trial(folder)).items():
+            print(f"  {key:24} {value:.3f}" if isinstance(value, float) else f"  {key:24} {value}")
