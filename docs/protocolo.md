@@ -70,7 +70,7 @@ done
 .venv/bin/python analysis/campaign.py design
 ```
 
-Para la evaluación, cambiar `design` por `eval` en las tres partes. Debe decir "5 buenas" en los 7 escenarios. Si avisa "REVISAR", leer el aviso: solo se descarta si fue un error al grabar (por ejemplo, un toque accidental dentro del bolsillo **no** se descarta: es parte del fenómeno). Subir a GitHub y **no desinstalar la app**.
+Para la evaluación, cambiar todos los `design` por `eval`. Debe decir "5 buenas" en los 7 escenarios. Si avisa "REVISAR", leer el aviso: solo se descarta si fue un error al grabar (por ejemplo, un toque accidental dentro del bolsillo **no** se descarta: es parte del fenómeno). Subir a GitHub y **no desinstalar la app**.
 
 ## Ensayo del jueves 26
 

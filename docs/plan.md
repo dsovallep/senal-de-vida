@@ -9,8 +9,8 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Día | Trabajo | Al terminar debe existir | Estado |
 |---|---|---|---|
 | Mar 24 nov | Repositorio, sensores del A14, app de captura, piloto | App grabando y piloto analizado | Hecho |
-| Mié 25 | Mejoras de la app, gráficas del piloto, guía de grabación (ver abajo) | App lista para la campaña | **Sigue** |
-| Jue 26 | Terminar lo del 25; ensayar las fuentes de vibración; comprobar el alias del celular vibrando | Protocolo probado | |
+| Mié 25 | Mejoras de la app, gráficas del piloto, guía de grabación (ver abajo) | App lista para la campaña | Hecho |
+| Jue 26 | Ensayo al final de `docs/protocolo.md`: fuentes de vibración, alias del celular vibrando, una ronda completa en Piloto | Protocolo probado | **Sigue** |
 | Vie 27 | Control 1: cerrar el piloto y decidir si algo del protocolo cambia | Protocolo fijo | |
 | Sáb 28 | Campaña de diseño | 35 grabaciones (7 escenarios x 5) | |
 | Dom 29 | Características y espectros | Figuras 1 a 3 | |
@@ -33,7 +33,7 @@ En cada sesión, unos 30 minutos son para explicar el concepto del día desde ce
 2. **Hecho.** App: franja con el escenario (verde = sí, naranja = no), instrucción y botón Cancelar en la cuenta regresiva (la confusión de escenario causó un descarte).
 3. **Hecho** (`docs/figuras/piloto`, resultados en `docs/piloto.md`). Gráficas del piloto: señal con los toques marcados, promedio sincronizado con el toque, curva de desfase con control, espectros por escenario.
 4. **Hecho** (borrador hasta el control 1; `analysis/campaign.py` cuenta las grabaciones y avisa errores). Guía paso a paso para la campaña de diseño (`docs/protocolo.md`).
-5. Explicar con esas gráficas: muestreo, energía y frecuencia.
+5. **Hecho** (en la sesión). Explicar con esas gráficas: muestreo, energía y frecuencia.
 
 Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. No desinstalarla: eso las borra.
 
