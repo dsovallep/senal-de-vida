@@ -58,7 +58,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 ## Pendientes que no hay que olvidar
 
-- Celular vibrando: resuelto con un iPhone 16 Pro (62,9 Hz, continuo). Los 50,0 Hz medidos pueden ser un alias de 148,8 Hz.
+- Celular vibrando: resuelto con un iPhone 16 Pro (62,9 Hz, continuo). Saber si es un alias de 135,9 Hz es opcional.
 - Parlante: iniciar el tono antes de grabar.
 - Verificar la referencia de Mathie et al. (2004), que se citó de memoria.
 - Corregir en el artículo lo que la propuesta tenía mal: fórmula del movimiento, máximo de la información mutua y elección del umbral por aciertos.
