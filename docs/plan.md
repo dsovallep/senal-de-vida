@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-11-25. Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
+Última actualización: 2026-12-03 (cronograma rehecho). Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
 
 Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al terminar cada parte, actualizar la tabla y el estado.
 
@@ -10,20 +10,16 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 |---|---|---|---|
 | Mar 24 nov | Repositorio, sensores del A14, app de captura, piloto | App grabando y piloto analizado | Hecho |
 | Mié 25 | Mejoras de la app, gráficas del piloto, guía de grabación (ver abajo) | App lista para la campaña | Hecho |
-| Jue 26 | Ensayo al final de `docs/protocolo.md`: fuentes de vibración, alias del celular vibrando, una ronda completa en Piloto | Protocolo probado | **Sigue** |
-| Vie 27 | Control 1: cerrar el piloto y decidir si algo del protocolo cambia | Protocolo fijo | |
-| Sáb 28 | Campaña de diseño | 35 grabaciones (7 escenarios x 5) | |
-| Dom 29 | Características y espectros | Figuras 1 a 3 | |
-| Lun 30 | Correlación | Figuras 4 a 6 | |
-| Mar 1 dic | Reglas y umbrales. Control 2: congelar | Reglas congeladas, tag `reglas-v1` | |
-| Mié 2 | Detector en Kotlin | Pruebas de igualdad con Python | |
-| Jue 3 | Pantalla en vivo | Demo funcionando | |
-| Vie 4 | Campaña de evaluación (otro día, reglas ya congeladas) | 35 grabaciones y resultados | |
-| Sáb 5 | Artículo: implementación y resultados | Borrador | |
-| Dom 6 | Artículo: conclusiones, referencias, declaración de IA | Artículo completo | |
-| Lun 7 | Diapositivas y video de respaldo de la demo | Presentación | |
-| Mar 8 (festivo) | Ensayo con cronómetro y preguntas | Todo listo | |
+| 26 nov a 2 dic | Sin trabajo en el proyecto | | |
+| **Jue 3 dic** | Ensayo corto (20 min: celular vibrador 30 s seguidos y tonos del parlante, en Piloto) y campaña de diseño | 35 grabaciones de diseño | **Sigue** |
+| Vie 4 | Análisis de diseño: energía, frecuencia, correlación, información mutua, reglas y umbrales. Congelar | Reglas congeladas, tag `reglas-v1` | |
+| Sáb 5 | Campaña de evaluación (otro día, reglas ya congeladas) y resultados | 35 grabaciones y matriz de confusión | |
+| Dom 6 | Artículo: borrador completo | Borrador | |
+| Lun 7 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
+| Mar 8 (festivo) | Video corto de la app grabando; ensayo con cronómetro y preguntas | Todo listo | |
 | Mié 9 | Entrega | | |
+
+Recortes aplicados el 3 de diciembre, por la semana perdida (orden de la lista de abajo): extras, pruebas de esfuerzo, diseño visual y detector en vivo. Las reglas se aplican en Python. Si se confirma que la entrega es el 12, el 10 y 11 se pueden usar para el detector en vivo, y solo con todo lo demás terminado. La comprobación del alias es opcional: si no da el tiempo, se declara como límite.
 
 En cada sesión, unos 30 minutos son para explicar el concepto del día desde cero, con analogías y con las gráficas propias.
 
@@ -42,7 +38,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 27 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
-- Todavía no hay detector: la app solo graba.
+- Todavía no hay detector: la app solo graba. Guía de las gráficas en `docs/guia-graficas.md`.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
 ## Decisiones
