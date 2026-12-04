@@ -57,3 +57,15 @@ Corrección del 25 de noviembre: las potencias y frecuencias de la tabla anterio
 Dos observaciones nuevas:
 - Aliasing medido: en el parlante hay picos en 59,0 y 11,0 Hz, justo donde caerían el doble y el triple del tono (139,9 y 209,8 Hz) al muestrear a 198,8 Hz.
 - En la mesa, tocando, la frecuencia dominante es alta (22 a 96 Hz), como en una vibración. Por eso R1 (toques que coinciden) debe mirarse antes que R3.
+
+## Ensayo del 3 de diciembre
+
+| Grabación | Estado | Potencia por ventana | Frecuencia dominante |
+|---|---|---|---|
+| Celular vibrando r02 (iPhone 16 Pro con app de vibración continua) | Buena | 0,014 a 0,018 en las 15 ventanas | 62,9 Hz en las 15 |
+| Parlante r02 | Descartada (golpe) | | |
+| Parlante r03 (70 Hz) | Buena | 17,5 a 17,8 en las 15 ventanas | 69,9 Hz en las 15 |
+
+- El iPhone vibró los 30 s sin pausas (el celular del piloto se detenía). Solo un cuarto de segundo de los 122 quedó bajo.
+- Es otro vibrador: 62,9 Hz en vez de 50,0 Hz. Los 62,9 Hz también pueden ser un alias (198,8 - 62,9 = 135,9 Hz).
+- Caso difícil: la potencia del iPhone (0,016) es parecida a la de la mano quieta (0,012). La energía sola no los separa; la frecuencia sí (62,9 Hz frente a 6 a 12 Hz).

@@ -25,7 +25,7 @@
 | Escenario | Qué hacer |
 |---|---|
 | Quieto en la mesa | Pantalla hacia arriba. No tocar la mesa ni caminar cerca. |
-| Celular vibrando | Otro celular vibrando **sin pausas**, a 5 cm, sobre la misma mesa. Encenderlo antes de Grabar. |
+| Celular vibrando | iPhone 16 Pro con la app de vibración continua (intensidad máxima, bloqueo automático en Nunca), acostado a 5 cm, sobre la misma mesa. Encenderlo antes de Grabar. Igual en las dos campañas. |
 | Parlante | Celular sobre el parlante. El tono suena **antes** de Grabar. |
 | Mano, tocando | Tocar cada círculo con el índice o el pulgar, a ritmo normal. |
 | Mano, sin tocar | Sostenerlo como si se leyera, sin tocar la pantalla. |

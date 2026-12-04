@@ -11,7 +11,7 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Mar 24 nov | Repositorio, sensores del A14, app de captura, piloto | App grabando y piloto analizado | Hecho |
 | Mié 25 | Mejoras de la app, gráficas del piloto, guía de grabación (ver abajo) | App lista para la campaña | Hecho |
 | 26 nov a 2 dic | Sin trabajo en el proyecto | | |
-| **Jue 3 dic** | Ensayo corto (20 min: celular vibrador 30 s seguidos y tonos del parlante, en Piloto) y campaña de diseño | 35 grabaciones de diseño | **Sigue** |
+| **Jue 3 dic** | Ensayo corto (20 min: celular vibrador 30 s seguidos y tonos del parlante, en Piloto) y campaña de diseño | 35 grabaciones de diseño | Ensayo hecho; **sigue la campaña** |
 | Vie 4 | Análisis de diseño: energía, frecuencia, correlación, información mutua, reglas y umbrales. Congelar | Reglas congeladas, tag `reglas-v1` | |
 | Sáb 5 | Campaña de evaluación (otro día, reglas ya congeladas) y resultados | 35 grabaciones y matriz de confusión | |
 | Dom 6 | Artículo: borrador completo | Borrador | |
@@ -58,7 +58,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 ## Pendientes que no hay que olvidar
 
-- Celular vibrando: que vibre los 30 s. Los 50,0 Hz medidos pueden ser un alias de 148,8 Hz.
+- Celular vibrando: resuelto con un iPhone 16 Pro (62,9 Hz, continuo). Los 50,0 Hz medidos pueden ser un alias de 148,8 Hz.
 - Parlante: iniciar el tono antes de grabar.
 - Verificar la referencia de Mathie et al. (2004), que se citó de memoria.
 - Corregir en el artículo lo que la propuesta tenía mal: fórmula del movimiento, máximo de la información mutua y elección del umbral por aciertos.
