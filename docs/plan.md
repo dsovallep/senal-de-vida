@@ -11,9 +11,9 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Mar 24 nov | Repositorio, sensores del A14, app de captura, piloto | App grabando y piloto analizado | Hecho |
 | Mié 25 | Mejoras de la app, gráficas del piloto, guía de grabación (ver abajo) | App lista para la campaña | Hecho |
 | 26 nov a 2 dic | Sin trabajo en el proyecto | | |
-| **Jue 3 dic** | Ensayo corto (20 min: celular vibrador 30 s seguidos y tonos del parlante, en Piloto) y campaña de diseño | 35 grabaciones de diseño | Ensayo hecho; **sigue la campaña** |
-| Vie 4 | Análisis de diseño: energía, frecuencia, correlación, información mutua, reglas y umbrales. Congelar | Reglas congeladas, tag `reglas-v1` | |
-| Sáb 5 | Campaña de evaluación (otro día, reglas ya congeladas) y resultados | 35 grabaciones y matriz de confusión | |
+| Jue 3 dic | Ensayo corto en Piloto (iPhone y parlante) | Fuentes de vibración probadas | Hecho |
+| **Vie 4** | Campaña de diseño (lista de `docs/protocolo.md`). Después: análisis de diseño, reglas y umbrales | 35 grabaciones; reglas congeladas, tag `reglas-v1` | **Sigue** |
+| Sáb 5 | Entender las reglas (30 min) y campaña de evaluación (otro día, reglas ya congeladas); resultados | 35 grabaciones y matriz de confusión | |
 | Dom 6 | Artículo: borrador completo | Borrador | |
 | Lun 7 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
 | Mar 8 (festivo) | Video corto de la app grabando; ensayo con cronómetro y preguntas | Todo listo | |
