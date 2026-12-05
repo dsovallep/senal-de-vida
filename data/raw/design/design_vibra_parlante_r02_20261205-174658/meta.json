@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "design_vibra_parlante_r02_20261205-174658",
+  "phase": "design",
+  "scenario": "vibra_parlante",
+  "manipulated": false,
+  "rep": 2,
+  "saved_at": "2026-12-05T17:46:58.236897",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5985,
+  "dropped": 0,
+  "mean_hz": 198.85061301111867,
+  "max_gap_ms": 5.065823,
+  "clock_offset_start_ns": 4189840660639651,
+  "clock_offset_end_ns": 4189840660639881
+}

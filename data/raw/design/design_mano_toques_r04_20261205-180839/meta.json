@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "design_mano_toques_r04_20261205-180839",
+  "phase": "design",
+  "scenario": "mano_toques",
+  "manipulated": true,
+  "rep": 4,
+  "saved_at": "2026-12-05T18:08:39.292009",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5979,
+  "dropped": 0,
+  "mean_hz": 198.84767207228435,
+  "max_gap_ms": 5.035307,
+  "clock_offset_start_ns": 4189840660638420,
+  "clock_offset_end_ns": 4189840660642804
+}

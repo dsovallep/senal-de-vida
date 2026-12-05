@@ -11,6 +11,7 @@ from trials import load_trial, timing_report, trial_status
 
 ROOT = Path(__file__).parents[1]
 NOTES = ROOT / "data/descartadas.csv"
+CORRECTIONS = ROOT / "data/correcciones.csv"
 REPETITIONS = 5
 WITH_TOUCHES = {"mano_toques", "mesa_toques"}
 SCENARIOS = ["quieto_mesa", "vibra_celular", "vibra_parlante", "mano_toques", "mano_sin_toques",
@@ -40,7 +41,7 @@ def warnings(trial):
 def main(phase):
     status_count = Counter()
     for folder in sorted((ROOT / "data/raw" / phase).glob(f"{phase}_*")):
-        trial = load_trial(folder)
+        trial = load_trial(folder, CORRECTIONS)
         status = trial_status(folder, NOTES)
         status_count[trial.meta["scenario"], status] += 1
         notes = [] if status == "descartada" else warnings(trial)

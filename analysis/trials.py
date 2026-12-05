@@ -16,9 +16,12 @@ class Trial:
     touches: pd.DataFrame  # t (s), action, pointer_id, x, y, pressure, size, arrival_t (s)
 
 
-def load_trial(folder):
+def load_trial(folder, corrections_csv=None):
+    """Read one trial. [corrections_csv] fixes trials saved under the wrong scenario name."""
     folder = Path(folder)
     meta = json.loads((folder / "meta.json").read_text())
+    if corrections_csv is not None:
+        meta["scenario"] = corrected_scenario(folder.name, meta["scenario"], corrections_csv)
     acc = pd.read_csv(folder / "acc.csv")
     touches = pd.read_csv(folder / "touch.csv")
     if len(acc) < 2:
@@ -32,6 +35,21 @@ def load_trial(folder):
     touches["t"] = (touches["event_ns"] + offset - t0) / 1e9
     touches["arrival_t"] = (touches["arrival_ns"] + offset - t0) / 1e9
     return Trial(meta, acc, touches)
+
+
+def corrected_scenario(trial_id, scenario, corrections_csv):
+    """The scenario actually recorded. The app's name is kept in meta.json; nothing is edited."""
+    with open(corrections_csv, newline="") as f:
+        for row in csv.DictReader(f):
+            if row["id"] == trial_id:
+                return row["escenario"]
+    return scenario
+
+
+def usable_trials(phase_dir, notes_csv, corrections_csv):
+    """Every trial of a phase marked "buena", with corrected scenarios, in time order."""
+    folders = sorted(Path(phase_dir).glob("*_r*_*"), key=lambda f: f.name.rsplit("_", 1)[1])
+    return [load_trial(f, corrections_csv) for f in folders if trial_status(f, notes_csv) == "buena"]
 
 
 def trial_status(folder, notes_csv):

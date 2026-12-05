@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "design_bolsillo_caminando_r01_20261205-173551",
+  "phase": "design",
+  "scenario": "bolsillo_caminando",
+  "manipulated": true,
+  "rep": 1,
+  "saved_at": "2026-12-05T17:35:51.672594",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5988,
+  "dropped": 0,
+  "mean_hz": 198.85909399392216,
+  "max_gap_ms": 5.035309,
+  "clock_offset_start_ns": 4189840660641150,
+  "clock_offset_end_ns": 4189840660639382
+}

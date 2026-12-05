@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "design_vibra_celular_r03_20261205-180321",
+  "phase": "design",
+  "scenario": "vibra_celular",
+  "manipulated": false,
+  "rep": 3,
+  "saved_at": "2026-12-05T18:03:21.819464",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5984,
+  "dropped": 0,
+  "mean_hz": 198.86618480593472,
+  "max_gap_ms": 5.07752,
+  "clock_offset_start_ns": 4189840660640381,
+  "clock_offset_end_ns": 4189840660640035
+}

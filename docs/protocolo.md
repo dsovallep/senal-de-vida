@@ -31,53 +31,53 @@ Por eso hay que seguir la lista tal cual, en orden.
 
 ### Ronda 1
 
-1. [ ] **En la mano, tocando.** Sentado: sostén el celular con la mano **derecha** y toca cada círculo azul con el pulgar **derecha**.
-2. [ ] **Sobre un parlante.** Pon a sonar el tono de **60 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
-3. [ ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **derecho** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **normal**, sin parar hasta el pitido.
-4. [ ] **En la mano, sin tocar.** Sentado: sostén el celular con la mano **derecha**, como si leyeras, sin tocar la pantalla.
-5. [ ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
-6. [ ] **En la mesa, tocando.** Celular acostado en la mesa; sentado frente a la mesa, toca cada círculo con el índice **derecha**.
-7. [ ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
+1. [x ] **En la mano, tocando.** Sentado: sostén el celular con la mano **derecha** y toca cada círculo azul con el pulgar **derecha**./aca tenia el codo apoyado en una reposadera de una silla
+2. [x ] **Sobre un parlante.** Pon a sonar el tono de **70 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono. /aca el tono del parlante no era el maximo cuando lo grabe
+3. [x ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **derecho** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **normal**, sin parar hasta el pitido.
+4. [x] **En la mano, sin tocar.** Sentado: sostén el celular con la mano **derecha**, como si leyeras, sin tocar la pantalla.
+5. [x] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
+6. [x ] **En la mesa, tocando.** Celular acostado en la mesa; sentado frente a la mesa, toca cada círculo con el índice **derecha**.
+7. [x ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
 
 ### Ronda 2
 
-8. [ ] **En la mano, sin tocar.** Sentado: sostén el celular con la mano **izquierda**, como si leyeras, sin tocar la pantalla.
-9. [ ] **Sobre un parlante.** Pon a sonar el tono de **65 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
-10. [ ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
-11. [ ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
-12. [ ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **izquierdo** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **normal**, sin parar hasta el pitido.
-13. [ ] **En la mano, tocando.** Sentado: sostén el celular con la mano **izquierda** y toca cada círculo azul con el pulgar **izquierda**.
-14. [ ] **En la mesa, tocando.** Celular acostado en la mesa; sentado frente a la mesa, toca cada círculo con el índice **izquierda**.
+8. [x ] **En la mano, sin tocar.** Sentado: sostén el celular con la mano **izquierda**, como si leyeras, sin tocar la pantalla.
+9. [x ] **Sobre un parlante.** Pon a sonar el tono de **65 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
+10. [x ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
+11. [x ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
+12. [x ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **izquierdo** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **normal**, sin parar hasta el pitido.
+13. [x ] **En la mano, tocando.** Sentado: sostén el celular con la mano **izquierda** y toca cada círculo azul con el pulgar **izquierda**.
+14. [x ] **En la mesa, tocando.** Celular acostado en la mesa; sentado frente a la mesa, toca cada círculo con el índice **izquierda**.
 
 ### Ronda 3
 
-15. [ ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **derecho** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **lento**, sin parar hasta el pitido.
-16. [ ] **Sobre un parlante.** Pon a sonar el tono de **70 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
-17. [ ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
-18. [ ] **En la mano, sin tocar.** De pie: sostén el celular con la mano **derecha**, como si leyeras, sin tocar la pantalla.
-19. [ ] **En la mesa, tocando.** Celular acostado en la mesa; de pie junto a la mesa, toca cada círculo con el índice **derecha**.
-20. [ ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
-21. [ ] **En la mano, tocando.** De pie: sostén el celular con la mano **derecha** y toca cada círculo azul con el pulgar **derecha**.
+15. [x ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **derecho** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **lento**, sin parar hasta el pitido.
+16. [x ] **Sobre un parlante.** Pon a sonar el tono de **60 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
+17. [x ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
+18. [x ] **En la mano, sin tocar.** De pie: sostén el celular con la mano **derecha**, como si leyeras, sin tocar la pantalla.
+19. [x ] **En la mesa, tocando.** Celular acostado en la mesa; de pie junto a la mesa, toca cada círculo con el índice **derecha**.
+20. [x ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
+21. [x ] **En la mano, tocando.** De pie: sostén el celular con la mano **derecha** y toca cada círculo azul con el pulgar **derecha**.
 
 ### Ronda 4
 
-22. [ ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **izquierdo** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **rápido**, sin parar hasta el pitido.
-23. [ ] **Sobre un parlante.** Pon a sonar el tono de **75 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
-24. [ ] **En la mesa, tocando.** Celular acostado en la mesa; de pie junto a la mesa, toca cada círculo con el índice **izquierda**.
-25. [ ] **En la mano, sin tocar.** De pie: sostén el celular con la mano **izquierda**, como si leyeras, sin tocar la pantalla.
-26. [ ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
-27. [ ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
-28. [ ] **En la mano, tocando.** De pie: sostén el celular con la mano **izquierda** y toca cada círculo azul con el pulgar **izquierda**.
+22. [x ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **izquierdo** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **rápido**, sin parar hasta el pitido.
+23. [x ] **Sobre un parlante.** Pon a sonar el tono de **75 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
+24. [x ] **En la mesa, tocando.** Celular acostado en la mesa; de pie junto a la mesa, toca cada círculo con el índice **izquierda**.
+25. [x ] **En la mano, sin tocar.** De pie: sostén el celular con la mano **izquierda**, como si leyeras, sin tocar la pantalla.
+26. [x ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
+27. [x ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
+28. [x ] **En la mano, tocando.** De pie: sostén el celular con la mano **izquierda** y toca cada círculo azul con el pulgar **izquierda**.
 
 ### Ronda 5
 
-29. [ ] **En la mano, sin tocar.** Sentado: sostén el celular con **las dos manos**, como si leyeras, sin tocar la pantalla.
-30. [ ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
-31. [ ] **En la mano, tocando.** Sentado: sostén el celular con **las dos manos** y toca cada círculo con los dos pulgares, turnándolos.
-32. [ ] **Sobre un parlante.** Pon a sonar el tono de **80 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
-33. [ ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **derecho** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **normal**, sin parar hasta el pitido.
-34. [ ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
-35. [ ] **En la mesa, tocando.** Celular acostado en la mesa; sentado frente a la mesa, toca cada círculo con el índice de **una mano y luego de la otra**, turnándolas.
+29. [x ] **En la mano, sin tocar.** Sentado: sostén el celular con **las dos manos**, como si leyeras, sin tocar la pantalla.
+30. [x ] **Quieto sobre la mesa.** Celular acostado en la mesa, pantalla hacia arriba. Toca Grabar y aleja las manos de la mesa. No toques la mesa ni camines cerca hasta el pitido.
+31. [x ] **En la mano, tocando.** Sentado: sostén el celular con **las dos manos** y toca cada círculo con los dos pulgares, turnándolos.
+32. [x ] **Sobre un parlante.** Pon a sonar el tono de **80 Hz** (mismo volumen siempre), pon el A14 encima del parlante, toca Grabar y aleja las manos. Al pitido, apaga el tono.
+33. [x ] **En el bolsillo, caminando.** Toca Grabar, guarda el celular en el bolsillo delantero **derecho** del pantalón (pantalla hacia la pierna) y empieza a caminar antes de que acabe la cuenta. Paso **normal**, sin parar hasta el pitido.
+34. [x ] **Junto a otro celular vibrando.** Pon el iPhone a vibrar y acuéstalo a 5 cm del A14, en la misma mesa. Toca Grabar y aleja las manos. Al pitido, apaga el iPhone.
+35. [x ] **En la mesa, tocando.** Celular acostado en la mesa; sentado frente a la mesa, toca cada círculo con el índice de **una mano y luego de la otra**, turnándolas.
 
 
 ## Al terminar
