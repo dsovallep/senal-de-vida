@@ -105,3 +105,30 @@ def spectrum(w, fs):
 def dominant_hz(freqs, p):
     allowed = freqs >= MIN_HZ
     return freqs[allowed][p[:, allowed].argmax(axis=1)]
+
+
+def impulse_bins(t, m, touches, step, k, start=0.6):
+    """Cut time into bins of [step] seconds and mark two things in each one (0 or 1).
+
+    touched: a touch started in the bin. hit: the movement peak in the bin is at least [k] times
+    the median of the 500 ms before the bin (the same impulse test as impulse_ratio).
+    The first bin begins at [start] so that every bin has 500 ms of history.
+    """
+    edges = np.arange(start, t[-1] - step, step)
+    touched = np.array([((touches >= a) & (touches < a + step)).any() for a in edges], int)
+    hit = np.array([m[(t >= a) & (t < a + step)].max() >= k * np.median(m[(t >= a - 0.5) & (t < a)])
+                    for a in edges], int)
+    return touched, hit
+
+
+def entropy(p):
+    """Entropy in bits of a probability table of any shape."""
+    p = np.asarray(p, float).ravel()
+    p = p[p > 0]
+    return float(-(p * np.log2(p)).sum())
+
+
+def mutual_information(x, y):
+    """I(X;Y) in bits for two 0/1 series, from their 2x2 table of frequencies."""
+    table = np.histogram2d(x, y, bins=2, range=[[0, 1], [0, 1]])[0] / len(x)
+    return entropy(table.sum(axis=1)) + entropy(table.sum(axis=0)) - entropy(table)

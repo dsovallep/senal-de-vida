@@ -1,0 +1,21 @@
+{
+  "k": 5.81001503723554,
+  "p0": 0.006493816315762114,
+  "f0": 36.0,
+  "how": {
+    "recordings": 35,
+    "windows": 525,
+    "k": "percentil 99 del golpe en 1500 instantes al azar de las grabaciones sin toques",
+    "p0_f0": "centro de la región con exactitud balanceada >= máxima - 0.01",
+    "best_balanced_accuracy": 0.9789,
+    "chosen_balanced_accuracy": 0.9722,
+    "p0_range": [
+      0.00335,
+      0.01259
+    ],
+    "f0_range": [
+      13.0,
+      59.5
+    ]
+  }
+}

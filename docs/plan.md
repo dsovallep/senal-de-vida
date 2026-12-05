@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-12-03 (cronograma rehecho). Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
+Última actualización: 2026-12-05 (campaña de diseño hecha y reglas congeladas). Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
 
 Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al terminar cada parte, actualizar la tabla y el estado.
 
@@ -12,10 +12,11 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Mié 25 | Mejoras de la app, gráficas del piloto, guía de grabación (ver abajo) | App lista para la campaña | Hecho |
 | 26 nov a 2 dic | Sin trabajo en el proyecto | | |
 | Jue 3 dic | Ensayo corto en Piloto (iPhone y parlante) | Fuentes de vibración probadas | Hecho |
-| **Vie 4** | Campaña de diseño (lista de `docs/protocolo.md`). Después: análisis de diseño, reglas y umbrales | 35 grabaciones; reglas congeladas, tag `reglas-v1` | **Sigue** |
-| Sáb 5 | Entender las reglas (30 min) y campaña de evaluación (otro día, reglas ya congeladas); resultados | 35 grabaciones y matriz de confusión | |
-| Dom 6 | Artículo: borrador completo | Borrador | |
-| Lun 7 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
+| Vie 4 | Sin trabajo (se corrió un día) | | |
+| Sáb 5 | Campaña de diseño; análisis de diseño, reglas y umbrales | 35 grabaciones; reglas congeladas, tag `reglas-v1` (`docs/reglas.md`) | Hecho |
+| **Dom 6** | Entender las reglas (30 min) y campaña de evaluación (`docs/protocolo-evaluacion.md`); `python analysis/evaluate.py eval` | 35 grabaciones y matriz de confusión | **Sigue** |
+| Dom 6 (tarde) y Lun 7 | Artículo: borrador completo | Borrador | |
+| Lun 7 y Mar 8 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
 | Mar 8 (festivo) | Video corto de la app grabando; ensayo con cronómetro y preguntas | Todo listo | |
 | Mié 9 | Entrega | | |
 
@@ -35,10 +36,12 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 ## Estado actual
 
+- **5 de diciembre:** campaña de diseño completa (35 buenas, 3 descartadas por error al grabar). Una (`design_mano_toques_r04_20261205-180839`) se grabó con el escenario de la mano pero era la nº 24, mesa tocando: corregida en `data/correcciones.csv` (no se edita la grabación). Reglas y umbrales en `docs/reglas.md`, congelados con el tag `reglas-v1`: k = 5,8, p0 = 0,0065 m²/s⁴, f0 = 36 Hz. En diseño: 97,2 % por ventana y 35/35 grabaciones (optimista). Resultados y correlación en `docs/resultados-design.md`. 34 pruebas de pytest pasan.
+- La evaluación usa `python analysis/evaluate.py eval`: escribe `docs/resultados-eval.md` y las figuras. No cambiar `analysis/reglas.json` ni `analysis/rules.py` después del tag.
 - App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 27 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
-- Todavía no hay detector: la app solo graba. Guía de las gráficas en `docs/guia-graficas.md`.
+- El detector corre en Python (`analysis/rules.py`); la app solo graba. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
 ## Decisiones
