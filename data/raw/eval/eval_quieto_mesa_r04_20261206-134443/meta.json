@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "eval_quieto_mesa_r04_20261206-134443",
+  "phase": "eval",
+  "scenario": "quieto_mesa",
+  "manipulated": false,
+  "rep": 4,
+  "saved_at": "2026-12-06T13:44:43.728308",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5984,
+  "dropped": 0,
+  "mean_hz": 198.89883838560525,
+  "max_gap_ms": 5.065823,
+  "clock_offset_start_ns": 4237652469533853,
+  "clock_offset_end_ns": 4237652469531315
+}

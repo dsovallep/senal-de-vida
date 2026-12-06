@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "eval_mesa_toques_r04_20261206-134713",
+  "phase": "eval",
+  "scenario": "mesa_toques",
+  "manipulated": true,
+  "rep": 4,
+  "saved_at": "2026-12-06T13:47:13.768549",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5980,
+  "dropped": 0,
+  "mean_hz": 198.92718050529967,
+  "max_gap_ms": 5.039814,
+  "clock_offset_start_ns": 4237652469535161,
+  "clock_offset_end_ns": 4237652469532046
+}

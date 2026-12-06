@@ -14,8 +14,8 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Jue 3 dic | Ensayo corto en Piloto (iPhone y parlante) | Fuentes de vibración probadas | Hecho |
 | Vie 4 | Sin trabajo (se corrió un día) | | |
 | Sáb 5 | Campaña de diseño; análisis de diseño, reglas y umbrales | 35 grabaciones; reglas congeladas, tag `reglas-v1` (`docs/reglas.md`) | Hecho |
-| **Dom 6** | Entender las reglas (30 min) y campaña de evaluación (`docs/protocolo-evaluacion.md`); `python analysis/evaluate.py eval` | 35 grabaciones y matriz de confusión | **Sigue** |
-| Dom 6 (tarde) y Lun 7 | Artículo: borrador completo | Borrador | |
+| Dom 6 | Campaña de evaluación (`docs/protocolo-evaluacion.md`); `python analysis/evaluate.py eval` | 35 grabaciones y matriz de confusión (`docs/resultados-eval.md`) | Hecho |
+| **Dom 6 (tarde) y Lun 7** | Entender las reglas y los resultados (30 min); artículo: borrador completo | Borrador | **Sigue** |
 | Lun 7 y Mar 8 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
 | Mar 8 (festivo) | Video corto de la app grabando; ensayo con cronómetro y preguntas | Todo listo | |
 | Mié 9 | Entrega | | |
@@ -37,6 +37,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 ## Estado actual
 
 - **5 de diciembre:** campaña de diseño completa (35 buenas, 3 descartadas por error al grabar). Una (`design_mano_toques_r04_20261205-180839`) se grabó con el escenario de la mano pero era la nº 24, mesa tocando: corregida en `data/correcciones.csv` (no se edita la grabación). Reglas y umbrales en `docs/reglas.md`, congelados con el tag `reglas-v1`: k = 5,8, p0 = 0,0065 m²/s⁴, f0 = 36 Hz. En diseño: 97,2 % por ventana y 35/35 grabaciones (optimista). Resultados y correlación en `docs/resultados-design.md`. 34 pruebas de pytest pasan.
+- **6 de diciembre:** evaluación completa (35 buenas, 0 descartadas, orden igual al sorteo). Con las reglas congeladas, 32 de 35 grabaciones bien (`docs/resultados-eval.md`). Por grabación: sensibilidad 20/20, especificidad 12/15 (falla el iPhone vibrando en 3 de 5); por ventana: exactitud balanceada 88,9 %. Las 10 grabaciones con toques superan su control en la curva de desfase; I/H(T) = 52 % (mesa) y 24 % (mano), control ≤ 2 %. Hipótesis sin comprobar para el iPhone: cuando vibra débil, el pico cae en 9 a 9,5 Hz, justo la diferencia entre sus dos tonos (72,4 - 62,9 = 9,5 Hz), como un batido.
 - La evaluación usa `python analysis/evaluate.py eval`: escribe `docs/resultados-eval.md` y las figuras. No cambiar `analysis/reglas.json` ni `analysis/rules.py` después del tag.
 - App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 27 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.

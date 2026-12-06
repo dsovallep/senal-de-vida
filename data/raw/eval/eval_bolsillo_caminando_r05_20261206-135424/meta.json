@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "eval_bolsillo_caminando_r05_20261206-135424",
+  "phase": "eval",
+  "scenario": "bolsillo_caminando",
+  "manipulated": true,
+  "rep": 5,
+  "saved_at": "2026-12-06T13:54:24.739700",
+  "duration_s": 30,
+  "device": "SM-A145M",
+  "sdk": 35,
+  "sensor": "LIS2DLC12 Accelerometer",
+  "samples": 5983,
+  "dropped": 0,
+  "mean_hz": 198.90384421959476,
+  "max_gap_ms": 5.065826,
+  "clock_offset_start_ns": 4237652469534122,
+  "clock_offset_end_ns": 4237652469532546
+}
