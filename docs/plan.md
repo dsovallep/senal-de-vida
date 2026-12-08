@@ -2,7 +2,7 @@
 
 Última actualización: 2026-12-05 (campaña de diseño hecha y reglas congeladas). Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
 
-**Actualización del 8 de diciembre:** según David, la profesora pasó la exposición al **16 de diciembre**. Falta confirmar si el artículo también se mueve o sigue para el 9.
+**Actualización del 8 de diciembre (correo de la profesora):** David sustenta el **16 de diciembre**. El artículo (plantilla IEEE que ella anexó) y la presentación se suben a Moodle **antes del inicio de esa clase**; no se reciben por correo. Sustentación de **10 minutos máximo**, sin prórroga, más 5 de preguntas. Notas: propuesta 10 %, artículo 30 %, sustentación 60 %. El 9 de diciembre David tiene parcial de otra materia.
 
 Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al terminar cada parte, actualizar la tabla y el estado.
 
