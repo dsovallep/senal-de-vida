@@ -64,6 +64,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - Se descarta solo por errores al grabar, nunca por el resultado, y nada se borra.
 - Tercer sensor posible: proximidad (ya se graba). Regresión logística: solo comparación opcional al final.
 - Límite que hay que declarar: una réplica sísmica comparte la banda de frecuencia de una mano.
+- Límite que hay que declarar (visto en vivo el 8 de diciembre): un toque muy suave en la mesa no sacude el celular, R1 no se cumple y, como está quieto, R4 dice NADIE. En las 30 grabaciones de mesa tocando, 94 % de los 189 toques pasaron el umbral (mediana 29 veces la calma; el 10 % más suave, 6,9 o menos). En la mano, 78 %, pero ahí R2 rescata la ventana. Bajar k daría más falsas alarmas (k es el percentil 99 de instantes al azar). No se cambia: las reglas están congeladas.
 
 ## Pendientes que no hay que olvidar
 
