@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-12-05 (campaña de diseño hecha y reglas congeladas). Meta interna de entrega: **miércoles 9 de diciembre**. Un correo dice 9 y otro, según David, dice 12; del 10 al 12 es solo colchón.
+Última actualización: 2026-12-08 (detector en vivo hecho). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
 
 **Actualización del 8 de diciembre (correo de la profesora):** David sustenta el **16 de diciembre**. El artículo (plantilla IEEE que ella anexó) y la presentación se suben a Moodle **antes del inicio de esa clase**; no se reciben por correo. Sustentación de **10 minutos máximo**, sin prórroga, más 5 de preguntas. Notas: propuesta 10 %, artículo 30 %, sustentación 60 %. El 9 de diciembre David tiene parcial de otra materia.
 
@@ -17,10 +17,13 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Vie 4 | Sin trabajo (se corrió un día) | | |
 | Sáb 5 | Campaña de diseño; análisis de diseño, reglas y umbrales | 35 grabaciones; reglas congeladas, tag `reglas-v1` (`docs/reglas.md`) | Hecho |
 | Dom 6 | Campaña de evaluación (`docs/protocolo-evaluacion.md`); `python analysis/evaluate.py eval` | 35 grabaciones y matriz de confusión (`docs/resultados-eval.md`) | Hecho |
-| **Dom 6 (tarde) y Lun 7** | Entender las reglas y los resultados (30 min); artículo: borrador completo | Borrador | **Sigue** |
-| Lun 7 y Mar 8 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
-| Mar 8 (festivo) | Video corto de la app grabando; ensayo con cronómetro y preguntas | Todo listo | |
-| Mié 9 | Entrega | | |
+| Dom 6 (tarde) y Lun 7 | Entender las reglas y los resultados (página interactiva) | Explicación hecha | Hecho |
+| Mar 8 | Detector en vivo en la app, con las reglas congeladas | Misma respuesta que Python en las 1050 ventanas; instalado en el A14 | Hecho |
+| Mié 9 | Parcial de otra materia (sin trabajo en el proyecto) | | |
+| **Jue 10 a Sáb 12** | Artículo en la plantilla IEEE (`../IEEE template.docx`) | Borrador completo | **Sigue** |
+| Dom 13 y Lun 14 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
+| Mar 15 | Video corto del detector en vivo; ensayo con cronómetro (10 min) y preguntas | Todo listo | |
+| Mié 16 | Subir artículo y presentación a Moodle antes de la clase; sustentación | | |
 
 Recortes aplicados el 3 de diciembre, por la semana perdida (orden de la lista de abajo): extras, pruebas de esfuerzo, diseño visual y detector en vivo. Las reglas se aplican en Python. Si se confirma que la entrega es el 12, el 10 y 11 se pueden usar para el detector en vivo, y solo con todo lo demás terminado. La comprobación del alias es opcional: si no da el tiempo, se declara como límite.
 
@@ -44,7 +47,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 27 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
-- El detector corre en Python (`analysis/rules.py`); la app solo graba. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
+- **8 de diciembre:** detector en vivo en la app (botón "Detector en vivo"): una respuesta cada 2 s, la pregunta que decidió y los últimos 30 s juzgados como una grabación. Es la misma regla que `analysis/rules.py`, copiada sin cambios (`android/.../detector`). Comprobado: con las 70 grabaciones da la misma regla que Python en las 1050 ventanas (`StreamDetectorTest`, contra `data/ventanas_python.csv` de `analysis/export_windows.py`), y los umbrales se leen de `reglas.json` en la prueba. En el A14: quieto en la mesa dice NADIE (R4); toques simulados por adb, sin golpe real, dan impulso 2,0 y siguen en NADIE. 18 pruebas JUnit y 34 de pytest pasan. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
 ## Decisiones
@@ -75,6 +78,6 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 1. Extras: tercer sensor y regresión logística
 2. Pruebas de esfuerzo
 3. Diseño visual de la app
-4. Detector en vivo (se aplican las reglas en Python)
+4. Detector en vivo (hecho el 8 de diciembre)
 
 No se recortan la correlación, la evaluación ni el ensayo.

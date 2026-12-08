@@ -47,12 +47,14 @@ import com.dsovallep.senaldevida.capture.DiscardReason
 import com.dsovallep.senaldevida.capture.Phase
 import com.dsovallep.senaldevida.capture.Scenario
 import com.dsovallep.senaldevida.capture.Verdict
+import com.dsovallep.senaldevida.detector.LiveDetector
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 @Composable
-fun CaptureScreen(controller: CaptureController) {
+fun CaptureScreen(controller: CaptureController, live: LiveDetector) {
+    var showLive by remember { mutableStateOf(false) }
     var phase by remember { mutableStateOf(Phase.PILOT) }
     var scenario by remember { mutableStateOf(Scenario.QUIET_TABLE) }
     val scope = rememberCoroutineScope()
@@ -63,11 +65,14 @@ fun CaptureScreen(controller: CaptureController) {
             // An accidental back gesture (a pocket can make one) must not end a trial.
             BackHandler(enabled = state !is CaptureState.Idle) {}
             Box(Modifier.fillMaxSize().systemBarsPadding()) {
-                when (state) {
+                // The button that opens it is only on the idle screen, so it never runs during a recording.
+                if (showLive) LiveScreen(live, onExit = { showLive = false })
+                else when (state) {
                     CaptureState.Idle -> Setup(
                         phase, scenario, controller.nextRep(phase, scenario), controller.message,
                         onPhase = { phase = it },
                         onScenario = { scenario = it },
+                        onLive = { showLive = true },
                         onStart = { scope.launch { controller.run(phase, scenario) } },
                     )
                     is CaptureState.Countdown -> WithBanner(phase, scenario) {
@@ -97,13 +102,16 @@ private fun Setup(
     message: String,
     onPhase: (Phase) -> Unit,
     onScenario: (Scenario) -> Unit,
+    onLive: () -> Unit,
     onStart: () -> Unit,
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("Señal de vida: captura", style = MaterialTheme.typography.headlineSmall)
+        Text("Señal de vida", style = MaterialTheme.typography.headlineSmall)
+        Button(onClick = onLive, modifier = Modifier.fillMaxWidth()) { Text("Detector en vivo") }
+        Text("Grabar una prueba", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Phase.entries.forEach { p ->
                 FilterChip(selected = p == phase, onClick = { onPhase(p) }, label = { Text(p.label) })
