@@ -21,13 +21,13 @@ def windows(**columns):
 def test_each_rule_decides_its_case():
     win = rules.classify(windows(impulse=[20.0, 0.0, 0.0, 0.0], power=[0.001, 0.001, 5.0, 5.0],
                                  freq=[70.0, 5.0, 5.0, 70.0]), TH)
-    assert win["rule"].tolist() == ["R1", "R4", "R2", "R3"]
+    assert win["rule"].tolist() == ["R1", "R2", "R3", "R4"]
     assert win["human"].tolist() == [True, False, True, False]
 
 
 def test_a_touch_without_impulse_is_not_enough():
     win = rules.classify(windows(impulse=[3.0], power=[0.001], freq=[70.0]), TH)
-    assert win["rule"].tolist() == ["R4"]
+    assert win["rule"].tolist() == ["R2"]
 
 
 def test_a_recording_is_human_from_half_of_its_windows():

@@ -66,7 +66,7 @@ nav a{color:var(--dblue)}
 <p>Esta es tu grabación de evaluación, dibujada como en un sismógrafo: la línea negra es cuánto se sacude el celular en cada momento y las rayitas de arriba son los toques en la pantalla. El detector la corta en 15 pedazos de 2 segundos y decide cada pedazo por separado. <b>Elige un escenario y toca un pedazo</b> para ver por qué decidió eso.</p>
 <div class="chips" id="scen"></div>
 <div class="fig strip"><svg id="strip" role="img" aria-label="Grabación con sus ventanas"></svg></div>
-<div class="key"><span><i style="background:var(--dblue)"></i>R1 persona: toque con golpe</span><span><i style="background:var(--blue);opacity:.45"></i>R2 persona: sacudida lenta</span><span><i style="background:var(--org);opacity:.55"></i>R3 nadie: vibración rápida</span><span><i style="background:var(--grey)"></i>R4 nadie: quieto</span></div>
+<div class="key"><span><i style="background:var(--dblue)"></i>R1 persona: toque con golpe</span><span><i style="background:var(--blue);opacity:.45"></i>R3 persona: sacudida lenta</span><span><i style="background:var(--org);opacity:.55"></i>R4 nadie: vibración rápida</span><span><i style="background:var(--grey)"></i>R2 nadie: quieto</span></div>
 <div class="card why" id="why" aria-live="polite"></div>
 <nav class="scroll" aria-label="Pasos"><a href="#ventanas">1 Ventanas</a><a href="#energia">2 Energía</a><a href="#frecuencia">3 Frecuencia</a><a href="#mapa">4 Los umbrales</a><a href="#golpe">5 El golpe</a><a href="#info">6 Información mutua</a><a href="#nota">7 La nota</a><a href="#glosario">Glosario</a></nav>
 </div>
@@ -92,7 +92,7 @@ nav a{color:var(--dblue)}
 <h2>2. ¿Cuánto se sacude? La energía</h2>
 <p>Imagina un vaso de agua. Si nadie lo toca, el agua está lisa. Si alguien camina cerca, se ondula un poco. Si lo sacudes, salpica. La <b>energía</b> de una ventana mide eso: qué tan fuerte se mueve.</p>
 <p>Cómo se calcula: a cada muestra (ya sin la gravedad) se le saca el cuadrado, que la vuelve positiva y hace pesar más las sacudidas grandes; se suman las tres direcciones y se promedia en la ventana. La unidad es m²/s⁴ (metros por segundo al cuadrado, al cuadrado: no hace falta imaginarla, solo comparar).</p>
-<p><b>Regla R4:</b> si la energía es menor que <b>p0</b>, el celular está quieto: no hay nadie.</p>
+<p><b>Regla R2:</b> si la energía es menor que <b>p0</b>, el celular está quieto: no hay nadie.</p>
 </div>
 <div>
 <div class="fig" style="min-height:280px"><svg id="energy" role="img" aria-label="Energía típica de cada escenario"></svg></div>
@@ -106,7 +106,7 @@ nav a{color:var(--dblue)}
 <p>Una sacudida es un ir y venir. La <b>frecuencia</b> cuenta cuántas idas y vueltas hay en un segundo, y se mide en <b>hercios (Hz)</b>: 1 Hz es una vuelta por segundo, como un columpio lento; 60 Hz son sesenta vueltas por segundo, como el zumbido de un motor.</p>
 <p>Las personas somos lentas: los pasos van a 1 o 2 Hz y el temblor de la mano a unos 8 a 12 Hz. Las máquinas son rápidas: el parlante a 60 a 80 Hz y el iPhone a 63 Hz.</p>
 <p>En una ventana suenan muchas frecuencias a la vez, como un coro. La <b>frecuencia dominante</b> es la voz que más fuerte canta. Para encontrarla se usa la <b>DFT</b> (transformada discreta de Fourier): una cuenta que separa la sacudida en sus "voces" y dice cuánta energía tiene cada una.</p>
-<p><b>Regla R2:</b> energía alta y dominante menor que <b>f0</b>: es lento, es una persona. <b>Regla R3:</b> energía alta y dominante de f0 o más: es una máquina.</p>
+<p><b>Regla R3:</b> energía alta y dominante menor que <b>f0</b>: es lento, es una persona. <b>Regla R4:</b> energía alta y dominante de f0 o más: es una máquina.</p>
 </div>
 <div>
 <div class="ctrl"><label for="hz">Frecuencia</label><input type="range" id="hz" min="1" max="80" step="0.5" value="9"><output id="hzo"></output></div>
@@ -203,16 +203,17 @@ nav a{color:var(--dblue)}
 {
 const NAMES={quieto_mesa:"Quieto en la mesa",vibra_celular:"Junto al iPhone vibrando",vibra_parlante:"Sobre un parlante",mano_toques:"En la mano, tocando",mano_sin_toques:"En la mano, sin tocar",mesa_toques:"En la mesa, tocando",bolsillo_caminando:"En el bolsillo, caminando"};
 const HUMAN={quieto_mesa:0,vibra_celular:0,vibra_parlante:0,mano_toques:1,mano_sin_toques:1,mesa_toques:1,bolsillo_caminando:1};
-const RULE={R1:"Persona: hubo un toque con golpe",R2:"Persona: se sacude, y lento",R3:"Nadie: se sacude, pero rápido (máquina)",R4:"Nadie: casi no se mueve"};
-const RCOL={R1:"var(--dblue)",R2:"var(--blue)",R3:"var(--org)",R4:"var(--grey)"};
-const ROP={R1:.9,R2:.45,R3:.55,R4:.6};
+const RULE={R1:"Persona: hubo un toque con golpe",R3:"Persona: se sacude, y lento",R4:"Nadie: se sacude, pero rápido (máquina)",R2:"Nadie: casi no se mueve"};
+const RCOL={R1:"var(--dblue)",R3:"var(--blue)",R4:"var(--org)",R2:"var(--grey)"};
+const ROP={R1:.9,R3:.45,R4:.55,R2:.6};
 const $=id=>document.getElementById(id);
 const fmt=(x,d=1)=>x.toLocaleString("es-CO",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=x=>Math.round(x*100)+" %";
 const lg=Math.log10;
 const st={sc:"mesa_toques",win:null,phase:"e",p0:0,f0:0,k:0,mi:"mesa_toques",shift:false,hz:9,two:false};
 let D,TH;
-const rule=(w,t)=>w.imp>=t.k?"R1":w.P<t.p0?"R4":w.f<t.f0?"R2":"R3";
+const rule=(w,t)=>w.imp>=t.k?"R1":w.P<t.p0?"R2":w.f<t.f0?"R3":"R4";
+const isHuman=r=>r==="R1"||r==="R3";
 function wilson(h,n){const z=1.96,p=h/n,c=(p+z*z/(2*n))/(1+z*z/n),r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n);return[Math.max(0,c-r),Math.min(1,c+r)]}
 function axisLog(lo,hi){const a=[];for(let e=Math.ceil(lg(lo));e<=Math.floor(lg(hi));e++)a.push(10**e);return a}
 function drawStrip(){const s=$("strip"),W=s.clientWidth,H=s.clientHeight,tr=D.trace[st.sc],L=8,R=8,T=26,B=24,w=(W-L-R)/15;
@@ -226,14 +227,14 @@ function drawStrip(){const s=$("strip"),W=s.clientWidth,H=s.clientHeight,tr=D.tr
  s.innerHTML=h;
  s.querySelectorAll("rect[data-i]").forEach(r=>r.onclick=()=>{st.win=+r.dataset.i;drawStrip();why()});}
 function why(){const tr=D.trace[st.sc],i=st.win,el=$("why");
- const good=tr.rule.filter(r=>r<"R3").length,human=good/15>=.5;
+ const good=tr.rule.filter(isHuman).length,human=good/15>=.5;
  const head=`<b>${NAMES[st.sc]}</b> (${HUMAN[st.sc]?"sí hay persona":"no hay persona"}): ${good} de 15 ventanas dicen "persona", así que la grabación entera cuenta como <b>${human?"con persona":"sin persona"}</b> ${human==!!HUMAN[st.sc]?"(acierto)":"(error)"}.`;
  if(i===null){el.innerHTML=`<p>${head}</p><p class="note">Toca una ventana de la tira para ver sus números.</p>`;return}
  const w=D.win.find(r=>r.ph==="e"&&r.id===tr.id.slice(-6)+"e"&&r.n===i);
  const steps=[];
  steps.push(w.imp>0?`¿Toque con golpe? El golpe más fuerte fue ${fmt(w.imp)} veces la calma; hace falta ${fmt(TH.k)}. ${w.imp>=TH.k?"<b>Sí → R1.</b>":"No alcanza."}`:"¿Toque con golpe? No hubo toques en esta ventana.");
- if(w.imp<TH.k){steps.push(`¿Quieto? Energía ${fmt(w.P,4)} m²/s⁴; el límite p0 es ${fmt(TH.p0,4)}. ${w.P<TH.p0?"<b>Sí, quieto → R4.</b>":"No: se sacude."}`);
-  if(w.P>=TH.p0)steps.push(`¿Lento o rápido? Frecuencia dominante ${fmt(w.f)} Hz; la frontera f0 es ${fmt(TH.f0,0)} Hz. <b>${w.f<TH.f0?"Lento → R2.":"Rápido → R3."}</b>`);}
+ if(w.imp<TH.k){steps.push(`¿Quieto? Energía ${fmt(w.P,4)} m²/s⁴; el límite p0 es ${fmt(TH.p0,4)}. ${w.P<TH.p0?"<b>Sí, quieto → R2.</b>":"No: se sacude."}`);
+  if(w.P>=TH.p0)steps.push(`¿Lento o rápido? Frecuencia dominante ${fmt(w.f)} Hz; la frontera f0 es ${fmt(TH.f0,0)} Hz. <b>${w.f<TH.f0?"Lento → R3.":"Rápido → R4."}</b>`);}
  el.innerHTML=`<p>${head}</p><p><b>Ventana ${i+1}</b> (segundos ${i*2} a ${i*2+2}): ${RULE[rule(w,TH)]}.</p><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;}
 function drawEnergy(){const s=$("energy"),W=s.clientWidth,H=s.clientHeight,L=W<520?120:190,R=16,T=10,B=28,sc=Object.keys(NAMES),rh=(H-T-B)/sc.length;
  const x=v=>L+(W-L-R)*(lg(v)-lg(0.002))/(lg(40)-lg(0.002));let h="";
@@ -246,10 +247,10 @@ function drawWave(){const s=$("wave"),W=s.clientWidth,H=s.clientHeight,L=8,R=8,T
  let h=[0,.25,.5,.75,1].map(t=>`<text x="${L+(W-L-R)*t}" y="${H-6}" text-anchor="${t==0?"start":t==1?"end":"middle"}">${fmt(t,2)} s</text>`).join("");
  s.innerHTML=h+`<polyline fill="none" stroke="${st.two||st.hz>=TH.f0?"var(--org)":"var(--blue)"}" stroke-width="1.3" points="${p.join(" ")}"/>`;
  $("hzo").textContent=st.two?"62,9 + 72,4 Hz":fmt(st.hz)+" Hz";
- $("wavenote").innerHTML=st.two?"Las dos ondas rápidas juntas suben y bajan de tamaño unas 9,5 veces por segundo: ese latido lento puede engañar al detector.":`Un segundo completo: ${fmt(st.hz)} idas y vueltas. Con f0 = ${fmt(TH.f0,0)} Hz, el detector la llamaría <b>${st.hz<TH.f0?"lenta (persona, R2)":"rápida (máquina, R3)"}</b> si tiene energía.`;}
+ $("wavenote").innerHTML=st.two?"Las dos ondas rápidas juntas suben y bajan de tamaño unas 9,5 veces por segundo: ese latido lento puede engañar al detector.":`Un segundo completo: ${fmt(st.hz)} idas y vueltas. Con f0 = ${fmt(TH.f0,0)} Hz, el detector la llamaría <b>${st.hz<TH.f0?"lenta (persona, R3)":"rápida (máquina, R4)"}</b> si tiene energía.`;}
 function mapStats(){const t={k:TH.k,p0:st.p0,f0:st.f0},ws=D.win.filter(w=>w.ph===st.phase);
  let tp=0,np=0,tn=0,nn=0;const rec={};
- ws.forEach(w=>{const hm=rule(w,t)<"R3";if(HUMAN[w.sc]){np++;tp+=hm}else{nn++;tn+=!hm}(rec[w.id]??=({sc:w.sc,h:0,n:0})).h+=hm;rec[w.id].n++});
+ ws.forEach(w=>{const hm=isHuman(rule(w,t));if(HUMAN[w.sc]){np++;tp+=hm}else{nn++;tn+=!hm}(rec[w.id]??=({sc:w.sc,h:0,n:0})).h+=hm;rec[w.id].n++});
  const rs=Object.values(rec),ok=rs.filter(r=>(r.h/r.n>=.5)==!!HUMAN[r.sc]).length;
  const bal=(tp/np+tn/nn)/2;
  $("mstats").innerHTML=`<div><span class="num big">${fmt(bal*100)} %</span><small>exactitud balanceada por ventana</small></div><div><span class="num big">${ok}/${rs.length}</span><small>grabaciones acertadas</small></div><div><span class="num big">${pct(tp/np)}</span><small>ventanas con persona encontradas</small></div><div><span class="num big">${pct(tn/nn)}</span><small>ventanas sin persona bien</small></div>`;
@@ -262,7 +263,7 @@ function drawMap(){const s=$("map"),W=s.clientWidth,H=s.clientHeight,L=52,R=12,T
  h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Frecuencia dominante (Hz)</text><text transform="translate(12 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Energía (m²/s⁴)</text>`;
  D.win.filter(w=>w.ph===st.phase).forEach(w=>{const c=HUMAN[w.sc]?"var(--blue)":"var(--org)";h+=w.imp>=TH.k?`<circle cx="${x(w.f)}" cy="${y(w.P)}" r="4" fill="none" stroke="${c}" opacity=".7"/>`:`<circle cx="${x(w.f)}" cy="${y(w.P)}" r="3.2" fill="${c}" opacity=".6"/>`});
  h+=`<line x1="${L}" x2="${W-R}" y1="${y(st.p0)}" y2="${y(st.p0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${x(st.f0)}" x2="${x(st.f0)}" y1="${T}" y2="${y(st.p0)}" stroke="var(--ink)" stroke-width="2"/>`;
- h+=`<text x="${L+6}" y="${T+14}" text-anchor="start">R2: persona</text><text x="${W-R-6}" y="${T+14}" text-anchor="end">R3: máquina</text><text x="${W-R-6}" y="${y(st.p0)+16}" text-anchor="end">R4: quieto</text>`;
+ h+=`<text x="${L+6}" y="${T+14}" text-anchor="start">R3: persona</text><text x="${W-R-6}" y="${T+14}" text-anchor="end">R4: máquina</text><text x="${W-R-6}" y="${y(st.p0)+16}" text-anchor="end">R2: quieto</text>`;
  s.innerHTML=h;$("p0o").textContent="p0 = "+fmt(st.p0,4);$("f0o").textContent="f0 = "+fmt(st.f0)+" Hz";mapStats();}
 function drawZoom(){const s=$("zoom"),W=s.clientWidth,H=s.clientHeight,z=D.trace.mesa_toques.zoom,L=44,R=10,T=14,B=30,mx=Math.max(...z.m);
  const x=t=>L+(W-L-R)*(t+600)/900,y=v=>T+(H-T-B)*(1-v/mx);
@@ -291,7 +292,7 @@ function drawMI(){const t=MI[st.mi][st.shift?"shift":"real"],n=t.flat().reduce((
  $("mistats").innerHTML=`<div><span class="num big">${fmt(HT,3)}</span><small>H(T): duda sobre el toque, en bits</small></div><div><span class="num big">${fmt(I,3)}</span><small>I(T;A): duda que quita el golpe</small></div><div><span class="num big">${pct(I/HT)}</span><small>de la duda se va</small></div>`;
  const s=$("mibar"),W=s.clientWidth,f=I/HT;s.innerHTML=`<rect x="0" y="20" width="${W}" height="34" rx="6" fill="var(--grey)" opacity=".35"/><rect x="0" y="20" width="${W*f}" height="34" rx="6" fill="var(--blue)"/><text x="4" y="14">${st.shift?"Con los toques corridos, el golpe ya casi no dice nada":"Duda que se va al mirar el acelerómetro"}</text>`;}
 function drawCM(){const ws=D.win.filter(w=>w.ph==="e"),rec={};
- ws.forEach(w=>{(rec[w.id]??=({sc:w.sc,h:0,n:0})).h+=rule(w,TH)<"R3";rec[w.id].n++});
+ ws.forEach(w=>{(rec[w.id]??=({sc:w.sc,h:0,n:0})).h+=isHuman(rule(w,TH));rec[w.id].n++});
  const c={tp:0,fn:0,fp:0,tn:0};Object.values(rec).forEach(r=>{const s=r.h/r.n>=.5;HUMAN[r.sc]?(s?c.tp++:c.fn++):(s?c.fp++:c.tn++)});
  $("cm").innerHTML=`<table class="cm"><thead><tr><th>Realidad ↓ / Detector →</th><th>Persona</th><th>Nadie</th></tr></thead><tbody><tr><td>Había persona</td><td class="ok">${c.tp}</td><td class="${c.fn?"bad":""}">${c.fn}</td></tr><tr><td>No había nadie</td><td class="${c.fp?"bad":""}">${c.fp}</td><td class="ok">${c.tn}</td></tr></tbody></table>`;
  const se=c.tp/(c.tp+c.fn),sp=c.tn/(c.tn+c.fp),a=wilson(c.tp,c.tp+c.fn),b=wilson(c.tn,c.tn+c.fp);

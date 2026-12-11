@@ -56,14 +56,14 @@ def classify(win, th):
     """Apply the rules in order. The first one that holds decides the window.
 
     R1 a touch with a clear impulse: a person (confirmed by both sensors)
-    R4 low power: nobody (the phone is still)
-    R2 high power at low frequency: a person (probable: hands and steps are slow)
-    R3 high power at high frequency: a machine vibrating, not a person
+    R2 low power: nobody (the phone is still)
+    R3 high power at low frequency: a person (probable: hands and steps are slow)
+    R4 high power at high frequency: a machine vibrating, not a person
     """
     rule = np.select(
         [win["impulse"] >= th["k"], win["power"] < th["p0"], win["freq"] < th["f0"]],
-        ["R1", "R4", "R2"], "R3")
-    return win.assign(rule=rule, human=np.isin(rule, ["R1", "R2"]))
+        ["R1", "R2", "R3"], "R4")
+    return win.assign(rule=rule, human=np.isin(rule, ["R1", "R3"]))
 
 
 def verdict(win):

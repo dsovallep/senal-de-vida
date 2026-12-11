@@ -56,7 +56,7 @@ Corrección del 25 de noviembre: las potencias y frecuencias de la tabla anterio
 
 Dos observaciones nuevas:
 - Aliasing medido: en el parlante hay picos en 59,0 y 11,0 Hz, justo donde caerían el doble y el triple del tono (139,9 y 209,8 Hz) al muestrear a 198,8 Hz.
-- En la mesa, tocando, la frecuencia dominante es alta (22 a 96 Hz), como en una vibración. Por eso R1 (toques que coinciden) debe mirarse antes que R3.
+- En la mesa, tocando, la frecuencia dominante es alta (22 a 96 Hz), como en una vibración. Por eso R1 (toques que coinciden) debe mirarse antes que R4.
 
 ## Ensayo del 3 de diciembre
 

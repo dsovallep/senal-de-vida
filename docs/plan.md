@@ -47,7 +47,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - App de captura (`android/`) instalada en el A14. 8 pruebas JUnit y 27 de pytest pasan. En el teléfono quedan dos grabaciones de prueba del 25 (`..._r02_20261125-...`) marcadas como descartadas; no son datos. `trial_status` en `analysis/trials.py` dice si una grabación es buena, parcial, descartada o sin revisar.
 - Piloto: 8 grabaciones en `data/raw/pilot`; resultados en `docs/piloto.md`; 1 descartada y 1 parcial en `data/descartadas.csv`.
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
-- **8 de diciembre:** detector en vivo en la app (botón "Detector en vivo"): una respuesta cada 2 s, la pregunta que decidió y los últimos 30 s juzgados como una grabación. Es la misma regla que `analysis/rules.py`, copiada sin cambios (`android/.../detector`). Comprobado: con las 70 grabaciones da la misma regla que Python en las 1050 ventanas (`StreamDetectorTest`, contra `data/ventanas_python.csv` de `analysis/export_windows.py`), y los umbrales se leen de `reglas.json` en la prueba. En el A14: quieto en la mesa dice NADIE (R4); toques simulados por adb, sin golpe real, dan impulso 2,0 y siguen en NADIE. 18 pruebas JUnit y 34 de pytest pasan. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
+- **8 de diciembre:** detector en vivo en la app (botón "Detector en vivo"): una respuesta cada 2 s, la pregunta que decidió y los últimos 30 s juzgados como una grabación. Es la misma regla que `analysis/rules.py`, copiada sin cambios (`android/.../detector`). Comprobado: con las 70 grabaciones da la misma regla que Python en las 1050 ventanas (`StreamDetectorTest`, contra `data/ventanas_python.csv` de `analysis/export_windows.py`), y los umbrales se leen de `reglas.json` en la prueba. En el A14: quieto en la mesa dice NADIE (R2); toques simulados por adb, sin golpe real, dan impulso 2,0 y siguen en NADIE. 18 pruebas JUnit y 34 de pytest pasan. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
 - **10 de diciembre:** artículo empezado en `docs/articulo/articulo.md` (texto simple; se pasa a la plantilla IEEE el 13). David pidió que sea muy sencillo: lo tiene que entender y defender línea por línea. Se escribe por secciones y cada una se explica antes de seguir. Borrador: introducción y objetivos.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
@@ -59,13 +59,13 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - Ventanas de 2 s. Impulso: pico en ±100 ms dividido por la mediana de los 500 ms previos. El pico llega 10 a 20 ms antes de la hora del toque.
 - Potencia y espectro: con las muestras tal como llegan, sin pasarlas a una rejilla uniforme (la interpolación borraba vibraciones rápidas).
 - Curva de desfase: pasos de 10 ms, hasta 1 s; el control es el máximo de la curva con toques desplazados 1000 veces.
-- Reglas: R1 toques que coinciden = confirmado; R2 energía alta y frecuencia baja = probable; R3 energía alta y frecuencia alta = vibración, no; R4 energía baja = no.
+- Reglas, en el orden en que se preguntan: R1 toques que coinciden = confirmado; R2 energía baja = no; R3 energía alta y frecuencia baja = probable; R4 energía alta y frecuencia alta = vibración, no. (Hasta el 10 de diciembre se llamaban R1, R4, R2 y R3: se cambiaron solo los nombres, a pedido de David, para que el número sea el orden.)
 - Umbrales: se eligen con los datos de diseño por exactitud balanceada. El piloto no fija umbrales. Se separan los datos por grabación, no por ventana.
 - Resultados con intervalo de confianza de Wilson, por grabación y por escenario.
 - Se descarta solo por errores al grabar, nunca por el resultado, y nada se borra.
 - Tercer sensor posible: proximidad (ya se graba). Regresión logística: solo comparación opcional al final.
 - Límite que hay que declarar: una réplica sísmica comparte la banda de frecuencia de una mano.
-- Límite que hay que declarar (visto en vivo el 8 de diciembre): un toque muy suave en la mesa no sacude el celular, R1 no se cumple y, como está quieto, R4 dice NADIE. En las 30 grabaciones de mesa tocando, 94 % de los 189 toques pasaron el umbral (mediana 29 veces la calma; el 10 % más suave, 6,9 o menos). En la mano, 78 %, pero ahí R2 rescata la ventana. Bajar k daría más falsas alarmas (k es el percentil 99 de instantes al azar). No se cambia: las reglas están congeladas.
+- Límite que hay que declarar (visto en vivo el 8 de diciembre): un toque muy suave en la mesa no sacude el celular, R1 no se cumple y, como está quieto, R2 dice NADIE. En las 30 grabaciones de mesa tocando, 94 % de los 189 toques pasaron el umbral (mediana 29 veces la calma; el 10 % más suave, 6,9 o menos). En la mano, 78 %, pero ahí R3 rescata la ventana. Bajar k daría más falsas alarmas (k es el percentil 99 de instantes al azar). No se cambia: las reglas están congeladas.
 
 ## Pendientes que no hay que olvidar
 

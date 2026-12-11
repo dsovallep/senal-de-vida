@@ -9,13 +9,15 @@ Cada grabación se corta en ventanas de 2 s. Para cada ventana se prueban las re
 | Regla | Condición | Decisión | Idea |
 |---|---|---|---|
 | R1 | Hay un toque y, a la vez, un golpe: pico en ±100 ms al menos **k = 5,8** veces la calma de los 500 ms previos | Persona (confirmada) | Los dos sensores dicen lo mismo al mismo tiempo |
-| R4 | Energía menor que **p0 = 0,0065 m²/s⁴** | Nadie | El celular está quieto |
-| R2 | Energía alta y frecuencia dominante menor que **f0 = 36 Hz** | Persona (probable) | Manos y pasos son lentos |
-| R3 | Energía alta y frecuencia de 36 Hz o más | Nadie (vibración) | Las máquinas vibran rápido |
+| R2 | Energía menor que **p0 = 0,0065 m²/s⁴** | Nadie | El celular está quieto |
+| R3 | Energía alta y frecuencia dominante menor que **f0 = 36 Hz** | Persona (probable) | Manos y pasos son lentos |
+| R4 | Energía alta y frecuencia de 36 Hz o más | Nadie (vibración) | Las máquinas vibran rápido |
 
 Una grabación cuenta como "con persona" si al menos la mitad de sus ventanas lo son.
 
-Como un portero: primero pregunta "¿alguien tocó el timbre y se oyó el golpe en la puerta?" (R1). Si no, "¿la casa está en silencio?" (R4). Si hay ruido, "¿son pasos (lento) o la lavadora (rápido)?" (R2 y R3).
+**Cambio de nombres (10 de diciembre).** En el tag `reglas-v1` la regla de "quieto" se llamaba R4, la de "lento" R2 y la de "rápido" R3, como en la propuesta. Se renombraron para que el número sea el orden en que se preguntan. No cambió nada más: mismas condiciones, mismo orden y mismos umbrales (`reglas.json` no cambió), y las 1050 ventanas reciben la misma decisión que antes.
+
+Como un portero: primero pregunta "¿alguien tocó el timbre y se oyó el golpe en la puerta?" (R1). Si no, "¿la casa está en silencio?" (R2). Si hay ruido, "¿son pasos (lento) o la lavadora (rápido)?" (R3 y R4).
 
 ## Cómo se eligió cada número
 
@@ -27,9 +29,9 @@ Figuras: `docs/figuras/design/1_energia_y_frecuencia.png` (las ventanas y las l�
 
 ## Lo que ya se ve en el diseño
 
-- **R1 es la que hace falta en la mesa**: 47 ventanas de "mesa, tocando" solo las reconoce R1. Sin el toque, su vibración es corta y rápida (unos 39 Hz) y R3 la tomaría por una máquina.
-- **Punto débil**: 11 ventanas del iPhone vibrando tienen el pico en unos 9 Hz (no en 63 Hz) y R2 las toma por una mano. Puede ser un alias o la mesa resonando; no se comprobó. Ninguna grabación entera falló por eso.
-- Límite conocido: una réplica sísmica estaría en la misma banda lenta que una mano, así que R2 no las separa.
+- **R1 es la que hace falta en la mesa**: 47 ventanas de "mesa, tocando" solo las reconoce R1. Sin el toque, su vibración es corta y rápida (unos 39 Hz) y R4 la tomaría por una máquina.
+- **Punto débil**: 11 ventanas del iPhone vibrando tienen el pico en unos 9 Hz (no en 63 Hz) y R3 las toma por una mano. Puede ser un alias o la mesa resonando; no se comprobó. Ninguna grabación entera falló por eso.
+- Límite conocido: una réplica sísmica estaría en la misma banda lenta que una mano, así que R3 no las separa.
 
 ## Correlación entre los sensores (resultados en `docs/resultados-design.md`)
 

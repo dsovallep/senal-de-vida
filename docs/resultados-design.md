@@ -34,13 +34,13 @@ Generado con `python analysis/evaluate.py design`. No editar a mano.
 
 | Escenario | Persona | Ventanas acertadas | Grabaciones acertadas | R1 | R2 | R3 | R4 |
 |---|---|---|---|---|---|---|---|
-| Quieto en la mesa | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 0 | 75 |
-| Junto a otro celular vibrando | no | 64/75 = 85% (IC 95 %: 76% a 92%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 11 | 64 | 0 |
-| Sobre un parlante (60 a 80 Hz) | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 75 | 0 |
-| En la mano, tocando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 60 | 15 | 0 | 0 |
-| En la mano, sin tocar | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 75 | 0 | 0 |
-| En la mesa, tocando | sí | 73/75 = 97% (IC 95 %: 91% a 99%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 73 | 0 | 0 | 2 |
-| En el bolsillo, caminando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 75 | 0 | 0 |
+| Quieto en la mesa | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 75 | 0 | 0 |
+| Junto a otro celular vibrando | no | 64/75 = 85% (IC 95 %: 76% a 92%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 11 | 64 |
+| Sobre un parlante (60 a 80 Hz) | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 0 | 75 |
+| En la mano, tocando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 60 | 0 | 15 | 0 |
+| En la mano, sin tocar | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 75 | 0 |
+| En la mesa, tocando | sí | 73/75 = 97% (IC 95 %: 91% a 99%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 73 | 2 | 0 | 0 |
+| En el bolsillo, caminando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 75 | 0 |
 
 Ventanas que solo R1 (toque con golpe) reconoce como persona: 47 de 133 decididas por R1 (En la mesa, tocando: 47).
 

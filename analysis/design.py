@@ -77,9 +77,9 @@ def figure_power_frequency(win, th):
                    alpha=0.6, label=LABELS[name])
     ax.axhline(th["p0"], color=INK, lw=1)
     ax.axvline(th["f0"], color=INK, lw=1)
-    ax.text(1.1, th["p0"] * 0.55, "R4: poca energía → no", color=MUTED, va="top")
-    ax.text(1.1, 40, "R2: energía y frecuencia baja → sí", color=MUTED)
-    ax.text(th["f0"] + 1, 40, "R3: energía y frecuencia alta → no", color=MUTED)
+    ax.text(1.1, th["p0"] * 0.55, "R2: poca energía → no", color=MUTED, va="top")
+    ax.text(1.1, 40, "R3: energía y frecuencia baja → sí", color=MUTED)
+    ax.text(th["f0"] + 1, 40, "R4: energía y frecuencia alta → no", color=MUTED)
     ax.set(xscale="log", yscale="log", xlabel="Frecuencia dominante (Hz)",
            ylabel="Energía de la ventana (m²/s⁴)", ylim=(1e-3, 100),
            title="Cada punto es una ventana de 2 s (azul: con persona; naranja: sin persona)")

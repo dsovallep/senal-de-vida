@@ -32,7 +32,7 @@ class StreamDetectorTest {
         val windows = feed(d, 10.0, bumpS = 2.99)
         assertEquals(Rule.R1, windows[1].rule)
         assertEquals(1, windows[1].touches)
-        assertEquals(Rule.R4, windows[0].rule)
+        assertEquals(Rule.R2, windows[0].rule)
     }
 
     @Test

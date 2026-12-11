@@ -32,13 +32,13 @@ Generado con `python analysis/evaluate.py eval`. No editar a mano.
 
 | Escenario | Persona | Ventanas acertadas | Grabaciones acertadas | R1 | R2 | R3 | R4 |
 |---|---|---|---|---|---|---|---|
-| Quieto en la mesa | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 0 | 75 |
-| Junto a otro celular vibrando | no | 32/75 = 43% (IC 95 %: 32% a 54%) | 2/5 = 40% (IC 95 %: 12% a 77%) | 0 | 43 | 29 | 3 |
-| Sobre un parlante (60 a 80 Hz) | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 75 | 0 |
-| En la mano, tocando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 59 | 16 | 0 | 0 |
-| En la mano, sin tocar | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 75 | 0 | 0 |
-| En la mesa, tocando | sí | 66/75 = 88% (IC 95 %: 79% a 94%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 66 | 0 | 2 | 7 |
-| En el bolsillo, caminando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 75 | 0 | 0 |
+| Quieto en la mesa | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 75 | 0 | 0 |
+| Junto a otro celular vibrando | no | 32/75 = 43% (IC 95 %: 32% a 54%) | 2/5 = 40% (IC 95 %: 12% a 77%) | 0 | 3 | 43 | 29 |
+| Sobre un parlante (60 a 80 Hz) | no | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 0 | 75 |
+| En la mano, tocando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 59 | 0 | 16 | 0 |
+| En la mano, sin tocar | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 75 | 0 |
+| En la mesa, tocando | sí | 66/75 = 88% (IC 95 %: 79% a 94%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 66 | 7 | 0 | 2 |
+| En el bolsillo, caminando | sí | 75/75 = 100% (IC 95 %: 95% a 100%) | 5/5 = 100% (IC 95 %: 57% a 100%) | 0 | 0 | 75 | 0 |
 
 Ventanas que solo R1 (toque con golpe) reconoce como persona: 45 de 125 decididas por R1 (En la mesa, tocando: 45).
 

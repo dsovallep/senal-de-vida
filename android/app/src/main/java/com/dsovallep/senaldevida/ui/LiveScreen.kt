@@ -93,8 +93,8 @@ private fun Questions(w: WindowResult) {
     val touch = if (w.touches == 0) "sin toques" else "${w.touches} toque(s), golpe ${fmt(w.impulse, 1)} veces la calma"
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Question(w.rule == Rule.R1, "1. ¿Un toque con golpe? (umbral ${fmt(th.k, 1)})", touch)
-        Question(w.rule == Rule.R4, "2. ¿Casi quieto? (energía menor que ${fmt(th.p0, 4)})", "energía ${fmt(w.power, 4)} m²/s⁴")
-        Question(w.rule == Rule.R2 || w.rule == Rule.R3, "3. ¿Lento? (frecuencia menor que ${fmt(th.f0, 0)} Hz)", "frecuencia ${fmt(w.freqHz, 1)} Hz")
+        Question(w.rule == Rule.R2, "2. ¿Casi quieto? (energía menor que ${fmt(th.p0, 4)})", "energía ${fmt(w.power, 4)} m²/s⁴")
+        Question(w.rule == Rule.R3 || w.rule == Rule.R4, "3. ¿Lento? (frecuencia menor que ${fmt(th.f0, 0)} Hz)", "frecuencia ${fmt(w.freqHz, 1)} Hz")
     }
 }
 

@@ -136,4 +136,4 @@ Respuesta: la energía dice *cuánto* se sacude, no *quién* lo sacude. Hay dos 
 1. **Dónde está la energía (figura 4):** en el parlante casi toda está en una sola aguja, a 70 Hz (derecha, rápido). En una persona está a la izquierda, en pocos hertz. Una mano no puede ir y venir 70 veces por segundo.
 2. **No hay toques que coincidan (figuras 1 y 3):** ningún dedo tocó la pantalla, así que no hay agujas junto a toques.
 
-Por eso la regla R3 dice: energía alta y frecuencia alta = vibración, no es una persona.
+Por eso la regla R4 dice: energía alta y frecuencia alta = vibración, no es una persona.

@@ -21,9 +21,9 @@ class RulesTest {
         val th = Thresholds.FROZEN
         // A clear impulse wins even in a still phone or next to a machine.
         assertEquals(Rule.R1, classify(th.k, 0.0, 70.0))
-        assertEquals(Rule.R4, classify(0.0, th.p0 / 2, 5.0))
-        assertEquals(Rule.R2, classify(0.0, 1.0, 9.5))
-        assertEquals(Rule.R3, classify(0.0, 1.0, th.f0))
+        assertEquals(Rule.R2, classify(0.0, th.p0 / 2, 5.0))
+        assertEquals(Rule.R3, classify(0.0, 1.0, 9.5))
+        assertEquals(Rule.R4, classify(0.0, 1.0, th.f0))
     }
 
     @Test
