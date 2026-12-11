@@ -29,7 +29,7 @@ Después de un desastre, como un terremoto, los rescatistas necesitan saber dón
 
 Cada sensor, por separado, tiene un punto débil. La pantalla táctil es la prueba más directa de que hay una persona, pero también puede registrar toques falsos, por ejemplo con agua o escombros sobre ella. El acelerómetro, el sensor que mide cómo se mueve el teléfono, siempre está funcionando, pero se mueve igual con una mano que con la vibración de una máquina.
 
-La idea central del proyecto es que **un toque real sacude un poco el teléfono**. En el mismo instante del toque, el acelerómetro registra un pequeño golpe. Este efecto es tan claro que otros autores lograron adivinar en qué parte de la pantalla tocaba una persona usando solo el acelerómetro (Xu et al., 2012). Por eso, si los dos sensores dicen lo mismo al mismo tiempo, la evidencia es más fuerte que la de cada uno por separado, igual que dos testigos que cuentan la misma historia sin haberse puesto de acuerdo.
+La idea central del proyecto es que **un toque real sacude un poco el teléfono**. En el mismo instante del toque, el acelerómetro registra un pequeño golpe. Este efecto es tan claro que otros autores lograron adivinar en qué parte de la pantalla tocaba una persona usando solo el acelerómetro (Xu et al., 2012). Por eso, si los dos sensores dicen lo mismo al mismo tiempo, la evidencia es más fuerte que la de cada uno por separado.
 
 Para probarlo se hizo una aplicación que graba los dos sensores en un Samsung Galaxy A14. Con ella se hicieron 70 grabaciones de 30 s en siete situaciones, con persona y sin persona. Con la mitad de las grabaciones se eligieron cuatro reglas de decisión y sus umbrales; con la otra mitad, que no se había mirado, se midió cuánto aciertan.
 
@@ -41,8 +41,8 @@ El resto del artículo está organizado así: la sección II presenta los objeti
 
 **Objetivos específicos.**
 
-1. Grabar al mismo tiempo, con el mismo reloj, el acelerómetro y los toques en la pantalla.
-2. Describir la señal del acelerómetro en distintas situaciones con dos medidas por cada tramo de 2 s: cuánta fuerza tiene el movimiento (potencia) y qué tan rápido se repite (frecuencia dominante).
+1. Grabar el acelerómetro y los toques en la pantalla con la misma hora, para poder saber si un golpe y un toque ocurrieron en el mismo instante.
+2. Cortar la señal del acelerómetro en tramos de 2 s y medir dos cosas en cada uno: qué tan fuerte se mueve el teléfono (potencia) y qué tan rápido se repite ese movimiento (frecuencia dominante).
 3. Medir la relación entre los dos sensores: si el golpe aparece justo cuando hay un toque y cuánta información da uno sobre el otro (información mutua).
 4. Diseñar cuatro reglas que decidan "persona" o "nadie" y ponerlas a funcionar dentro de la aplicación.
 5. Medir los aciertos con grabaciones que no se usaron para diseñar las reglas: cuántas veces reconoce a la persona cuando la hay y cuántas veces dice "nadie" cuando no la hay.
