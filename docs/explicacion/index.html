@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo decide el detector</title>
-<meta name="claude:search" content="Explicación interactiva, paso a paso, de un detector que decide si una persona está manejando un celular a partir del acelerómetro y de los toques en la pantalla. Se ve una grabación cortada en ventanas de 2 segundos, se mueven los umbrales de energía, frecuencia y golpe, y se ven en vivo los aciertos, la información mutua y la matriz de confusión. Parece un sismógrafo con controles.">
+<meta name="claude:search" content="Explicación interactiva, paso a paso, de un detector que decide si una persona está manejando un celular a partir del acelerómetro y de los toques en la pantalla. Se ve una grabación cortada en ventanas de 2 segundos, se mueven los umbrales de potencia, frecuencia y golpe, y se ven en vivo los aciertos, la información mutua y la matriz de confusión. Parece un sismógrafo con controles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +68,7 @@ nav a{color:var(--dblue)}
 <div class="fig strip"><svg id="strip" role="img" aria-label="Grabación con sus ventanas"></svg></div>
 <div class="key"><span><i style="background:var(--dblue)"></i>R1 persona: toque con golpe</span><span><i style="background:var(--blue);opacity:.45"></i>R3 persona: sacudida lenta</span><span><i style="background:var(--org);opacity:.55"></i>R4 nadie: vibración rápida</span><span><i style="background:var(--grey)"></i>R2 nadie: quieto</span></div>
 <div class="card why" id="why" aria-live="polite"></div>
-<nav class="scroll" aria-label="Pasos"><a href="#ventanas">1 Ventanas</a><a href="#energia">2 Energía</a><a href="#frecuencia">3 Frecuencia</a><a href="#mapa">4 Los umbrales</a><a href="#golpe">5 El golpe</a><a href="#info">6 Información mutua</a><a href="#nota">7 La nota</a><a href="#glosario">Glosario</a></nav>
+<nav class="scroll" aria-label="Pasos"><a href="#ventanas">1 Ventanas</a><a href="#energia">2 Potencia</a><a href="#frecuencia">3 Frecuencia</a><a href="#mapa">4 Los umbrales</a><a href="#golpe">5 El golpe</a><a href="#info">6 Información mutua</a><a href="#nota">7 La nota</a><a href="#glosario">Glosario</a></nav>
 </div>
 </header>
 
@@ -89,13 +89,13 @@ nav a{color:var(--dblue)}
 
 <section class="band" id="energia"><div class="wrap step">
 <div>
-<h2>2. ¿Cuánto se sacude? La energía</h2>
-<p>Imagina un vaso de agua. Si nadie lo toca, el agua está lisa. Si alguien camina cerca, se ondula un poco. Si lo sacudes, salpica. La <b>energía</b> de una ventana mide eso: qué tan fuerte se mueve.</p>
+<h2>2. ¿Cuánto se sacude? La potencia</h2>
+<p>Imagina un vaso de agua. Si nadie lo toca, el agua está lisa. Si alguien camina cerca, se ondula un poco. Si lo sacudes, salpica. La <b>potencia</b> de una ventana mide eso: qué tan fuerte se mueve.</p>
 <p>Cómo se calcula: a cada muestra (ya sin la gravedad) se le saca el cuadrado, que la vuelve positiva y hace pesar más las sacudidas grandes; se suman las tres direcciones y se promedia en la ventana. La unidad es m²/s⁴ (metros por segundo al cuadrado, al cuadrado: no hace falta imaginarla, solo comparar).</p>
-<p><b>Regla R2:</b> si la energía es menor que <b>p0</b>, el celular está quieto: no hay nadie.</p>
+<p><b>Regla R2:</b> si la potencia es menor que <b>p0</b>, el celular está quieto: no hay nadie.</p>
 </div>
 <div>
-<div class="fig" style="min-height:280px"><svg id="energy" role="img" aria-label="Energía típica de cada escenario"></svg></div>
+<div class="fig" style="min-height:280px"><svg id="energy" role="img" aria-label="Potencia típica de cada escenario"></svg></div>
 <p class="note">Cada punto es una ventana de tus grabaciones de evaluación. La escala salta de 10 en 10: cada raya vale diez veces la de abajo, porque el parlante sacude unas 5000 veces más que la mesa quieta. La línea es p0.</p>
 </div>
 </div></section>
@@ -105,8 +105,8 @@ nav a{color:var(--dblue)}
 <h2>3. ¿Rápido o lento? La frecuencia</h2>
 <p>Una sacudida es un ir y venir. La <b>frecuencia</b> cuenta cuántas idas y vueltas hay en un segundo, y se mide en <b>hercios (Hz)</b>: 1 Hz es una vuelta por segundo, como un columpio lento; 60 Hz son sesenta vueltas por segundo, como el zumbido de un motor.</p>
 <p>Las personas somos lentas: los pasos van a 1 o 2 Hz y el temblor de la mano a unos 8 a 12 Hz. Las máquinas son rápidas: el parlante a 60 a 80 Hz y el iPhone a 63 Hz.</p>
-<p>En una ventana suenan muchas frecuencias a la vez, como un coro. La <b>frecuencia dominante</b> es la voz que más fuerte canta. Para encontrarla se usa la <b>DFT</b> (transformada discreta de Fourier): una cuenta que separa la sacudida en sus "voces" y dice cuánta energía tiene cada una.</p>
-<p><b>Regla R3:</b> energía alta y dominante menor que <b>f0</b>: es lento, es una persona. <b>Regla R4:</b> energía alta y dominante de f0 o más: es una máquina.</p>
+<p>En una ventana suenan muchas frecuencias a la vez, como un coro. La <b>frecuencia dominante</b> es la voz que más fuerte canta. Para encontrarla se usa la <b>DFT</b> (transformada discreta de Fourier): una cuenta que separa la sacudida en sus "voces" y dice cuánta potencia tiene cada una.</p>
+<p><b>Regla R3:</b> potencia alta y dominante menor que <b>f0</b>: es lento, es una persona. <b>Regla R4:</b> potencia alta y dominante de f0 o más: es una máquina.</p>
 </div>
 <div>
 <div class="ctrl"><label for="hz">Frecuencia</label><input type="range" id="hz" min="1" max="80" step="0.5" value="9"><output id="hzo"></output></div>
@@ -118,7 +118,7 @@ nav a{color:var(--dblue)}
 
 <section class="band" id="mapa"><div class="wrap">
 <h2>4. Tú pones los umbrales</h2>
-<p>Un <b>umbral</b> es una raya: de un lado se dice "sí", del otro "no". Aquí están todas las ventanas en un mapa: hacia la derecha, más rápido; hacia arriba, más energía. Mueve p0 (raya horizontal) y f0 (raya vertical) y mira cómo cambian los aciertos. Las ventanas con anillo ya las decidió R1 (toque con golpe), así que los umbrales no las tocan.</p>
+<p>Un <b>umbral</b> es una raya: de un lado se dice "sí", del otro "no". Aquí están todas las ventanas en un mapa: hacia la derecha, más rápido; hacia arriba, más potencia. Mueve p0 (raya horizontal) y f0 (raya vertical) y mira cómo cambian los aciertos. Las ventanas con anillo ya las decidió R1 (toque con golpe), así que los umbrales no las tocan.</p>
 <div class="chips"><button id="phD" aria-pressed="false">Datos de diseño (con los que se eligieron)</button><button id="phE" aria-pressed="true">Datos de evaluación (el examen)</button><button id="reset">Volver a los valores congelados</button></div>
 <div class="step">
 <div>
@@ -127,7 +127,7 @@ nav a{color:var(--dblue)}
 <div class="stats" id="mstats"></div>
 <div class="box" id="mnote"></div>
 </div>
-<div><div class="fig" style="min-height:420px"><svg id="map" role="img" aria-label="Mapa de energía contra frecuencia"></svg></div>
+<div><div class="fig" style="min-height:420px"><svg id="map" role="img" aria-label="Mapa de potencia contra frecuencia"></svg></div>
 <div class="key"><span><i style="background:var(--blue)"></i>Con persona</span><span><i style="background:var(--org)"></i>Sin persona</span><span>○ decidida por R1</span></div></div>
 </div>
 </div></section>
@@ -183,8 +183,8 @@ nav a{color:var(--dblue)}
 <dt>Muestra</dt><dd>Una medida del acelerómetro. El A14 toma 199 por segundo.</dd>
 <dt>Hz (hercio)</dt><dd>Vueltas por segundo. Sirve para la frecuencia de una sacudida y para cuántas muestras se toman.</dd>
 <dt>Ventana</dt><dd>Pedazo de 2 s de la grabación. Cada una se decide por separado.</dd>
-<dt>Energía</dt><dd>Promedio del cuadrado de la sacudida, sin la gravedad. Cuánto se mueve.</dd>
-<dt>Frecuencia dominante</dt><dd>La frecuencia con más energía en la ventana, hallada con la DFT.</dd>
+<dt>Potencia</dt><dd>Promedio del cuadrado de la sacudida, sin la gravedad. Cuánto se mueve.</dd>
+<dt>Frecuencia dominante</dt><dd>La frecuencia con más potencia en la ventana, hallada con la DFT.</dd>
 <dt>DFT</dt><dd>Cuenta que separa una señal en sus frecuencias, como separar las voces de un coro.</dd>
 <dt>Nyquist</dt><dd>Con 199 muestras por segundo solo se ven bien frecuencias hasta la mitad, 99,4 Hz. Lo más rápido se disfraza de otra frecuencia (alias).</dd>
 <dt>Umbral</dt><dd>Valor frontera de una regla: k, p0 y f0.</dd>
@@ -233,7 +233,7 @@ function why(){const tr=D.trace[st.sc],i=st.win,el=$("why");
  const w=D.win.find(r=>r.ph==="e"&&r.id===tr.id.slice(-6)+"e"&&r.n===i);
  const steps=[];
  steps.push(w.imp>0?`¿Toque con golpe? El golpe más fuerte fue ${fmt(w.imp)} veces la calma; hace falta ${fmt(TH.k)}. ${w.imp>=TH.k?"<b>Sí → R1.</b>":"No alcanza."}`:"¿Toque con golpe? No hubo toques en esta ventana.");
- if(w.imp<TH.k){steps.push(`¿Quieto? Energía ${fmt(w.P,4)} m²/s⁴; el límite p0 es ${fmt(TH.p0,4)}. ${w.P<TH.p0?"<b>Sí, quieto → R2.</b>":"No: se sacude."}`);
+ if(w.imp<TH.k){steps.push(`¿Quieto? Potencia ${fmt(w.P,4)} m²/s⁴; el límite p0 es ${fmt(TH.p0,4)}. ${w.P<TH.p0?"<b>Sí, quieto → R2.</b>":"No: se sacude."}`);
   if(w.P>=TH.p0)steps.push(`¿Lento o rápido? Frecuencia dominante ${fmt(w.f)} Hz; la frontera f0 es ${fmt(TH.f0,0)} Hz. <b>${w.f<TH.f0?"Lento → R3.":"Rápido → R4."}</b>`);}
  el.innerHTML=`<p>${head}</p><p><b>Ventana ${i+1}</b> (segundos ${i*2} a ${i*2+2}): ${RULE[rule(w,TH)]}.</p><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;}
 function drawEnergy(){const s=$("energy"),W=s.clientWidth,H=s.clientHeight,L=W<520?120:190,R=16,T=10,B=28,sc=Object.keys(NAMES),rh=(H-T-B)/sc.length;
@@ -247,7 +247,7 @@ function drawWave(){const s=$("wave"),W=s.clientWidth,H=s.clientHeight,L=8,R=8,T
  let h=[0,.25,.5,.75,1].map(t=>`<text x="${L+(W-L-R)*t}" y="${H-6}" text-anchor="${t==0?"start":t==1?"end":"middle"}">${fmt(t,2)} s</text>`).join("");
  s.innerHTML=h+`<polyline fill="none" stroke="${st.two||st.hz>=TH.f0?"var(--org)":"var(--blue)"}" stroke-width="1.3" points="${p.join(" ")}"/>`;
  $("hzo").textContent=st.two?"62,9 + 72,4 Hz":fmt(st.hz)+" Hz";
- $("wavenote").innerHTML=st.two?"Las dos ondas rápidas juntas suben y bajan de tamaño unas 9,5 veces por segundo: ese latido lento puede engañar al detector.":`Un segundo completo: ${fmt(st.hz)} idas y vueltas. Con f0 = ${fmt(TH.f0,0)} Hz, el detector la llamaría <b>${st.hz<TH.f0?"lenta (persona, R3)":"rápida (máquina, R4)"}</b> si tiene energía.`;}
+ $("wavenote").innerHTML=st.two?"Las dos ondas rápidas juntas suben y bajan de tamaño unas 9,5 veces por segundo: ese latido lento puede engañar al detector.":`Un segundo completo: ${fmt(st.hz)} idas y vueltas. Con f0 = ${fmt(TH.f0,0)} Hz, el detector la llamaría <b>${st.hz<TH.f0?"lenta (persona, R3)":"rápida (máquina, R4)"}</b> si tiene potencia.`;}
 function mapStats(){const t={k:TH.k,p0:st.p0,f0:st.f0},ws=D.win.filter(w=>w.ph===st.phase);
  let tp=0,np=0,tn=0,nn=0;const rec={};
  ws.forEach(w=>{const hm=isHuman(rule(w,t));if(HUMAN[w.sc]){np++;tp+=hm}else{nn++;tn+=!hm}(rec[w.id]??=({sc:w.sc,h:0,n:0})).h+=hm;rec[w.id].n++});
@@ -260,7 +260,7 @@ function drawMap(){const s=$("map"),W=s.clientWidth,H=s.clientHeight,L=52,R=12,T
  const x=v=>L+(W-L-R)*(lg(v)-lg(0.8))/(lg(110)-lg(0.8)),y=v=>T+(H-T-B)*(1-(lg(Math.max(v,0.0011))-lg(0.001))/(lg(50)-lg(0.001)));let h="";
  [1,2,5,10,20,50,100].forEach(v=>{if(W<520&&(v==2||v==20))return;h+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${x(v)}" y="${H-B+16}" text-anchor="middle">${v}</text>`});
  axisLog(0.001,50).forEach(v=>{h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v>=1?v:v.toString().replace(".",",")}</text>`});
- h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Frecuencia dominante (Hz)</text><text transform="translate(12 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Energía (m²/s⁴)</text>`;
+ h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Frecuencia dominante (Hz)</text><text transform="translate(12 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Potencia (m²/s⁴)</text>`;
  D.win.filter(w=>w.ph===st.phase).forEach(w=>{const c=HUMAN[w.sc]?"var(--blue)":"var(--org)";h+=w.imp>=TH.k?`<circle cx="${x(w.f)}" cy="${y(w.P)}" r="4" fill="none" stroke="${c}" opacity=".7"/>`:`<circle cx="${x(w.f)}" cy="${y(w.P)}" r="3.2" fill="${c}" opacity=".6"/>`});
  h+=`<line x1="${L}" x2="${W-R}" y1="${y(st.p0)}" y2="${y(st.p0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${x(st.f0)}" x2="${x(st.f0)}" y1="${T}" y2="${y(st.p0)}" stroke="var(--ink)" stroke-width="2"/>`;
  h+=`<text x="${L+6}" y="${T+14}" text-anchor="start">R3: persona</text><text x="${W-R-6}" y="${T+14}" text-anchor="end">R4: máquina</text><text x="${W-R-6}" y="${y(st.p0)+16}" text-anchor="end">R2: quieto</text>`;

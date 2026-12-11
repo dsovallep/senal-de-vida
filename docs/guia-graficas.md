@@ -102,7 +102,7 @@ Lección: el movimiento y el toque están unidos de verdad, y el movimiento lleg
 Un espectro es la lista de "notas" de una vibración con su volumen, como un prisma que separa la luz en colores. La herramienta que separa la mezcla se llama **DFT** (Transformada Discreta de Fourier).
 
 - Eje horizontal: frecuencia en Hz, de 0 a 99 (termina ahí por Nyquist). Izquierda = movimientos lentos; derecha = rápidos.
-- Eje vertical: cuánta sacudida hay a esa velocidad, en escala logarítmica. La unidad (m/s²)²/Hz significa "energía de sacudón en cada tajadita de 1 Hz". La energía es el sacudón multiplicado por sí mismo, para que un empujón a un lado y otro al lado contrario no se cancelen. Para leerla basta: más arriba = más vibración a esa velocidad.
+- Eje vertical: cuánta sacudida hay a esa velocidad, en escala logarítmica. La unidad (m/s²)²/Hz significa "potencia de sacudón en cada tajadita de 1 Hz". La potencia es el sacudón multiplicado por sí mismo, para que un empujón a un lado y otro al lado contrario no se cancelen. Para leerla basta: más arriba = más vibración a esa velocidad.
 - Azul = hay una persona. Naranja = no hay persona.
 
 | Cuadrito | Forma | Qué significa |
@@ -130,10 +130,10 @@ Lección: las personas mueven el celular despacio (izquierda) y las máquinas lo
 
 ## Pregunta de práctica
 
-**Si el parlante tiene más energía que la mano, ¿cómo sabe el sistema que no es una persona?**
+**Si el parlante tiene más potencia que la mano, ¿cómo sabe el sistema que no es una persona?**
 
-Respuesta: la energía dice *cuánto* se sacude, no *quién* lo sacude. Hay dos pistas:
-1. **Dónde está la energía (figura 4):** en el parlante casi toda está en una sola aguja, a 70 Hz (derecha, rápido). En una persona está a la izquierda, en pocos hertz. Una mano no puede ir y venir 70 veces por segundo.
+Respuesta: la potencia dice *cuánto* se sacude, no *quién* lo sacude. Hay dos pistas:
+1. **Dónde está la potencia (figura 4):** en el parlante casi toda está en una sola aguja, a 70 Hz (derecha, rápido). En una persona está a la izquierda, en pocos hertz. Una mano no puede ir y venir 70 veces por segundo.
 2. **No hay toques que coincidan (figuras 1 y 3):** ningún dedo tocó la pantalla, así que no hay agujas junto a toques.
 
-Por eso la regla R4 dice: energía alta y frecuencia alta = vibración, no es una persona.
+Por eso la regla R4 dice: potencia alta y frecuencia alta = vibración, no es una persona.

@@ -68,4 +68,4 @@ Dos observaciones nuevas:
 
 - El iPhone vibró los 30 s sin pausas (el celular del piloto se detenía). Solo un cuarto de segundo de los 122 quedó bajo.
 - Es otro vibrador: 62,9 Hz en vez de 50,0 Hz. Los 62,9 Hz también pueden ser un alias (198,8 - 62,9 = 135,9 Hz).
-- Caso difícil: la potencia del iPhone (0,016) es parecida a la de la mano quieta (0,012). La energía sola no los separa; la frecuencia sí (62,9 Hz frente a 6 a 12 Hz).
+- Caso difícil: la potencia del iPhone (0,016) es parecida a la de la mano quieta (0,012). La potencia sola no los separa; la frecuencia sí (62,9 Hz frente a 6 a 12 Hz).

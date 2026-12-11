@@ -35,7 +35,7 @@ En cada sesión, unos 30 minutos son para explicar el concepto del día desde ce
 2. **Hecho.** App: franja con el escenario (verde = sí, naranja = no), instrucción y botón Cancelar en la cuenta regresiva (la confusión de escenario causó un descarte).
 3. **Hecho** (`docs/figuras/piloto`, resultados en `docs/piloto.md`). Gráficas del piloto: señal con los toques marcados, promedio sincronizado con el toque, curva de desfase con control, espectros por escenario.
 4. **Hecho** (borrador hasta el control 1; `analysis/campaign.py` cuenta las grabaciones y avisa errores). Guía paso a paso para la campaña de diseño (`docs/protocolo.md`).
-5. **Hecho** (en la sesión). Explicar con esas gráficas: muestreo, energía y frecuencia.
+5. **Hecho** (en la sesión). Explicar con esas gráficas: muestreo, potencia y frecuencia.
 
 Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. No desinstalarla: eso las borra.
 
@@ -59,7 +59,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - Ventanas de 2 s. Impulso: pico en ±100 ms dividido por la mediana de los 500 ms previos. El pico llega 10 a 20 ms antes de la hora del toque.
 - Potencia y espectro: con las muestras tal como llegan, sin pasarlas a una rejilla uniforme (la interpolación borraba vibraciones rápidas).
 - Curva de desfase: pasos de 10 ms, hasta 1 s; el control es el máximo de la curva con toques desplazados 1000 veces.
-- Reglas, en el orden en que se preguntan: R1 toques que coinciden = confirmado; R2 energía baja = no; R3 energía alta y frecuencia baja = probable; R4 energía alta y frecuencia alta = vibración, no. (Hasta el 10 de diciembre se llamaban R1, R4, R2 y R3: se cambiaron solo los nombres, a pedido de David, para que el número sea el orden.)
+- Reglas, en el orden en que se preguntan: R1 toques que coinciden = confirmado; R2 potencia baja = no; R3 potencia alta y frecuencia baja = probable; R4 potencia alta y frecuencia alta = vibración, no. (Hasta el 10 de diciembre se llamaban R1, R4, R2 y R3: se cambiaron solo los nombres, a pedido de David, para que el número sea el orden.)
 - Umbrales: se eligen con los datos de diseño por exactitud balanceada. El piloto no fija umbrales. Se separan los datos por grabación, no por ventana.
 - Resultados con intervalo de confianza de Wilson, por grabación y por escenario.
 - Se descarta solo por errores al grabar, nunca por el resultado, y nada se borra.
