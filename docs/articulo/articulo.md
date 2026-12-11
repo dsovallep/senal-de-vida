@@ -73,7 +73,7 @@ Lo que irá: matriz de confusión por grabación y por ventana, la tabla por esc
 
 ## VII. Conclusiones — pendiente
 
-Lo que irá: qué se logró, los límites (una réplica de un sismo se mueve tan lento como una mano; un toque muy suave en la mesa no sacude el teléfono; los toques solo se leen dentro de la aplicación; una persona inmóvil no se detecta; un solo teléfono) y qué se podría hacer después.
+Lo que irá: qué se logró, los límites (una réplica de un sismo, o una máquina que vibra lento, como una lavadora centrifugando a unos 20 Hz, se mueve tan lento como una mano y la R2 diría "persona"; no se probó; un toque muy suave en la mesa no sacude el teléfono; los toques solo se leen dentro de la aplicación; una persona inmóvil no se detecta; un solo teléfono) y qué se podría hacer después.
 
 ## Declaración de uso de inteligencia artificial — pendiente
 
