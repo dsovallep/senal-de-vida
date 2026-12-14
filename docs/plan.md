@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-12-14 (marco teórico escrito). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
+Última actualización: 2026-12-14 (artículo completo, diapositivas y guion). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
 
 **Actualización del 8 de diciembre (correo de la profesora):** David sustenta el **16 de diciembre**. El artículo (plantilla IEEE que ella anexó) y la presentación se suben a Moodle **antes del inicio de esa clase**; no se reciben por correo. Sustentación de **10 minutos máximo**, sin prórroga, más 5 de preguntas. Notas: propuesta 10 %, artículo 30 %, sustentación 60 %. El 9 de diciembre David tiene parcial de otra materia.
 
@@ -22,8 +22,8 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Mié 9 | Parcial de otra materia (sin trabajo en el proyecto) | | |
 | Jue 10 | Artículo: introducción y objetivos | Borrador | Hecho |
 | Vie 11 a Dom 13 | Sin trabajo en el proyecto | | |
-| **Lun 14** | Artículo: marco teórico, metodología y resultados | Borrador de III, IV y VI | **Sigue** (III escrita) |
-| Mar 15 | Conclusiones, resumen, declaración de IA y referencias; pasar a la plantilla IEEE; diapositivas; ensayo con cronómetro (10 min) | Artículo y presentación | |
+| Lun 14 | Artículo completo y en Word (`docs/articulo/articulo.docx`, se rehace con `python3 docs/articulo/a_word.py`); diapositivas en Canva; guion y banco de preguntas (`docs/exposicion/guion-y-preguntas.md`) | Todo el material | Hecho (falta que David lo revise) |
+| **Mar 15** | David: leer el guion con las diapositivas, ensayar 3 veces con cronómetro, estudiar el banco de preguntas, leer el artículo por encima; en la noche subir artículo y presentación (PDF) a Moodle | Todo subido | **Sigue** |
 | Mié 16 | Último ensayo; subir artículo y presentación a Moodle temprano, antes de la clase; sustentación | | |
 
 Recorte del 14 de diciembre: el video del detector en vivo sale primero si falta tiempo.
@@ -52,6 +52,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
 - **8 de diciembre:** detector en vivo en la app (botón "Detector en vivo"): una respuesta cada 2 s, la pregunta que decidió y los últimos 30 s juzgados como una grabación. Es la misma regla que `analysis/rules.py`, copiada sin cambios (`android/.../detector`). Comprobado: con las 70 grabaciones da la misma regla que Python en las 1050 ventanas (`StreamDetectorTest`, contra `data/ventanas_python.csv` de `analysis/export_windows.py`), y los umbrales se leen de `reglas.json` en la prueba. En el A14: quieto en la mesa dice NADIE (R2); toques simulados por adb, sin golpe real, dan impulso 2,0 y siguen en NADIE. 18 pruebas JUnit y 34 de pytest pasan. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
 - **10 de diciembre:** artículo empezado en `docs/articulo/articulo.md` (texto simple; se pasa a la plantilla IEEE el 13). David pidió que sea muy sencillo: lo tiene que entender y defender línea por línea. Se escribe por secciones y cada una se explica antes de seguir. Borrador: introducción y objetivos.
+- **14 de diciembre (2):** David tiene poco tiempo y decidió que Claude escriba el resto. Artículo completo (5 páginas en la plantilla IEEE). Diapositivas en Canva (10, con dos gráficas reales). Guion de unos 9 minutos y banco de 30 preguntas. Clase el 16 a las 4 p. m.
 - **14 de diciembre:** marco teórico (sección III) escrito en lenguaje simple, con las tres correcciones a la propuesta y el intervalo de Wilson. Mathie et al. ya no se cita. Falta que David lo revise.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
