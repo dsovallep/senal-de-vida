@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-12-10 (artículo empezado). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
+Última actualización: 2026-12-14 (marco teórico escrito). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
 
 **Actualización del 8 de diciembre (correo de la profesora):** David sustenta el **16 de diciembre**. El artículo (plantilla IEEE que ella anexó) y la presentación se suben a Moodle **antes del inicio de esa clase**; no se reciben por correo. Sustentación de **10 minutos máximo**, sin prórroga, más 5 de preguntas. Notas: propuesta 10 %, artículo 30 %, sustentación 60 %. El 9 de diciembre David tiene parcial de otra materia.
 
@@ -20,10 +20,13 @@ Cómo usar este archivo: al empezar, leer "Estado actual" y el día que toca. Al
 | Dom 6 (tarde) y Lun 7 | Entender las reglas y los resultados (página interactiva) | Explicación hecha | Hecho |
 | Mar 8 | Detector en vivo en la app, con las reglas congeladas | Misma respuesta que Python en las 1050 ventanas; instalado en el A14 | Hecho |
 | Mié 9 | Parcial de otra materia (sin trabajo en el proyecto) | | |
-| **Jue 10 a Sáb 12** | Artículo en la plantilla IEEE (`../IEEE template.docx`) | Borrador completo | **Sigue** |
-| Dom 13 y Lun 14 | Artículo final (referencias, declaración de IA) y diapositivas | Artículo y presentación | |
-| Mar 15 | Video corto del detector en vivo; ensayo con cronómetro (10 min) y preguntas | Todo listo | |
-| Mié 16 | Subir artículo y presentación a Moodle antes de la clase; sustentación | | |
+| Jue 10 | Artículo: introducción y objetivos | Borrador | Hecho |
+| Vie 11 a Dom 13 | Sin trabajo en el proyecto | | |
+| **Lun 14** | Artículo: marco teórico, metodología y resultados | Borrador de III, IV y VI | **Sigue** (III escrita) |
+| Mar 15 | Conclusiones, resumen, declaración de IA y referencias; pasar a la plantilla IEEE; diapositivas; ensayo con cronómetro (10 min) | Artículo y presentación | |
+| Mié 16 | Último ensayo; subir artículo y presentación a Moodle temprano, antes de la clase; sustentación | | |
+
+Recorte del 14 de diciembre: el video del detector en vivo sale primero si falta tiempo.
 
 Recortes aplicados el 3 de diciembre, por la semana perdida (orden de la lista de abajo): extras, pruebas de esfuerzo, diseño visual y detector en vivo. Las reglas se aplican en Python. Si se confirma que la entrega es el 12, el 10 y 11 se pueden usar para el detector en vivo, y solo con todo lo demás terminado. La comprobación del alias es opcional: si no da el tiempo, se declara como límite.
 
@@ -49,6 +52,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - Dispositivo en `docs/dispositivo.md`: 198,8 Hz reales, sin giroscopio.
 - **8 de diciembre:** detector en vivo en la app (botón "Detector en vivo"): una respuesta cada 2 s, la pregunta que decidió y los últimos 30 s juzgados como una grabación. Es la misma regla que `analysis/rules.py`, copiada sin cambios (`android/.../detector`). Comprobado: con las 70 grabaciones da la misma regla que Python en las 1050 ventanas (`StreamDetectorTest`, contra `data/ventanas_python.csv` de `analysis/export_windows.py`), y los umbrales se leen de `reglas.json` en la prueba. En el A14: quieto en la mesa dice NADIE (R2); toques simulados por adb, sin golpe real, dan impulso 2,0 y siguen en NADIE. 18 pruebas JUnit y 34 de pytest pasan. Guía de las gráficas del piloto en `docs/guia-graficas.md`.
 - **10 de diciembre:** artículo empezado en `docs/articulo/articulo.md` (texto simple; se pasa a la plantilla IEEE el 13). David pidió que sea muy sencillo: lo tiene que entender y defender línea por línea. Se escribe por secciones y cada una se explica antes de seguir. Borrador: introducción y objetivos.
+- **14 de diciembre:** marco teórico (sección III) escrito en lenguaje simple, con las tres correcciones a la propuesta y el intervalo de Wilson. Mathie et al. ya no se cita. Falta que David lo revise.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
 ## Decisiones
@@ -71,7 +75,6 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 
 - Celular vibrando: resuelto con un iPhone 16 Pro (62,9 Hz, continuo). Saber si es un alias de 135,9 Hz es opcional.
 - Parlante: iniciar el tono antes de grabar.
-- Verificar la referencia de Mathie et al. (2004), que se citó de memoria.
 - Corregir en el artículo lo que la propuesta tenía mal: fórmula del movimiento, máximo de la información mutua y elección del umbral por aciertos.
 - Declaración de IA antes de las referencias: qué herramienta, para qué y cómo se verificó.
 
