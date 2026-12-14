@@ -17,9 +17,9 @@ Detección de una persona que manipula un teléfono Android mediante la correlac
 
 David Sneider Ovalle Pineda. Ingeniería de Sistemas y Computación, Universidad Nacional de Colombia, Bogotá. dsovallep@unal.edu.co
 
-## Resumen — pendiente (se escribe al final)
+## Resumen — borrador
 
-Idea: en 5 frases, el problema, la idea de los dos sensores, lo que se hizo, el resultado principal y el límite principal. Sin fórmulas ni símbolos (lo pide la plantilla).
+Después de un desastre, saber si alguien está usando un teléfono puede ayudar a encontrar personas con vida. Este trabajo propone que el propio teléfono lo detecte al relacionar dos de sus sensores: un toque real en la pantalla produce, en el mismo instante, un pequeño golpe en el acelerómetro. Se construyó una aplicación Android que graba los dos sensores y decide con cuatro reglas sencillas, basadas en el golpe de cada toque, en la fuerza del movimiento y en qué tan rápido se repite. Las reglas se diseñaron con 35 grabaciones y se evaluaron con otras 35 que no se habían usado. El detector acertó en 32 de 35 grabaciones: reconoció a la persona en las 20 que la tenían y falló solo con otro celular vibrando cerca. Conocer el golpe quitó entre el 24 y el 52 por ciento de la incertidumbre sobre el toque, frente a menos del 2 por ciento por azar.
 
 Palabras clave: acelerómetro, pantalla táctil, muestreo, potencia, frecuencia dominante, información mutua, detección.
 
@@ -83,7 +83,9 @@ Para ver golpes cortos se usa otra medida del movimiento, $m_n$. A cada eje se l
 
 El golpe de un toque se compara con la calma de justo antes:
 
-$$\text{golpe} = \frac{\text{pico de } m \text{ entre 100 ms antes y 100 ms después del toque}}{\text{mediana de } m \text{ entre 600 ms y 100 ms antes del toque}}$$
+$$\text{golpe} = \frac{\text{pico de } m \text{ en } \pm 100 \text{ ms}}{\text{mediana de } m \text{ antes del toque}}$$
+
+El pico se busca desde 100 ms antes hasta 100 ms después del toque (±100 ms), y la mediana, en el tramo que va de 600 ms a 100 ms antes del toque.
 
 Es una comparación relativa, porque un mismo grito se nota mucho en una biblioteca y poco en una fiesta: un teléfono en la mano nunca está del todo quieto y uno en la mesa sí. La *mediana* es el valor del medio cuando se ordenan los datos; a diferencia del promedio, un salto aislado no la cambia. Si el golpe es al menos $k$ veces la calma, el toque *coincide* con un golpe. El valor de $k$ se explica en la sección IV.
 
@@ -132,26 +134,142 @@ La *sensibilidad*, $\text{VP}/(\text{VP}+\text{FN})$, dice qué parte de las vec
 
 Con pocas grabaciones, un porcentaje es poco seguro: acertar 5 de 5 no prueba que siempre acierte. Por eso cada resultado lleva un *intervalo de confianza* del 95 % de Wilson, el rango donde probablemente está el acierto real (Wilson, 1927). Para 5 de 5 va de 57 % a 100 %.
 
-## IV. Metodología — pendiente
+## IV. Metodología — borrador
 
-Lo que irá: los siete escenarios (tabla), las dos campañas (diseño y evaluación, 35 grabaciones cada una), las cuatro reglas (tabla) y cómo se eligió cada umbral (k, p0, f0).
+### A. Escenarios
 
-## V. Implementación — pendiente
+Se probaron siete situaciones, cuatro con persona y tres sin persona (Tabla I). Las tres sin persona son las que más se parecen a una persona: un teléfono quieto y dos máquinas que vibran.
 
-Lo que irá: la aplicación de captura (Kotlin), el análisis en Python y el detector en vivo, comprobado contra Python en las 1050 ventanas.
+**Tabla I. Escenarios**
 
-## VI. Resultados — pendiente
+| Escenario | ¿Persona? | Qué se hizo |
+|---|---|---|
+| Quieto en la mesa | No | Teléfono acostado en una mesa, sin nadie cerca |
+| Junto a otro celular vibrando | No | Un iPhone 16 Pro vibrando sin parar, a 5 cm, en la misma mesa |
+| Sobre un parlante | No | Tono de 60 a 80 Hz; el teléfono encima del parlante |
+| En la mano, sin tocar | Sí | Sostenerlo como para leer |
+| En la mano, tocando | Sí | Sostenerlo y tocar los círculos de la pantalla |
+| En la mesa, tocando | Sí | Teléfono en la mesa; tocar los círculos con el índice |
+| En el bolsillo, caminando | Sí | En el bolsillo del pantalón, caminando |
 
-Lo que irá: matriz de confusión por grabación y por ventana, la tabla por escenario, la correlación (promedio alrededor del toque, curva de desfase e información mutua) y por qué falla el iPhone vibrando.
+Cada grabación dura 30 s. En los escenarios con toques, la aplicación muestra círculos en lugares y con pausas al azar, para que los toques no sigan un ritmo fijo; hubo unos 20 toques por grabación. De una grabación a otra cambiaron la mano, la postura (sentado o de pie), el tono del parlante y el paso al caminar, y el orden se sorteó.
 
-## VII. Conclusiones — pendiente
+### B. Dos campañas: diseño y evaluación
 
-Lo que irá: qué se logró, los límites (una réplica de un sismo, o una máquina que vibra lento, como una lavadora centrifugando a unos 20 Hz, se mueve tan lento como una mano y la R2 diría "persona"; no se probó; un toque muy suave en la mesa no sacude el teléfono; los toques solo se leen dentro de la aplicación; una persona inmóvil no se detecta; un solo teléfono) y qué se podría hacer después.
+Se hicieron dos campañas de 35 grabaciones (siete escenarios, cinco veces cada uno). Con la de **diseño** (5 de diciembre) se eligieron las reglas y sus umbrales. Esos valores se congelaron, y después, con la de **evaluación** (6 de diciembre), que no se había mirado, se midieron los aciertos. Es como estudiar con unos ejercicios y presentar el examen con otros: si se evaluara con los mismos datos del diseño, el resultado sería demasiado optimista.
 
-## Declaración de uso de inteligencia artificial — pendiente
+Una grabación solo se descartaba por un error al grabar, nunca por su resultado. Cada grabación de 30 s da 15 ventanas de 2 s, así que cada campaña tiene 525 ventanas.
 
-Qué herramienta, para qué partes y cómo se verificó.
+### C. Las cuatro reglas
 
-## Referencias — pendiente
+Para cada ventana se hacen cuatro preguntas en orden, y decide la primera que se cumple (Tabla II). Funciona como un portero: primero pregunta si alguien tocó el timbre y a la vez se oyó el golpe en la puerta; si no, si la casa está en silencio; si hay ruido, si son pasos (lentos) o una lavadora (rápida).
 
-Lathi y Ding (2025); Xu et al. (2012); Wilson (1927). Mathie et al. (2004) ya no se cita: el marco teórico no usa su dato.
+**Tabla II. Reglas, en el orden en que se preguntan**
+
+| Regla | Condición | Decisión |
+|---|---|---|
+| R1 | Hay un toque con un golpe de al menos $k$ veces la calma | Persona (confirmada por los dos sensores) |
+| R2 | Potencia menor que $p_0$ | Nadie: el teléfono está quieto |
+| R3 | Potencia alta y frecuencia dominante menor que $f_0$ | Persona (probable): manos y pasos son lentos |
+| R4 | Potencia alta y frecuencia dominante de $f_0$ o más | Nadie: una máquina que vibra rápido |
+
+Una grabación completa cuenta como "persona" si la mitad o más de sus ventanas lo son.
+
+### D. Cómo se eligieron los umbrales
+
+- **$k = 5{,}8$.** En las grabaciones de diseño sin toques se midió el golpe en 1500 instantes al azar. $k$ es su percentil 99: un instante cualquiera llega a ese valor solo 1 vez de cada 100.
+- **$p_0 = 0{,}0065$ m²/s⁴ y $f_0 = 36$ Hz.** Se probaron todas las parejas (161 valores de potencia por 199 de frecuencia) y se midió la exactitud balanceada por ventana. La mejor pareja quedaba justo al borde de algunos puntos, así que se tomó el centro de la zona de parejas que quedan a menos de un punto de la mejor. Así, un cambio pequeño en los datos no cambia la decisión.
+
+### E. Análisis de la correlación
+
+En las 10 grabaciones de evaluación con toques se calcularon la curva de desfase y la información mutua de la sección III, cada una con su control de toques corridos.
+
+## V. Implementación — borrador
+
+**Aplicación de captura.** Se escribió en Kotlin para Android y corre en un Samsung Galaxy A14 con Android 15. Graba el acelerómetro a la mayor frecuencia que permite el teléfono (198,8 Hz medidos, sin muestras perdidas) y cada toque en la pantalla, los dos con el mismo reloj. Así se puede saber si un golpe y un toque ocurrieron en el mismo instante. Al terminar, la persona que graba marca si la grabación salió bien o por qué se descarta.
+
+**Análisis.** Se hizo en Python (NumPy, pandas y Matplotlib). Los programas calculan las medidas, eligen los umbrales con los datos de diseño y producen las tablas y figuras de la evaluación. Tienen pruebas automáticas que comprueban las cuentas.
+
+**Detector en vivo.** Las mismas reglas, con los mismos umbrales, se copiaron a la aplicación. Cada 2 s el teléfono dice "persona" o "nadie" y qué regla decidió. Una prueba automática pasó las 70 grabaciones por el detector de la aplicación y comprobó que da la misma decisión que Python en las 1050 ventanas.
+
+## VI. Resultados — borrador
+
+### A. Aciertos
+
+Con las grabaciones de evaluación y las reglas congeladas, el detector acertó en **32 de las 35 grabaciones** (Tabla III). Reconoció a la persona en las 20 grabaciones que la tenían (sensibilidad del 100 %, intervalo de confianza del 95 %: 84 % a 100 %) y dijo "nadie" en 12 de las 15 sin persona (especificidad del 80 %, de 55 % a 93 %). La exactitud balanceada fue 90 %.
+
+**Tabla III. Matriz de confusión por grabación (evaluación)**
+
+| Realidad \ Detector | Persona | Nadie |
+|---|---|---|
+| Persona | 20 | 0 |
+| Nadie | 3 | 12 |
+
+Por ventana de 2 s, la sensibilidad fue 97 % (291 de 300), la especificidad 81 % (182 de 225) y la exactitud balanceada 88,9 %. En el diseño había sido 97,2 %: bajar un poco al cambiar de datos es lo esperado, y por eso se separaron las campañas.
+
+**Tabla IV. Grabaciones acertadas por escenario (evaluación)**
+
+| Escenario | Acertadas | Regla que más decidió |
+|---|---|---|
+| Quieto en la mesa | 5 de 5 | R2 (quieto) |
+| Sobre un parlante | 5 de 5 | R4 (rápido) |
+| Junto a otro celular vibrando | **2 de 5** | R3 (lento): error |
+| En la mano, sin tocar | 5 de 5 | R3 (lento) |
+| En la mano, tocando | 5 de 5 | R1 (toque con golpe) |
+| En la mesa, tocando | 5 de 5 | R1 (toque con golpe) |
+| En el bolsillo, caminando | 5 de 5 | R3 (lento) |
+
+La Fig. 1 muestra por qué funcionan R2, R3 y R4: cada punto es una ventana. Las ventanas sin persona quedan abajo (quietas) o a la derecha (rápidas); las de persona, arriba a la izquierda.
+
+**La regla R1 es necesaria.** En "en la mesa, tocando", el teléfono solo se sacude un instante con cada toque y su frecuencia es alta, parecida a la de una máquina. 45 ventanas de ese escenario solo las reconoce R1: sin el toque, R2 o R4 habrían dicho "nadie". Aquí la correlación entre los dos sensores es lo que encuentra a la persona.
+
+### B. La correlación entre los sensores
+
+La Fig. 2 muestra que el golpe de un toque es claramente más grande que el de un instante cualquiera. La Fig. 3 (arriba) muestra el movimiento promedio alrededor de los toques: en la mesa aparece un golpe brusco justo en el instante del toque; en la mano también, pero la mano ya se movía antes, por el gesto del dedo.
+
+En las 10 grabaciones con toques, el pico de la curva de desfase estuvo en 0 o −10 ms, es decir, en el mismo instante del toque, y su correlación (0,11 a 0,31) superó en todas el percentil 99 de su control (0,08 a 0,18) (Fig. 3, abajo).
+
+**Tabla V. Información mutua entre toque (T) y golpe (A), casillas de 200 ms**
+
+| Escenario | $H(T)$ | $I(T;A)$ | $I/H(T)$ | Control |
+|---|---|---|---|---|
+| En la mesa, tocando | 0,555 bits | 0,287 bits | **52 %** | 2 % |
+| En la mano, tocando | 0,574 bits | 0,137 bits | **24 %** | 1 % |
+
+Mirar el acelerómetro quita el 52 % de la incertidumbre sobre el toque en la mesa y el 24 % en la mano. Con los toques corridos al azar, apenas 1 a 2 %. En la mano es menos porque la mano se mueve todo el tiempo y el golpe se distingue menos de la calma.
+
+### C. El error: el celular vibrando
+
+Las tres grabaciones mal juzgadas son del iPhone vibrando. En 43 de sus 75 ventanas, el pico más alto no apareció en la frecuencia de su motor (62,9 Hz) sino cerca de 9 Hz, en la zona de las manos, y R3 dijo "persona". La causa no se comprobó. Puede ser un alias (sección III-A) o la mesa vibrando de otra forma.
+
+## VII. Conclusiones — borrador
+
+Un teléfono puede reconocer, solo con sus sensores, que una persona lo está manipulando. Cuando hay toques, el acelerómetro lo confirma: el golpe aparece en el mismo instante que el toque, mucho más que por azar, y quita entre el 24 % y el 52 % de la incertidumbre sobre él. Con cuatro reglas sencillas, el detector acertó en 32 de 35 grabaciones que no se usaron para diseñarlo, y funciona dentro de la aplicación.
+
+**Límites.**
+
+- Una máquina que vibre lento, como una lavadora o la réplica de un sismo, se mueve tan lento como una mano, y R3 diría "persona". No se probó.
+- Un toque muy suave en la mesa casi no sacude el teléfono, así que R1 no se cumple y R2 dice "nadie".
+- Los toques solo se pueden leer dentro de la aplicación.
+- Una persona inmóvil que no toca el teléfono no se detecta.
+- Se usaron un solo teléfono y cinco grabaciones por escenario: por eso los intervalos de confianza son anchos.
+
+**Trabajo futuro.** Probar con más teléfonos y más máquinas, entender por qué falla el iPhone, y sumar un tercer sensor, como el de proximidad, para confirmar.
+
+## Declaración de uso de inteligencia artificial — borrador
+
+Se usó Claude (Anthropic), a través de la herramienta Claude Code, para escribir el código de la aplicación y del análisis, explicar los conceptos teóricos y redactar el texto de este artículo y de la presentación. Las grabaciones las hizo el autor, que también decidió los escenarios, las reglas y qué contar. Todos los números salen de las grabaciones, procesadas por los programas del proyecto. Las cuentas se verificaron con pruebas automáticas, y el detector de la aplicación se comparó con Python en las 1050 ventanas. El autor revisó el texto.
+
+## Referencias
+
+Lathi, B. P., y Ding, Z. (2025). *Modern digital and analog communication systems* (5.ª ed.). Oxford University Press.
+
+Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association, 22*(158), 209–212. https://doi.org/10.1080/01621459.1927.10502953
+
+Xu, Z., Bai, K., y Zhu, S. (2012). TapLogger: Inferring user inputs on smartphone touchscreens using on-board motion sensors. En *Proceedings of the Fifth ACM Conference on Security and Privacy in Wireless and Mobile Networks* (pp. 113–124). ACM. https://doi.org/10.1145/2185448.2185465
+
+## Figuras
+
+- Fig. 1: `docs/figuras/design/1_energia_y_frecuencia.png`. Cada ventana de 2 s según su frecuencia dominante y su potencia, con las líneas de $p_0$ y $f_0$ (diseño).
+- Fig. 2: `docs/figuras/design/2_golpe_del_toque.png`. El golpe de los toques frente al de instantes al azar, con la línea de $k$ (diseño).
+- Fig. 3: `docs/figuras/eval/correlacion.png`. Arriba, el movimiento alrededor de cada toque; abajo, la curva de desfase de cada grabación con su control (evaluación).
