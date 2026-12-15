@@ -20,6 +20,24 @@ Miércoles 16 de diciembre, 4:00 p. m. 10 minutos máximo (sin prórroga) y 5 de
 | 5 | Información mutua | "Cuánto ayuda el acelerómetro a adivinar el toque, en porcentaje." |
 | 6 | Diseño separado del examen | "Elegí las reglas con unas grabaciones y las probé con otras." |
 
+## Puentes con Sistemas Inteligentes (semanas 1 a 6)
+
+Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro nombre. Si una parte de aquí no te queda clara, piensa en su pareja de allá. En el guion y en el banco, las marcas **[SI: …]** te recuerdan cuál es. Son notas para ti: no hace falta decirlas en voz alta.
+
+| En el proyecto | En Sistemas Inteligentes | Por qué es lo mismo |
+|---|---|---|
+| Entropía H(T) | Entropía de los árboles (S5) | La misma fórmula con log₂. 50/50 da 1 bit y un montón puro da 0. Mis toques son raros, por eso H(T) = 0,56 y no 1. |
+| Información mutua I(T;A) = H(T) − H(T\|A) | **Ganancia de información** de un árbol | Es la misma cuenta: la entropía del padre menos el promedio *ponderado* de los hijos. Aquí el "padre" es "¿hubo toque?" y la pregunta que divide es "¿hubo golpe?". |
+| Las 4 reglas en orden | Un **árbol de decisión** pequeño, hecho a mano | Cada regla es un corte con un umbral (k, p0, f0) y cada hoja dice "persona" o "nadie". |
+| El detector | Un **agente reactivo simple** (S2) | Percibe (acelerómetro y pantalla), aplica reglas condición → acción y no recuerda nada: cada ventana de 2 s se decide sola. |
+| Bajo los escombros | Propiedades del entorno (S2) | *Parcialmente observable*: no ve a la persona, solo lo que hace con el teléfono. Además es *estocástico* y *continuo*. |
+| 35 de diseño y 35 de evaluación | Los **tres montones**: train, validación y test (S6) | Diseño = entrenar y evaluación = test. Congelar las reglas antes de mirar la evaluación evita una **fuga de datos**. |
+| 97 % en diseño contra 89 % en evaluación | **Sobreajuste**, sesgo y varianza (S6) | Con los datos con que eliges las reglas siempre te va mejor. Por eso se usaron reglas simples y no un modelo grande. |
+| Sensibilidad, especificidad y la tabla de aciertos | **Matriz de confusión** (S6) | Sensibilidad = de los que sí eran, cuántos atrapé. Especificidad = de los que no eran, cuántos dejé pasar bien. |
+| Exactitud balanceada | La **trampa de la exactitud** y la "droga muy rara" (S6) | Con clases desiguales, decir siempre lo mismo saca buena nota sin mirar nada. |
+| Elegir k para 1 falsa alarma de cada 100 | **Costos y umbral**, ROC (S6) | Subir el umbral da menos falsas alarmas pero deja escapar toques suaves. Es el mismo tira y afloja de la curva ROC. |
+| H(T\|A) y "dado que hubo golpe" | Probabilidad condicional y **Bayes** (S3) | La entropía condicional usa P(toque \| golpe), que es la misma "probabilidad sabiendo que" de las maletas. |
+
 ## Guion (unos 9 minutos, deja 1 de margen)
 
 ### 1. Portada (20 s)
@@ -46,6 +64,8 @@ Grabé siete situaciones: cuatro con persona, como tenerlo en la mano o caminar 
 
 En total, 70 grabaciones de 30 segundos. **Con 35 diseñé las reglas y las otras 35 las guardé para el examen final.** Es como estudiar con unos ejercicios y presentar el examen con otros: si uno se evalúa con los mismos ejercicios, siempre le va demasiado bien."
 
+*[SI: train y test, fuga de datos]*
+
 ### 5. Qué mira el teléfono (1 min 15 s)
 
 "El teléfono corta la señal en pedazos de 2 segundos y en cada uno mide tres cosas.
@@ -68,6 +88,8 @@ Si hay movimiento: ¿es lento, como pasos? Persona. ¿Es rápido, como una lavad
 
 En el mapa cada punto es un pedazo de 2 segundos: lo azul tiene persona y lo naranja no. Las líneas negras son los límites que elegí con los datos de diseño."
 
+*[SI: es un árbol de decisión pequeño; los umbrales son los cortes. El detector es un agente reactivo simple.]*
+
 ### 7. Resultados (1 min)
 
 "Con las 35 grabaciones nuevas, que no usé para diseñar: **acertó en 32 de 35.**
@@ -76,11 +98,15 @@ Cuando había persona la reconoció las 20 veces. Cuando no había, acertó 12 d
 
 Los tres errores fueron con el otro celular vibrando: a veces el teléfono veía esa vibración como si fuera lenta, como una mano. No comprobé por qué, y lo dejo como trabajo futuro."
 
+*[SI: matriz de confusión; 20/20 es la sensibilidad y 12/15 la especificidad]*
+
 ### 8. ¿Es casualidad? (1 min)
 
 "Falta saber si el golpe y el toque van juntos de verdad. Para eso uso la información mutua, que es del curso: mide cuánto ayuda mirar el acelerómetro para adivinar si hubo un toque.
 
 En la mesa, mirar el acelerómetro **quita el 52 % de la duda** sobre el toque. En la mano, el 24 %, porque la mano siempre se mueve un poco. Y si pongo los toques en momentos al azar, solo el 2 %. **Lo real le gana claramente al azar.**"
+
+*[SI: la información mutua es la ganancia de información de los árboles. Si la profesora pregunta cómo se calcula, piensa en el árbol: entropía del padre menos el promedio ponderado de los hijos.]*
 
 ### 9. Límites y conclusión (50 s)
 
@@ -136,10 +162,10 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
    198,8 Hz. Nyquist dice que para ver una vibración de B Hz hay que muestrear a más de 2B; entonces veo bien hasta unos 99 Hz. Lo más rápido aparece disfrazado de algo más lento, y eso se llama alias.
 
 2. ★ **¿Qué es la entropía?**
-   Cuánta incertidumbre hay sobre algo, en bits. Una moneda tiene 1 bit porque no se puede adivinar. Si casi nunca hay toque, es fácil adivinar "no hubo", y la entropía es menor: unos 0,56 bits en mis datos.
+   Cuánta incertidumbre hay sobre algo, en bits. Una moneda tiene 1 bit porque no se puede adivinar. Si casi nunca hay toque, es fácil adivinar "no hubo", y la entropía es menor: unos 0,56 bits en mis datos. [SI: entropía de los árboles]
 
 3. ★ **¿Qué es la información mutua y cómo la calculaste?**
-   Cuánta incertidumbre sobre el toque se quita al mirar el golpe: I(T;A) = H(T) − H(T|A). Corté el tiempo en casillas de 200 ms, en cada una pregunté "¿hubo toque?" y "¿hubo golpe?", y conté una tabla de 2×2. [Idea 5]
+   Cuánta incertidumbre sobre el toque se quita al mirar el golpe: I(T;A) = H(T) − H(T|A). Corté el tiempo en casillas de 200 ms, en cada una pregunté "¿hubo toque?" y "¿hubo golpe?", y conté una tabla de 2×2. [Idea 5] [SI: es la ganancia de información: H(padre) − promedio ponderado de H(hijos)]
 
 4. ★ **¿Por qué la presentas en porcentaje y no en bits?**
    Porque el máximo no es 1 bit, es H(T): no puedo quitar más duda de la que hay. Entonces divido por H(T): 52 % en la mesa, 24 % en la mano. En la propuesta yo había dicho 1 bit, y eso estaba mal; lo corregí. [Idea 5]
@@ -148,10 +174,10 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
    Para saber qué tan rápido se repite el movimiento. Separa la señal en frecuencias y tomo la más fuerte, la frecuencia dominante. La mano se mueve lento y la máquina rápido. [Ideas 2 y 3]
 
 6. ★ **¿Cómo elegiste los umbrales?**
-   k (el golpe): en grabaciones sin toques medí 1500 instantes al azar, y k es el valor que solo 1 de cada 100 supera. p0 y f0 (fuerza y rapidez): probé todas las parejas y elegí la que más acierta con la exactitud balanceada, tomando el centro de la zona buena. Todo con los datos de diseño. [Idea 6]
+   k (el golpe): en grabaciones sin toques medí 1500 instantes al azar, y k es el valor que solo 1 de cada 100 supera. p0 y f0 (fuerza y rapidez): probé todas las parejas y elegí la que más acierta con la exactitud balanceada, tomando el centro de la zona buena. Todo con los datos de diseño. [Idea 6] [SI: costos y umbral]
 
 7. ★ **¿Por qué exactitud balanceada y no el porcentaje de aciertos?**
-   Porque hay 4 situaciones con persona y 3 sin. Un detector que siempre dice "persona" acertaría el 57 % sin mirar nada. La balanceada promedia los aciertos con persona y sin persona, y ahí ese detector saca 50 %, igual que una moneda.
+   Porque hay 4 situaciones con persona y 3 sin. Un detector que siempre dice "persona" acertaría el 57 % sin mirar nada. La balanceada promedia los aciertos con persona y sin persona, y ahí ese detector saca 50 %, igual que una moneda. [SI: la trampa de la exactitud]
 
 8. ★ **¿Qué es el control con toques desplazados?**
    Muevo todos los toques juntos a un momento equivocado, 1000 veces. Así veo cuánta relación sale por pura suerte. Lo real le ganó al percentil 99 del azar en las 10 grabaciones. [Idea 4]
@@ -175,16 +201,16 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
     Su motor vibra a 62,9 Hz, pero cuando vibraba débil el pico más fuerte salía cerca de 9 Hz, en la zona de las manos, y la regla 3 dijo "persona". No lo comprobé; puede ser un alias o la mesa vibrando de otra forma.
 
 15. **¿Por qué separar diseño y evaluación?**
-    Si pruebo las reglas con los mismos datos con los que las elegí, el resultado sale inflado. En diseño daba 97 %; con datos nuevos, 89 % por ventana. Ese es el número honesto. [Idea 6]
+    Si pruebo las reglas con los mismos datos con los que las elegí, el resultado sale inflado. En diseño daba 97 %; con datos nuevos, 89 % por ventana. Ese es el número honesto. [Idea 6] [SI: train y test, sobreajuste]
 
 16. **¿Qué es el intervalo de confianza?**
     Con 5 grabaciones por situación, acertar 5 de 5 no prueba que siempre acierte. El intervalo de Wilson da el rango donde probablemente está el acierto real: para 5 de 5, de 57 % a 100 %.
 
 17. **¿Qué son la sensibilidad y la especificidad?**
-    Sensibilidad: de las veces con persona, cuántas la reconoció (20 de 20). Especificidad: de las veces sin persona, cuántas dijo "nadie" (12 de 15).
+    Sensibilidad: de las veces con persona, cuántas la reconoció (20 de 20). Especificidad: de las veces sin persona, cuántas dijo "nadie" (12 de 15). [SI: matriz de confusión]
 
 18. **¿Por qué reglas y no inteligencia artificial?**
-    Lo acordé así con usted: reglas que se pueden explicar una por una. Con 35 grabaciones de diseño, un modelo más complejo se aprendería los datos de memoria.
+    Lo acordé así con usted: reglas que se pueden explicar una por una. Con 35 grabaciones de diseño, un modelo más complejo se aprendería los datos de memoria. [SI: sobreajuste, varianza alta. Mis reglas son como un árbol pequeño hecho a mano.]
 
 19. **¿El detector en vivo es el mismo que el de Python?**
     Sí. Copié las mismas reglas a la app, y una prueba automática pasó las 70 grabaciones por los dos: dan la misma decisión en las 1050 ventanas.
