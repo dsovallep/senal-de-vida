@@ -15,10 +15,12 @@ const SCRIPT = path.join(__dirname, "../exposicion/guion-y-preguntas.md");
 const NAVY = "04204B", CARD = "0D3166", BLUE = "2A80E2", ORANGE = "E86A12", WHITE = "FFFFFF";
 const MIST = "EEF3FA", GREY = "4A5B78", ICE = "BFD0E8";
 const W = 13.333, M = 0.6;
+// Full project name, the same as the title of the article.
+const PROJECT = "Detección de una persona que manipula un teléfono Android mediante la correlación entre el acelerómetro y la pantalla táctil";
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
-pres.title = "Detección de sobrevivientes";
+pres.title = PROJECT;
 pres.author = "David Sneider Ovalle Pineda";
 pres.theme = { headFontFace: "Arial", bodyFontFace: "Arial" };
 
@@ -29,7 +31,8 @@ const number = (color) => ({ x: W - 1.0, y: 7.0, w: 0.5, h: 0.3, fontSize: 12, c
 pres.defineSlideMaster({ title: "CLARA", background: { color: WHITE }, objects: [title(NAVY)], slideNumber: number(GREY) });
 pres.defineSlideMaster({ title: "OSCURA", background: { color: NAVY }, objects: [title(WHITE)], slideNumber: number(ICE) });
 
-pres.defineSlideMaster({ title: "PORTADA", background: { color: NAVY }, objects: [title(WHITE, { y: 1.5, w: 8.0, h: 2.2, fontSize: 56, valign: "bottom" })] });
+pres.defineSlideMaster({ title: "PORTADA", background: { color: NAVY }, objects: [title(WHITE, { y: 0.9, w: 8.2, h: 2.75, fontSize: 32, valign: "bottom" })] });
+pres.defineSlideMaster({ title: "CIERRE", background: { color: NAVY }, objects: [title(WHITE, { y: 1.5, w: 8.0, h: 2.2, fontSize: 56, valign: "bottom" })] });
 
 const script = fs.readFileSync(SCRIPT, "utf8").split(/^## Guion/m)[1].split(/^## /m)[0];
 function notes(n) {
@@ -63,7 +66,7 @@ async function main() {
   let s;
 
   // 1. Cover
-  s = slide("PORTADA", "Detección de sobrevivientes");
+  s = slide("PORTADA", PROJECT);
   text(s, [{ text: "Aplicación: ", options: { color: ICE } }, { text: "Señal de vida", options: { color: WHITE, bold: true } }], { x: M, y: 3.9, w: 7.6, h: 0.55, fontSize: 26 });
   text(s, "¿Hay alguna persona manipulando el teléfono?", { x: M, y: 4.55, w: 8.2, h: 0.55, fontSize: 24, color: "FF9A52", bold: true });
   text(s, "David Sneider Ovalle Pineda\nTeoría de la Información · Universidad Nacional de Colombia\n16 de diciembre de 2026", { x: M, y: 5.65, w: 7.6, h: 1.2, fontSize: 16, color: ICE });
@@ -222,7 +225,7 @@ async function main() {
   text(s, "Con 4 preguntas sencillas, el teléfono reconoció a la persona en las 20 grabaciones en que estaba", { x: 7.6, y: 4.65, w: 4.75, h: 1.5, fontSize: 19, color: ICE });
 
   // 11. Thanks
-  s = slide("PORTADA", "Gracias");
+  s = slide("CIERRE", "Gracias");
   text(s, "¿Preguntas?", { x: M, y: 3.95, w: 7.6, h: 0.7, fontSize: 30, bold: true, color: "FF9A52" });
   image(s, "app_persona_toque", 9.25, 0.45, 3.27, PHONE, "La app diciendo PERSONA");
 

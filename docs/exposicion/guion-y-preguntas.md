@@ -60,7 +60,7 @@ Se graba con el iPhone, en horizontal y sin apoyarlo en la misma mesa. Empezar c
 
 ### 1. Portada (20 s)
 
-"Buenas tardes. Mi proyecto se llama **Detección de sobrevivientes**, y la aplicación que hice se llama **Señal de vida**. El proyecto responde una pregunta: **¿hay alguna persona manipulando el teléfono?**"
+"Buenas tardes. Mi proyecto se llama **Detección de una persona que manipula un teléfono Android mediante la correlación entre el acelerómetro y la pantalla táctil**. La aplicación que hice se llama **Señal de vida**. El proyecto responde una pregunta: **¿hay alguna persona manipulando el teléfono?**"
 
 ### 2. El problema (35 s)
 
