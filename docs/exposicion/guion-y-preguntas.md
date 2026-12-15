@@ -26,7 +26,7 @@ Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro no
 
 | En el proyecto | En Sistemas Inteligentes | Por qué es lo mismo |
 |---|---|---|
-| Entropía H(T) | Entropía de los árboles (S5) | La misma fórmula con log₂. 50/50 da 1 bit y un montón puro da 0. Mis toques son raros, por eso H(T) = 0,56 y no 1. |
+| Entropía H(T) | Entropía de los árboles | La misma fórmula con log₂. 50/50 da 1 bit y un montón puro da 0. Mis toques son raros, por eso H(T) = 0,56 y no 1. |
 | Información mutua I(T;A) = H(T) − H(T\|A) | **Ganancia de información** de un árbol | Es la misma cuenta: la entropía del padre menos el promedio *ponderado* de los hijos. Aquí el "padre" es "¿hubo toque?" y la pregunta que divide es "¿hubo golpe?". |
 | Las 4 reglas en orden | Un **árbol de decisión** pequeño, hecho a mano | Cada regla es un corte con un umbral (k, p0, f0) y cada hoja dice "persona" o "nadie". |
 | El detector | Un **agente reactivo simple** (S2) | Percibe (acelerómetro y pantalla), aplica reglas condición → acción y no recuerda nada: cada ventana de 2 s se decide sola. |
@@ -36,7 +36,7 @@ Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro no
 | Sensibilidad, especificidad y la tabla de aciertos | **Matriz de confusión** (S6) | Sensibilidad = de los que sí eran, cuántos atrapé. Especificidad = de los que no eran, cuántos dejé pasar bien. |
 | Exactitud balanceada | La **trampa de la exactitud** y la "droga muy rara" (S6) | Con clases desiguales, decir siempre lo mismo saca buena nota sin mirar nada. |
 | Elegir k para 1 falsa alarma de cada 100 | **Costos y umbral**, ROC (S6) | Subir el umbral da menos falsas alarmas pero deja escapar toques suaves. Es el mismo tira y afloja de la curva ROC. |
-| H(T\|A) y "dado que hubo golpe" | Probabilidad condicional y **Bayes** (S3) | La entropía condicional usa P(toque \| golpe), que es la misma "probabilidad sabiendo que" de las maletas. |
+| H(T\|A) y "dado que hubo golpe" | Probabilidad condicional y **Bayes** | La entropía condicional usa P(toque \| golpe), que es la misma "probabilidad sabiendo que" de las maletas. |
 
 ## Guion (unos 9 minutos, deja 1 de margen)
 
