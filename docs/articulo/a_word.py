@@ -357,7 +357,21 @@ def main():
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as out:
         for name, data in files.items():
             out.writestr(name, data)
+    to_transitional(OUT)
     print(f"wrote {OUT}")
+
+
+def to_transitional(path):
+    """The template is 'strict' Word XML, which Google Docs cannot open.
+    Re-save it with LibreOffice as normal (transitional) Word XML, which
+    Word and Google Docs both open."""
+    import shutil
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["soffice", "--headless", "--convert-to", "docx:MS Word 2007 XML",
+                        "--outdir", tmp, str(path)], check=True, capture_output=True)
+        shutil.move(Path(tmp) / Path(path).name, path)
 
 
 if __name__ == "__main__":
