@@ -66,7 +66,7 @@ async function main() {
   s = slide("PORTADA", "Detección de sobrevivientes");
   text(s, "¿Hay alguien usando este teléfono?", { x: M, y: 3.95, w: 7.6, h: 0.6, fontSize: 26, color: "FF9A52", bold: true });
   text(s, "David Sneider Ovalle Pineda\nTeoría de la Información · Universidad Nacional de Colombia\n16 de diciembre de 2026", { x: M, y: 5.4, w: 7.6, h: 1.2, fontSize: 16, color: ICE });
-  image(s, "app_persona", 9.25, 0.45, 3.27, PHONE, "La app diciendo PERSONA");
+  image(s, "app_persona_mano", 9.25, 0.45, 3.27, PHONE, "La app diciendo PERSONA");
 
   // 2. The problem
   s = slide("CLARA", "Tras un terremoto, ¿dónde hay alguien vivo?");
@@ -156,13 +156,12 @@ async function main() {
 
   // 7. The detector live (the video goes here)
   s = slide("OSCURA", "El detector en vivo");
-  image(s, "app_nadie", 1.9, 1.5, 2.72, PHONE, "La app diciendo NADIE");
-  image(s, "app_persona", 5.3, 1.5, 2.72, PHONE, "La app diciendo PERSONA");
-  [["Quieto en la mesa", "Nadie: casi no se mueve", BLUE], ["Lo toco", "Persona: el toque y el golpe coinciden", ORANGE], ["Lo sostengo sin tocar", "Persona: se mueve lento", ORANGE]].forEach(([head, body, color], i) => {
-    const y = 1.75 + i * 1.65;
-    circle(s, 8.75, y + 0.08, 0.3, color);
-    text(s, head, { x: 9.25, y, w: 3.5, h: 0.45, fontSize: 22, bold: true, color: WHITE });
-    text(s, body, { x: 9.25, y: y + 0.48, w: 3.5, h: 0.7, fontSize: 17, color: ICE });
+  const answers = [["app_nadie", "Quieto en la mesa", "Nadie: casi no se mueve", "6DB1FF"], ["app_persona_toque", "Lo toco", "Persona: toque y golpe coinciden", "FF9A52"], ["app_persona_mano", "Lo sostengo sin tocar", "Persona: se mueve lento", "FF9A52"]];
+  answers.forEach(([shot, head, body, color], i) => {
+    const x = M + i * 4.12;
+    image(s, shot, x + 0.75, 1.4, 2.38, PHONE, "Captura de la app. " + body);
+    text(s, head, { x, y: 6.3, w: 3.88, h: 0.4, fontSize: 20, bold: true, color: WHITE, align: "center" });
+    text(s, body, { x, y: 6.7, w: 3.88, h: 0.4, fontSize: 16, color, align: "center" });
   });
 
   // 8. Results: one dot per recording (docs/resultados-eval.md)
@@ -216,7 +215,7 @@ async function main() {
   // 11. Thanks
   s = slide("PORTADA", "Gracias");
   text(s, "¿Preguntas?", { x: M, y: 3.95, w: 7.6, h: 0.7, fontSize: 30, bold: true, color: "FF9A52" });
-  image(s, "app_inicio", 9.25, 0.45, 3.27, PHONE, "Pantalla de inicio de la app");
+  image(s, "app_persona_toque", 9.25, 0.45, 3.27, PHONE, "La app diciendo PERSONA");
 
   await pres.writeFile({ fileName: path.join(__dirname, "diapositivas.pptx") });
 }

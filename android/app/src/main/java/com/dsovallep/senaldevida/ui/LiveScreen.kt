@@ -168,7 +168,7 @@ private fun Answer(w: WindowResult?, modifier: Modifier) {
             Text(
                 it?.reason ?: "La primera respuesta llega en unos 3 segundos",
                 Modifier.fillMaxWidth(),
-                color = Color.White, fontSize = 17.sp, textAlign = TextAlign.Center,
+                color = Color.White, fontSize = 16.sp, textAlign = TextAlign.Center,
             )
         }
     }
