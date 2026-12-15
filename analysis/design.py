@@ -72,7 +72,7 @@ def figure_power_frequency(win, th):
                "mano_toques": "o", "mano_sin_toques": "D", "mesa_toques": "P",
                "bolsillo_caminando": "X"}
     for name, group in win.groupby("scenario"):
-        color = BLUE if rules.HUMAN[name] else ORANGE
+        color = ORANGE if rules.HUMAN[name] else BLUE  # same colors as the app and the slides
         ax.scatter(group["freq"], group["power"], s=18, marker=markers[name], color=color,
                    alpha=0.6, label=LABELS[name])
     ax.axhline(th["p0"], color=INK, lw=1)
@@ -82,7 +82,7 @@ def figure_power_frequency(win, th):
     ax.text(th["f0"] + 1, 40, "R4: potencia y frecuencia alta → no", color=MUTED)
     ax.set(xscale="log", yscale="log", xlabel="Frecuencia dominante (Hz)",
            ylabel="Potencia de la ventana (m²/s⁴)", ylim=(1e-3, 100),
-           title="Cada punto es una ventana de 2 s (azul: con persona; naranja: sin persona)")
+           title="Cada punto es una ventana de 2 s (naranja: con persona; azul: sin persona)")
     ax.legend(loc="center left", bbox_to_anchor=(1, 0.5), fontsize=9)
     fig.savefig(OUT / "1_energia_y_frecuencia.png", dpi=150)
     plt.close(fig)
@@ -92,9 +92,9 @@ def figure_impulses(touch_ratios, null, k):
     fig, ax = plt.subplots(figsize=(10, 3.6))
     bins = np.logspace(0, np.log10(300), 40)
     share = lambda x: np.full(len(x), 1 / len(x))  # each group adds up to 1, whatever its size
-    ax.hist(null, bins, weights=share(null), color=ORANGE, alpha=0.6,
+    ax.hist(null, bins, weights=share(null), color=BLUE, alpha=0.5,
             label=f"Instantes al azar, sin toques (n = {len(null)})")
-    for name, color in (("mano_toques", BLUE), ("mesa_toques", INK)):
+    for name, color in (("mano_toques", ORANGE), ("mesa_toques", INK)):
         x = touch_ratios[name]
         ax.hist(x, bins, weights=share(x), histtype="step", lw=2, color=color,
                 label=f"Toques: {LABELS[name].lower()} (n = {len(x)})")
