@@ -7,8 +7,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 /**
- * The colors of the slides and of the figures. They carry the same meaning everywhere:
- * blue = a person (and the movement line), orange = nobody (and the instant of a touch).
+ * The colors of the slides. Orange is the color that stands out, so it marks what we look for:
+ * a person, and each touch on the chart. Blue stays in the background: nobody, and the movement.
  */
 object Palette {
     val Navy = Color(0xFF04204B)
@@ -24,9 +24,9 @@ object Palette {
 
     val Background = Brush.verticalGradient(listOf(Navy, NavyDark))
 
-    fun answer(human: Boolean) = if (human) Blue else Orange
-    fun answerDark(human: Boolean) = if (human) BlueDark else OrangeDark
-    fun answerLight(human: Boolean) = if (human) BlueLight else OrangeLight
+    fun answer(human: Boolean) = if (human) Orange else Blue
+    fun answerDark(human: Boolean) = if (human) OrangeDark else BlueDark
+    fun answerLight(human: Boolean) = if (human) OrangeLight else BlueLight
 }
 
 private val Colors = darkColorScheme(

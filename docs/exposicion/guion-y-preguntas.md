@@ -38,7 +38,18 @@ Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro no
 | Elegir k para 1 falsa alarma de cada 100 | **Costos y umbral**, ROC (S6) | Subir el umbral da menos falsas alarmas pero deja escapar toques suaves. Es el mismo tira y afloja de la curva ROC. |
 | H(T\|A) y "dado que hubo golpe" | Probabilidad condicional y **Bayes** | La entropía condicional usa P(toque \| golpe), que es la misma "probabilidad sabiendo que" de las maletas. |
 
-## Guion (unos 9 minutos, deja 1 de margen)
+## Video del detector (36 s)
+
+| Segundos | Qué haces | Qué debe salir |
+|---|---|---|
+| 0–8 | Nada, manos afuera | NADIE (pregunta 2) |
+| 8–18 | Tocas firme, sin levantarlo, una vez por segundo | PERSONA (pregunta 1) |
+| 18–26 | Quitas las manos | vuelve a NADIE |
+| 26–36 | Lo levantas y lo sostienes sin tocar | PERSONA (pregunta 3) |
+
+Se graba con el iPhone, en horizontal y sin apoyarlo en la misma mesa. Empezar cuando ya diga NADIE: cada cambio tarda de 2 a 4 segundos.
+
+## Guion (unos 9 minutos y 15 segundos)
 
 ### 1. Portada (20 s)
 
@@ -86,11 +97,15 @@ Si no: ¿la casa está en silencio? Si el teléfono está quieto, no hay nadie.
 
 Si hay movimiento: ¿es lento, como pasos? Persona. ¿Es rápido, como una lavadora? Nadie.
 
-En el mapa cada punto es un pedazo de 2 segundos: lo azul tiene persona y lo naranja no. Las líneas negras son los límites que elegí con los datos de diseño."
+En el mapa cada punto es un pedazo de 2 segundos: lo naranja tiene persona y lo azul no, igual que en la app. Las líneas negras son los límites que elegí con los datos de diseño."
 
 *[SI: es un árbol de decisión pequeño; los umbrales son los cortes. El detector es un agente reactivo simple.]*
 
-### 7. Resultados (1 min)
+### 7. El detector en vivo (35 s, hablando sobre el video)
+
+"Este es el detector funcionando en mi teléfono. Quieto en la mesa dice **nadie**. Ahora lo toco: cada raya naranja es un toque, y en ese mismo instante sube el movimiento. Dice **persona**, por la primera pregunta. Quito las manos y vuelve a nadie. Y si solo lo sostengo, sin tocarlo, se mueve lento, como una mano: persona, por la tercera pregunta."
+
+### 8. Resultados (1 min)
 
 "Con las 35 grabaciones nuevas, que no usé para diseñar: **acertó en 32 de 35.**
 
@@ -100,7 +115,7 @@ Los tres errores fueron con el otro celular vibrando: a veces el teléfono veía
 
 *[SI: matriz de confusión; 20/20 es la sensibilidad y 12/15 la especificidad]*
 
-### 8. ¿Es casualidad? (1 min)
+### 9. ¿Es casualidad? (1 min)
 
 "Falta saber si el golpe y el toque van juntos de verdad. Para eso uso la información mutua, que es del curso: mide cuánto ayuda mirar el acelerómetro para adivinar si hubo un toque.
 
@@ -108,13 +123,13 @@ En la mesa, mirar el acelerómetro **quita el 52 % de la duda** sobre el toque. 
 
 *[SI: la información mutua es la ganancia de información de los árboles. Si la profesora pregunta cómo se calcula, piensa en el árbol: entropía del padre menos el promedio ponderado de los hijos.]*
 
-### 9. Límites y conclusión (50 s)
+### 10. Límites y conclusión (50 s)
 
 "También tiene límites. Una máquina lenta, como una lavadora o la réplica de un sismo, parecería una persona. Un toque muy suave en la mesa casi no sacude el teléfono. Una persona inmóvil no se detecta. Y solo probé un teléfono.
 
 Conclusión: **dos sensores juntos dicen más que cada uno por separado**, y con cuatro reglas sencillas el teléfono reconoció a la persona en todas las pruebas en que estaba."
 
-### 10. Gracias (5 s)
+### 11. Gracias (5 s)
 
 "Muchas gracias. ¿Preguntas?"
 
