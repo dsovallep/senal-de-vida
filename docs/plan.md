@@ -1,6 +1,6 @@
 # Plan y estado del proyecto
 
-Última actualización: 2026-12-14 (artículo completo, diapositivas y guion). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
+Última actualización: 2026-12-15 (interfaz nueva de la app). Entrega: **miércoles 16 de diciembre**, antes de la clase (ver abajo).
 
 **Actualización del 8 de diciembre (correo de la profesora):** David sustenta el **16 de diciembre**. El artículo (plantilla IEEE que ella anexó) y la presentación se suben a Moodle **antes del inicio de esa clase**; no se reciben por correo. Sustentación de **10 minutos máximo**, sin prórroga, más 5 de preguntas. Notas: propuesta 10 %, artículo 30 %, sustentación 60 %. El 9 de diciembre David tiene parcial de otra materia.
 
@@ -54,6 +54,7 @@ Reinstalar la app con `adb install -r` conserva las grabaciones del teléfono. N
 - **10 de diciembre:** artículo empezado en `docs/articulo/articulo.md` (texto simple; se pasa a la plantilla IEEE el 13). David pidió que sea muy sencillo: lo tiene que entender y defender línea por línea. Se escribe por secciones y cada una se explica antes de seguir. Borrador: introducción y objetivos.
 - **14 de diciembre (2):** David tiene poco tiempo y decidió que Claude escriba el resto. Artículo completo (5 páginas en la plantilla IEEE). Diapositivas en Canva (10, con dos gráficas reales). Guion de unos 9 minutos y banco de 30 preguntas. Clase el 16 a las 4 p. m.
 - **14 de diciembre:** marco teórico (sección III) escrito en lenguaje simple, con las tres correcciones a la propuesta y el intervalo de Wilson. Mathie et al. ya no se cita. Falta que David lo revise.
+- **15 de diciembre:** interfaz nueva de la app, solo en `android/.../ui`: respuesta grande PERSONA / NADIE, las 4 preguntas como tarjetas y mini gráfica en vivo con los toques. Mismos colores que las gráficas: azul = persona y movimiento, naranja = nadie y toque. El detector, los umbrales y la captura no se tocaron; la gráfica tiene su propio lector del acelerómetro (`MotionTrace`) y el detector sigue a 198,8 Hz. 23 pruebas JUnit (5 nuevas) y 34 de pytest pasan. Capturas en `docs/figuras/app/`.
 - Propuesta: sin comentarios de la profesora hasta el 24 de noviembre.
 
 ## Decisiones

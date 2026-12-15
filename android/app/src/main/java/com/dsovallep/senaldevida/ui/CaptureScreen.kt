@@ -1,12 +1,14 @@
 package com.dsovallep.senaldevida.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -27,7 +30,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,8 +40,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,8 +67,8 @@ fun CaptureScreen(controller: CaptureController, live: LiveDetector) {
     var scenario by remember { mutableStateOf(Scenario.QUIET_TABLE) }
     val scope = rememberCoroutineScope()
 
-    MaterialTheme(colorScheme = darkColorScheme()) {
-        Surface(Modifier.fillMaxSize()) {
+    AppTheme {
+        Surface(Modifier.fillMaxSize().background(Palette.Background), color = Color.Transparent, contentColor = Color.White) {
             val state = controller.state
             // An accidental back gesture (a pocket can make one) must not end a trial.
             BackHandler(enabled = state !is CaptureState.Idle) {}
@@ -107,24 +115,73 @@ private fun Setup(
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Señal de vida", style = MaterialTheme.typography.headlineSmall)
-        Button(onClick = onLive, modifier = Modifier.fillMaxWidth()) { Text("Detector en vivo") }
-        Text("Grabar una prueba", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Phase.entries.forEach { p ->
-                FilterChip(selected = p == phase, onClick = { onPhase(p) }, label = { Text(p.label) })
+        Title()
+        LiveButton(onLive)
+        Column(
+            Modifier.fillMaxWidth().background(Palette.Card, RoundedCornerShape(20.dp)).padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text("Grabar una prueba", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Phase.entries.forEach { p ->
+                    FilterChip(selected = p == phase, onClick = { onPhase(p) }, label = { Text(p.label) })
+                }
+            }
+            Scenario.entries.forEach { s ->
+                Choice(s.label, s == scenario, tag = { PersonTag(s.manipulated) }) { onScenario(s) }
+            }
+            OutlinedButton(onClick = onStart, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                Text("Grabar «${scenario.label}», repetición $rep", color = Color.White, textAlign = TextAlign.Center)
             }
         }
-        Scenario.entries.forEach { s ->
-            Choice(s.label + if (s.manipulated) " (sí)" else " (no)", s == scenario) { onScenario(s) }
-        }
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-            Text("Grabar «${scenario.label}», repetición $rep")
-        }
-        if (message.isNotEmpty()) Text(message, style = MaterialTheme.typography.bodyMedium)
+        if (message.isNotEmpty()) Text(message, color = Palette.Muted, style = MaterialTheme.typography.bodyMedium)
     }
+}
+
+@Composable
+private fun Title() {
+    Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Canvas(Modifier.size(width = 200.dp, height = 56.dp)) {
+            // A calm line with one knock in it: what a touch looks like to the accelerometer.
+            val points = listOf(0f to .5f, .36f to .5f, .42f to .3f, .47f to .95f, .54f to .02f, .6f to .68f, .65f to .5f, 1f to .5f)
+            val pulse = Path()
+            points.forEachIndexed { i, (x, y) ->
+                if (i == 0) pulse.moveTo(x * size.width, y * size.height) else pulse.lineTo(x * size.width, y * size.height)
+            }
+            val fade = Brush.horizontalGradient(listOf(Color.Transparent, Palette.Orange, Palette.Orange, Color.Transparent))
+            drawPath(pulse, fade, style = Stroke(4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+        Text("Señal de vida", fontSize = 38.sp, fontWeight = FontWeight.Black)
+        Text("¿Hay alguien usando este teléfono?", color = Palette.Muted, fontSize = 17.sp)
+    }
+}
+
+@Composable
+private fun LiveButton(onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 18.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("Detector en vivo", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text("Una respuesta cada 2 segundos", fontSize = 15.sp)
+        }
+        Text("›", fontSize = 36.sp)
+    }
+}
+
+/** Says whether a scenario has a person in it, with the color that means that everywhere. */
+@Composable
+private fun PersonTag(human: Boolean) {
+    Text(
+        if (human) "persona" else "nadie",
+        Modifier.background(Palette.answerDark(human), CircleShape).padding(horizontal = 10.dp, vertical = 2.dp),
+        color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+    )
 }
 
 /** Keeps the current scenario in sight, so a wrong choice is noticed in time. */
@@ -134,7 +191,7 @@ private fun WithBanner(phase: Phase, scenario: Scenario, content: @Composable ()
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(if (scenario.manipulated) Color(0xFF1B5E20) else Color(0xFF8C3A00))
+                .background(Palette.answerDark(scenario.manipulated))
                 .padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -185,13 +242,14 @@ private fun ReviewForm(summary: String, error: String, onConfirm: (Verdict) -> U
 }
 
 @Composable
-private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
+private fun Choice(label: String, selected: Boolean, tag: @Composable () -> Unit = {}, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().selectable(selected = selected, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(8.dp))
-        Text(label)
+        Text(label, Modifier.weight(1f))
+        tag()
     }
 }
 
