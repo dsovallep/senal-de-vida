@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 import rules  # noqa: E402
 import signals as s  # noqa: E402
 from design import CORRECTIONS, NOTES  # noqa: E402
-from trials import usable_trials  # noqa: E402
+from trials import timing_report, usable_trials  # noqa: E402
 
 OUT = Path(__file__).parent / "fig"
 NAVY, BLUE, ORANGE, GREY = "#04204b", "#2a80e2", "#e86a12", "#5b6b85"
@@ -37,7 +37,7 @@ def of(trials, scenario):
 
 
 def touch(trials):
-    """Every touch on the table lined up at 0 ms: the knock is there every time."""
+    """Every touch on the table lined up at 0 ms: the jump is there every time."""
     lags = np.arange(-0.4, 0.4001, 0.005)
     rows = np.vstack([s.around_touches(tr.acc["t"].to_numpy(), s.movement(s.axes(tr)),
                                        s.touch_times(tr), lags) for tr in of(trials, "mesa_toques")])
@@ -81,10 +81,17 @@ def measures(trials):
         ax.set_ylim(-25, 19)
 
     def speed(ax):
+        """Left: the movement. Right: the towers that Fourier makes with it (up to 90 Hz)."""
         for scenario, color, shift in (("mano_sin_toques", ORANGE, 0), ("vibra_parlante", BLUE, -3.2)):
             t, a, _ = piece(scenario, 10, 0.6)
             wave = strongest(a)
             ax.plot(t, wave / np.abs(wave).max() + shift, color=color, lw=2.5)
+            fs = timing_report(of(trials, scenario)[0])["mean_hz"]
+            freqs, p = s.spectrum(s.windows(piece(scenario, 10, 2.1)[1], fs), fs)
+            shown = (freqs >= s.MIN_HZ) & (freqs <= 90)
+            ax.bar(0.72 + freqs[shown] / 90 * 0.38, 1.9 * p[0][shown] / p[0][shown].max(), 0.009,
+                   bottom=shift - 0.95, color=color)
+            ax.plot([0.72, 1.1], [shift - 0.95] * 2, color=GREY, lw=1.5)
         ax.text(0, 1.3, "una mano: lento", color=ORANGE, weight="bold")
         ax.text(0, -1.95, "un parlante: rápido", color=BLUE, weight="bold")
         ax.set_ylim(-4.4, 2)
@@ -98,7 +105,7 @@ def measures(trials):
         ax.axvline(0, color=ORANGE, lw=3)
         ax.plot(t[near] - x, m[near], color=BLUE, lw=2.5)
         ax.text(-0.6, m[near].max() * 0.2, "la calma", color=BLUE, weight="bold")
-        ax.text(0.03, m[near].max() * 0.9, "el golpe", color=ORANGE, weight="bold")
+        ax.text(0.03, m[near].max() * 0.9, "la sacudida", color=ORANGE, weight="bold")
 
     panel("fuerza", force)
     panel("rapidez", speed)

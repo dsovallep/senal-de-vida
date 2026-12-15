@@ -64,8 +64,9 @@ async function main() {
 
   // 1. Cover
   s = slide("PORTADA", "Detección de sobrevivientes");
-  text(s, "¿Hay alguien usando este teléfono?", { x: M, y: 3.95, w: 7.6, h: 0.6, fontSize: 26, color: "FF9A52", bold: true });
-  text(s, "David Sneider Ovalle Pineda\nTeoría de la Información · Universidad Nacional de Colombia\n16 de diciembre de 2026", { x: M, y: 5.4, w: 7.6, h: 1.2, fontSize: 16, color: ICE });
+  text(s, [{ text: "Aplicación: ", options: { color: ICE } }, { text: "Señal de vida", options: { color: WHITE, bold: true } }], { x: M, y: 3.9, w: 7.6, h: 0.55, fontSize: 26 });
+  text(s, "¿Hay alguna persona manipulando el teléfono?", { x: M, y: 4.55, w: 8.2, h: 0.55, fontSize: 24, color: "FF9A52", bold: true });
+  text(s, "David Sneider Ovalle Pineda\nTeoría de la Información · Universidad Nacional de Colombia\n16 de diciembre de 2026", { x: M, y: 5.65, w: 7.6, h: 1.2, fontSize: 16, color: ICE });
   image(s, "app_persona_mano", 9.25, 0.45, 3.27, PHONE, "La app diciendo PERSONA");
 
   // 2. The problem
@@ -73,7 +74,7 @@ async function main() {
   const steps = [
     [fa.FaHouseDamage, BLUE, "Hay escombros", "No se puede ver quién está debajo"],
     [fa.FaMobileAlt, BLUE, "Hay un teléfono", "Casi todos llevamos uno encima"],
-    [fa.FaHandPointer, ORANGE, "Alguien lo usa", "Entonces hay una persona con vida"],
+    [fa.FaHandPointer, ORANGE, "Alguien lo manipula", "Muy probablemente, una persona con vida"],
   ];
   for (const [i, [Icon, color, head, body]] of steps.entries()) {
     const x = M + i * 4.12;
@@ -82,13 +83,13 @@ async function main() {
     text(s, head, { x: x + 0.2, y: 3.6, w: 3.48, h: 0.5, fontSize: 24, bold: true, align: "center" });
     text(s, body, { x: x + 0.3, y: 4.15, w: 3.28, h: 0.8, fontSize: 17, color: GREY, align: "center" });
   }
-  text(s, "¿Puede el teléfono saberlo solo con sus sensores?", { x: M, y: 5.65, w: W - 2 * M, h: 0.8, fontSize: 28, bold: true, color: ORANGE, align: "center", valign: "middle" });
+  text(s, "Buscamos que el mismo teléfono nos lo indique", { x: M, y: 5.65, w: W - 2 * M, h: 0.8, fontSize: 28, bold: true, color: ORANGE, align: "center", valign: "middle" });
 
   // 3. The idea
   s = slide("CLARA", "La idea: un toque real sacude el teléfono");
   const sensors = [
-    [fa.FaHandPointer, ORANGE, "La pantalla", "Sabe cuándo la tocan, pero el agua o un escombro la engañan"],
-    [fa.FaArrowsAlt, BLUE, "El acelerómetro", "Siente el movimiento, pero no sabe si es una mano o una máquina"],
+    [fa.FaHandPointer, ORANGE, "La pantalla", "Siente los toques, pero el agua o un escombro la engañan"],
+    [fa.FaArrowsAlt, BLUE, "El acelerómetro", "Siente las sacudidas, pero no sabe si es una mano o una máquina"],
   ];
   for (const [i, [Icon, color, head, body]] of sensors.entries()) {
     const y = 1.75 + i * 1.65;
@@ -97,12 +98,12 @@ async function main() {
     text(s, body, { x: M + 1.15, y: y + 0.42, w: 3.6, h: 1.0, fontSize: 16, color: GREY });
   }
   card(s, M, 5.15, 4.75, 1.45, ORANGE);
-  text(s, "Si los dos dicen lo mismo al mismo tiempo, es muy difícil que sea casualidad", { x: M + 0.25, y: 5.15, w: 4.25, h: 1.45, fontSize: 20, bold: true, color: WHITE, valign: "middle" });
+  text(s, "Si los dos avisan al mismo tiempo, es muy difícil que sea casualidad", { x: M + 0.25, y: 5.15, w: 4.25, h: 1.45, fontSize: 20, bold: true, color: WHITE, valign: "middle" });
   image(s, "toque", 5.75, 1.7, 6.95, 5 / 8.6, "Movimiento alrededor del instante del toque: sube justo en el toque");
   text(s, "90 toques reales en la mesa: la línea es el toque típico y la franja, la mitad del centro", { x: 5.75, y: 5.95, w: 6.95, h: 0.6, fontSize: 14, color: GREY, align: "center" });
 
   // 4. How it was tested
-  s = slide("CLARA", "Cómo lo probé: 7 situaciones, 70 grabaciones");
+  s = slide("CLARA", "Cómo probé la idea: 70 grabaciones");
   const groups = [
     [ORANGE, "Con persona", M, [[fa.FaHandPointer, "En la mano, tocando"], [fa.FaHandHolding, "En la mano, sin tocar"], [fa.FaHandPointDown, "En la mesa, tocando"], [fa.FaWalking, "En el bolsillo, caminando"]]],
     [BLUE, "Sin persona", 4.95, [[fa.FaBed, "Quieto en la mesa"], [fa.FaMobileAlt, "Junto a un celular que vibra"], [fa.FaVolumeUp, "Sobre un parlante"]]],
@@ -123,12 +124,12 @@ async function main() {
     text(s, body, { x: 9.55, y: y + 1.35, w: 3.0, h: 0.7, fontSize: 16, color: ICE });
   }
 
-  // 5. What the phone measures
-  s = slide("CLARA", "Cada 2 segundos, el teléfono mide 3 cosas");
+  // 5. What is measured
+  s = slide("CLARA", "Cada 2 segundos se miden 3 cosas");
   const measures = [
     ["fuerza", "1. La fuerza", "¿Qué tan fuerte se mueve?", "Potencia"],
-    ["rapidez", "2. La rapidez", "¿Qué tan rápido se repite?", "Frecuencia (Fourier)"],
-    ["golpe", "3. El golpe del toque", "¿Saltó justo al tocarlo?", "Pico contra la calma de antes"],
+    ["rapidez", "2. La rapidez", "¿Qué tan rápido se repite?", "Frecuencia: la torre más alta"],
+    ["golpe", "3. La sacudida", "¿Saltó justo al tocarlo?", "Comparada con la calma"],
   ];
   measures.forEach(([fig, head, question, name], i) => {
     const x = M + i * 4.12;
@@ -142,21 +143,22 @@ async function main() {
 
   // 6. The rules
   s = slide("CLARA", "4 preguntas: la primera que diga sí, decide");
-  const rules = [["¿Hubo un toque con golpe?", true], ["¿Está casi quieto?", false], ["¿Se mueve lento?", true], ["¿Vibra rápido?", false]];
-  rules.forEach(([question, human], i) => {
+  const rules = [["¿Toque con sacudida?", true, "Sacudida: 5,8 veces la calma o más"], ["¿Está casi quieto?", false, "Fuerza: menos de 0,0065"], ["¿Se mueve lento?", true, "Rapidez: menos de 36 por segundo"], ["¿Vibra rápido?", false, "Rapidez: 36 por segundo o más"]];
+  rules.forEach(([question, human, limit], i) => {
     const y = 1.75 + i * 1.23;
-    card(s, M, y, 5.3, 1.08);
+    card(s, M, y, 5.85, 1.08);
     circle(s, M + 0.2, y + 0.24, 0.6, NAVY);
     text(s, String(i + 1), { x: M + 0.2, y: y + 0.24, w: 0.6, h: 0.6, fontSize: 20, bold: true, color: WHITE, align: "center", valign: "middle" });
-    text(s, question, { x: M + 1.0, y, w: 2.55, h: 1.08, fontSize: 18, bold: true, valign: "middle" });
-    card(s, M + 3.65, y + 0.27, 1.45, 0.54, human ? ORANGE : BLUE, 0.27);
-    text(s, human ? "PERSONA" : "NADIE", { x: M + 3.65, y: y + 0.27, w: 1.45, h: 0.54, fontSize: 14, bold: true, color: WHITE, align: "center", valign: "middle" });
+    text(s, question, { x: M + 1.0, y: y + 0.17, w: 3.3, h: 0.4, fontSize: 16, bold: true, valign: "middle" });
+    text(s, limit, { x: M + 1.0, y: y + 0.57, w: 3.3, h: 0.35, fontSize: 14, color: GREY, valign: "middle" });
+    card(s, M + 4.3, y + 0.27, 1.45, 0.54, human ? ORANGE : BLUE, 0.27);
+    text(s, human ? "PERSONA" : "NADIE", { x: M + 4.3, y: y + 0.27, w: 1.45, h: 0.54, fontSize: 14, bold: true, color: WHITE, align: "center", valign: "middle" });
   });
-  image(s, "mapa", 6.2, 1.65, 6.6, 6 / 8.2, "Mapa de fuerza y rapidez con los límites de las reglas");
+  image(s, "mapa", 6.65, 1.85, 6.2, 6 / 8.2, "Mapa de fuerza y rapidez con los límites de las reglas");
 
   // 7. The detector live (the video goes here)
   s = slide("OSCURA", "El detector en vivo");
-  const answers = [["app_nadie", "Quieto en la mesa", "Nadie: casi no se mueve", "6DB1FF"], ["app_persona_toque", "Lo toco", "Persona: toque y golpe coinciden", "FF9A52"], ["app_persona_mano", "Lo sostengo sin tocar", "Persona: se mueve lento", "FF9A52"]];
+  const answers = [["app_nadie", "Quieto en la mesa", "Nadie: casi no se mueve", "6DB1FF"], ["app_persona_toque", "Lo toco", "Persona: toque y sacudida coinciden", "FF9A52"], ["app_persona_mano", "Lo sostengo sin tocar", "Persona: se mueve lento", "FF9A52"]];
   answers.forEach(([shot, head, body, color], i) => {
     const x = M + i * 4.12;
     image(s, shot, x + 0.75, 1.4, 2.38, PHONE, "Captura de la app. " + body);
@@ -187,18 +189,25 @@ async function main() {
     text(s, small, { x: 8.6, y: y + 1.3, w: 3.9, h: 0.75, fontSize: 18, bold: true, color: WHITE });
   });
 
-  // 9. Mutual information (docs/resultados-eval.md)
-  s = slide("CLARA", "¿Es casualidad? No: el golpe delata al toque");
-  text(s, "¿Cuánta duda sobre el toque se quita al mirar el acelerómetro?", { x: M, y: 1.45, w: W - 2 * M, h: 0.5, fontSize: 20, color: GREY });
-  [["En la mesa", 52, "52 %", ORANGE], ["En la mano", 24, "24 %", ORANGE], ["Toques al azar", 2, "2 % o menos", "8FA3C0"]].forEach(([label, value, shown, color], i) => {
-    const y = 2.4 + i * 1.15, full = 7.6;
-    text(s, label, { x: M, y, w: 2.5, h: 0.8, fontSize: 22, bold: true, valign: "middle" });
-    s.addShape(pres.ShapeType.rect, { x: 3.2, y, w: full, h: 0.8, fill: { color: MIST }, line: { color: MIST, width: 0 } });
-    s.addShape(pres.ShapeType.rect, { x: 3.2, y, w: full * value / 100, h: 0.8, fill: { color }, line: { color, width: 0 } });
-    text(s, shown, { x: 11.0, y, w: 1.9, h: 0.8, fontSize: i < 2 ? 32 : 18, bold: true, color: i < 2 ? ORANGE : GREY, valign: "middle" });
+  // 9. Is it luck? Counts from analysis/steps_data.py, percentages from docs/resultados-eval.md
+  s = slide("CLARA", "¿Es casualidad? No: 81 contra 15");
+  text(s, "De 95 toques en la mesa, ¿cuántos vinieron con su sacudida?", { x: M, y: 1.4, w: W - 2 * M, h: 0.45, fontSize: 20, color: GREY });
+  [["Lo real", "", 81, ORANGE], ["Por suerte, lo normal", "toques corridos al azar", 15, "8FA3C0"], ["Por suerte, lo máximo", "en 1000 intentos", 29, "8FA3C0"]].forEach(([label, detail, value, color], i) => {
+    const y = 2.1 + i * 0.92, x = 4.2, full = 7.4;
+    text(s, label, { x: M, y: detail ? y : y + 0.16, w: 3.5, h: 0.38, fontSize: 20, bold: true, valign: "middle" });
+    if (detail) text(s, detail, { x: M, y: y + 0.38, w: 3.5, h: 0.3, fontSize: 14, color: GREY, valign: "middle" });
+    s.addShape(pres.ShapeType.rect, { x, y, w: full, h: 0.7, fill: { color: MIST }, line: { color: MIST, width: 0 } });
+    s.addShape(pres.ShapeType.rect, { x, y, w: full * value / 95, h: 0.7, fill: { color }, line: { color, width: 0 } });
+    text(s, String(value), { x: 11.8, y, w: 0.95, h: 0.7, fontSize: 32, bold: true, color: i ? GREY : ORANGE, valign: "middle" });
   });
-  card(s, M, 5.95, W - 2 * M, 0.8, NAVY);
-  text(s, [{ text: "Información mutua: ", options: { bold: true, color: "FF9A52" } }, { text: "I(T;A) = H(T) − H(T|A), mostrada como parte de H(T)", options: { color: WHITE } }], { x: M + 0.3, y: 5.95, w: W - 2 * M - 0.6, h: 0.8, fontSize: 19, valign: "middle" });
+  card(s, M, 5.05, W - 2 * M, 1.7, NAVY);
+  text(s, "¿Cuánta duda sobre el toque quita mirar el acelerómetro?", { x: M + 0.35, y: 5.2, w: 4.3, h: 0.75, fontSize: 18, bold: true, color: WHITE, valign: "middle" });
+  text(s, "Información mutua: I(T;A) / H(T)", { x: M + 0.35, y: 6.05, w: 4.3, h: 0.45, fontSize: 16, color: "FF9A52", valign: "middle" });
+  [["52 %", "en la mesa"], ["24 %", "en la mano"], ["2 % o menos", "con toques al azar"]].forEach(([big, small], i) => {
+    const x = 5.6 + i * 2.2, w = i < 2 ? 2.0 : 2.6;
+    text(s, big, { x, y: 5.3, w, h: 0.75, fontSize: i < 2 ? 40 : 26, bold: true, color: i < 2 ? "FF9A52" : ICE, valign: "middle" });
+    text(s, small, { x, y: 6.1, w, h: 0.4, fontSize: 16, color: WHITE, valign: "middle" });
+  });
 
   // 10. Limits and conclusion
   s = slide("CLARA", "Límites y conclusión");

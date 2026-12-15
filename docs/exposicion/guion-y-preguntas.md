@@ -9,6 +9,13 @@ Miércoles 16 de diciembre, 4:00 p. m. 10 minutos máximo (sin prórroga) y 5 de
 3. Ensaya 3 veces en voz alta con cronómetro. No memorices palabra por palabra: di la idea con tus palabras. Las frases en **negrita** sí conviene decirlas tal cual.
 4. Estudia el banco de preguntas: primero las de la profesora marcadas con ★.
 
+## Dos palabras que no son lo mismo
+
+- **Toque**: lo que siente la pantalla.
+- **Sacudida**: lo que siente el acelerómetro, el brinquito del teléfono. En el artículo y en la app se llama "golpe": es lo mismo. Si alguien pregunta: "golpe y sacudida son la misma cosa, el salto que mide el acelerómetro".
+
+Para entender cada parte con juegos y tus datos reales: `docs/explicacion/paso-a-paso.html`.
+
 ## Las 6 ideas clave
 
 | # | Idea | Frase para recordarla |
@@ -16,7 +23,7 @@ Miércoles 16 de diciembre, 4:00 p. m. 10 minutos máximo (sin prórroga) y 5 de
 | 1 | Un toque sacude el teléfono | "Los dos sensores dicen lo mismo al mismo tiempo." |
 | 2 | Fuerte y rápido | "Potencia es qué tan fuerte; frecuencia, qué tan rápido." |
 | 3 | Mano lenta, máquina rápida | "Por eso la frecuencia separa a la persona de la máquina." |
-| 4 | Comparar contra la suerte | "Corrí los toques al azar 1000 veces: lo real le gana al azar." |
+| 4 | Comparar contra la suerte | "De 95 toques, 81 vinieron con sacudida; al azar serían unos 15." |
 | 5 | Información mutua | "Cuánto ayuda el acelerómetro a adivinar el toque, en porcentaje." |
 | 6 | Diseño separado del examen | "Elegí las reglas con unas grabaciones y las probé con otras." |
 
@@ -27,7 +34,7 @@ Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro no
 | En el proyecto | En Sistemas Inteligentes | Por qué es lo mismo |
 |---|---|---|
 | Entropía H(T) | Entropía de los árboles | La misma fórmula con log₂. 50/50 da 1 bit y un montón puro da 0. Mis toques son raros, por eso H(T) = 0,56 y no 1. |
-| Información mutua I(T;A) = H(T) − H(T\|A) | **Ganancia de información** de un árbol | Es la misma cuenta: la entropía del padre menos el promedio *ponderado* de los hijos. Aquí el "padre" es "¿hubo toque?" y la pregunta que divide es "¿hubo golpe?". |
+| Información mutua I(T;A) = H(T) − H(T\|A) | **Ganancia de información** de un árbol | Es la misma cuenta: la entropía del padre menos el promedio *ponderado* de los hijos. Aquí el "padre" es "¿hubo toque?" y la pregunta que divide es "¿hubo sacudida?". |
 | Las 4 reglas en orden | Un **árbol de decisión** pequeño, hecho a mano | Cada regla es un corte con un umbral (k, p0, f0) y cada hoja dice "persona" o "nadie". |
 | El detector | Un **agente reactivo simple** (S2) | Percibe (acelerómetro y pantalla), aplica reglas condición → acción y no recuerda nada: cada ventana de 2 s se decide sola. |
 | Bajo los escombros | Propiedades del entorno (S2) | *Parcialmente observable*: no ve a la persona, solo lo que hace con el teléfono. Además es *estocástico* y *continuo*. |
@@ -36,7 +43,7 @@ Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro no
 | Sensibilidad, especificidad y la tabla de aciertos | **Matriz de confusión** (S6) | Sensibilidad = de los que sí eran, cuántos atrapé. Especificidad = de los que no eran, cuántos dejé pasar bien. |
 | Exactitud balanceada | La **trampa de la exactitud** y la "droga muy rara" (S6) | Con clases desiguales, decir siempre lo mismo saca buena nota sin mirar nada. |
 | Elegir k para 1 falsa alarma de cada 100 | **Costos y umbral**, ROC (S6) | Subir el umbral da menos falsas alarmas pero deja escapar toques suaves. Es el mismo tira y afloja de la curva ROC. |
-| H(T\|A) y "dado que hubo golpe" | Probabilidad condicional y **Bayes** | La entropía condicional usa P(toque \| golpe), que es la misma "probabilidad sabiendo que" de las maletas. |
+| H(T\|A) y "dado que hubo sacudida" | Probabilidad condicional y **Bayes** | La entropía condicional usa P(toque \| sacudida), que es la misma "probabilidad sabiendo que" de las maletas. |
 
 ## Video del detector (36 s)
 
@@ -49,55 +56,57 @@ Varias ideas del proyecto ya las estudiaste en Sistemas Inteligentes con otro no
 
 Se graba con el iPhone, en horizontal y sin apoyarlo en la misma mesa. Empezar cuando ya diga NADIE: cada cambio tarda de 2 a 4 segundos.
 
-## Guion (unos 9 minutos y 15 segundos)
+## Guion (unos 9 minutos y 20 segundos)
 
 ### 1. Portada (20 s)
 
-"Buenas tardes. Mi proyecto responde una pregunta: **¿hay alguien usando este teléfono?** Y la idea es que el propio teléfono lo responda con sus sensores."
+"Buenas tardes. Mi proyecto se llama **Detección de sobrevivientes**, y la aplicación que hice se llama **Señal de vida**. El proyecto responde una pregunta: **¿hay alguna persona manipulando el teléfono?**"
 
-### 2. El problema (40 s)
+### 2. El problema (35 s)
 
-"Imaginen un terremoto. Los rescatistas necesitan saber dónde hay personas con vida. Si un teléfono bajo los escombros está siendo usado, es muy probable que haya una persona cerca. Entonces la pregunta es: ¿puede el teléfono saber, solo con sus sensores, que una persona lo está manipulando?"
+"¿Y por qué queremos responder esa pregunta? Porque en casos como un terremoto, los rescatistas necesitan saber dónde hay personas con vida. Si un teléfono bajo los escombros está siendo manipulado, es muy probable que sea una persona la que lo está haciendo.
 
-### 3. La idea (1 min 15 s)
+Entonces, lo que buscamos es que **el mismo teléfono nos indique que una persona lo está manipulando**, solo con sus sensores."
 
-"Usé dos sensores. La pantalla táctil, que sabe cuándo la tocan, y el acelerómetro, que mide cómo se mueve el teléfono.
+### 3. La idea (1 min 5 s)
 
-Cada uno solo tiene un punto débil. La pantalla puede marcar toques falsos, por ejemplo con agua o escombros encima. Y el acelerómetro se mueve igual con una mano que con una máquina que vibra.
+"Usé dos sensores. La pantalla, que siente los **toques**, y el acelerómetro, que siente las **sacudidas**, o sea, cuándo se mueve el teléfono.
 
-Pero hay algo que los une: **un toque real sacude un poquito el teléfono.** En esta gráfica, la línea naranja es el instante del toque y la azul es el movimiento: justo en el toque aparece un golpe. Entonces, si los dos sensores dicen lo mismo al mismo tiempo, es muy difícil que sea casualidad."
+Cada uno solo tiene un punto débil. La pantalla puede marcar toques falsos, por ejemplo con agua encima. Y el acelerómetro se mueve igual con una mano que con una máquina.
 
-### 4. Cómo lo probé (1 min)
+Pero hay algo que los une: **un toque real sacude un poquito el teléfono.** En esta gráfica, la línea naranja es el instante del toque y la azul es el movimiento: justo en el toque aparece la sacudida. Si los dos sensores avisan al mismo tiempo, es muy difícil que sea casualidad."
 
-"Hice una aplicación para Android y la usé en mi Samsung A14. La app graba los dos sensores con el mismo reloj, y el acelerómetro mide casi 200 veces por segundo.
+### 4. Cómo probé la idea (55 s)
+
+"Les cuento cómo probé la idea. Con Señal de vida, en mi Samsung A14, grabé los dos sensores al mismo tiempo. El acelerómetro mide casi 200 veces por segundo.
 
 Grabé siete situaciones: cuatro con persona, como tenerlo en la mano o caminar con él en el bolsillo, y tres sin persona que lo pueden engañar: quieto en la mesa, al lado de otro celular vibrando y encima de un parlante.
 
-En total, 70 grabaciones de 30 segundos. **Con 35 diseñé las reglas y las otras 35 las guardé para el examen final.** Es como estudiar con unos ejercicios y presentar el examen con otros: si uno se evalúa con los mismos ejercicios, siempre le va demasiado bien."
+En total, 70 grabaciones de 30 segundos. **Con 35 diseñé las reglas y las otras 35 las guardé para el examen final.** Es como estudiar con unos ejercicios y presentar el examen con otros."
 
 *[SI: train y test, fuga de datos]*
 
-### 5. Qué mira el teléfono (1 min 15 s)
+### 5. Qué se mide (1 min 25 s)
 
-"El teléfono corta la señal en pedazos de 2 segundos y en cada uno mide tres cosas.
+"Después de grabar las 70 muestras, ¿qué se hizo con ellas? Un programa las dividió en pedazos de 2 segundos, y en cada pedazo midió tres cosas. El detector de la app hace lo mismo en vivo.
 
-Primero, **la fuerza**: qué tan fuerte se mueve. Técnicamente se llama potencia: le quito la gravedad y promedio los cuadrados.
+Primero, **la fuerza**: qué tan fuerte se mueve el teléfono. Se llama potencia. Le quito la gravedad, como cuando uno pone la balanza en cero con el plato encima. Y elevo al cuadrado para que ir a un lado y volver no se cancelen.
 
-Segundo, **la rapidez**: qué tan rápido se repite el movimiento. Para eso uso la transformada de Fourier, que hace con la señal lo que hace el oído con un acorde: separa las notas. Una mano se mueve lento, pocas veces por segundo; un motor vibra rápido, decenas de veces por segundo.
+Segundo, **la rapidez**: qué tan rápido se repite el movimiento. Para eso uso la transformada de Fourier, que es como la máquina que separa monedas: le entra el movimiento revuelto y salen torres, una por cada ritmo. Yo miro la torre más alta. Una mano es lenta; un motor es rápido.
 
-Y tercero, **el golpe del toque**: comparo el pico del movimiento en el toque con la calma de justo antes. Es relativo, porque un grito se nota mucho en una biblioteca y poco en una fiesta."
+Y tercero, **la sacudida del toque**: cuántas veces más grande es que la calma de justo antes. Es como cuando los rescatistas piden silencio: el mismo golpecito se oye con las máquinas apagadas y se pierde con ellas prendidas."
 
-### 6. Las 4 reglas (1 min 15 s)
+### 6. Las 4 reglas (1 min 30 s)
 
-"Con esas tres medidas, el teléfono decide como un portero que hace cuatro preguntas en orden.
+"Con esas medidas, el teléfono decide como un portero que hace cuatro preguntas en orden. La primera que diga sí, decide.
 
-Primera: ¿tocaron el timbre y sonó el golpe en la puerta? O sea, ¿hubo un toque con golpe? Entonces hay una persona, confirmada por los dos sensores.
+Una: ¿hubo un toque con sacudida, de al menos 5,8 veces la calma? Hay una persona, y lo confirman los dos sensores.
 
-Si no: ¿la casa está en silencio? Si el teléfono está quieto, no hay nadie.
+Dos: ¿la fuerza es casi cero? Está quieto: no hay nadie.
 
-Si hay movimiento: ¿es lento, como pasos? Persona. ¿Es rápido, como una lavadora? Nadie.
+Tres: ¿se mueve lento, a menos de 36 veces por segundo? Es una persona. Y cuatro: ¿más rápido que eso? Es una máquina: nadie.
 
-En el mapa cada punto es un pedazo de 2 segundos: lo naranja tiene persona y lo azul no, igual que en la app. Las líneas negras son los límites que elegí con los datos de diseño."
+¿De dónde salieron esos límites? De las grabaciones de diseño. **El 5,8 es una sacudida que, sin toque, solo aparece 1 de cada 100 veces por suerte.** Los otros dos son como una cerca entre dos rebaños: la puse en la mitad del espacio vacío. En el mapa, lo naranja tiene persona, lo azul no, y las líneas negras son esas cercas."
 
 *[SI: es un árbol de decisión pequeño; los umbrales son los cortes. El detector es un agente reactivo simple.]*
 
@@ -105,7 +114,7 @@ En el mapa cada punto es un pedazo de 2 segundos: lo naranja tiene persona y lo 
 
 "Este es el detector funcionando en mi teléfono. Quieto en la mesa dice **nadie**. Ahora lo toco: cada raya naranja es un toque, y en ese mismo instante sube el movimiento. Dice **persona**, por la primera pregunta. Quito las manos y vuelve a nadie. Y si solo lo sostengo, sin tocarlo, se mueve lento, como una mano: persona, por la tercera pregunta."
 
-### 8. Resultados (1 min)
+### 8. Resultados (45 s)
 
 "Con las 35 grabaciones nuevas, que no usé para diseñar: **acertó en 32 de 35.**
 
@@ -115,15 +124,17 @@ Los tres errores fueron con el otro celular vibrando: a veces el teléfono veía
 
 *[SI: matriz de confusión; 20/20 es la sensibilidad y 12/15 la especificidad]*
 
-### 9. ¿Es casualidad? (1 min)
+### 9. ¿Es casualidad? (1 min 20 s)
 
-"Falta saber si el golpe y el toque van juntos de verdad. Para eso uso la información mutua, que es del curso: mide cuánto ayuda mirar el acelerómetro para adivinar si hubo un toque.
+"Falta una duda: ¿el toque y la sacudida van juntos de verdad, o coincidieron por suerte?
 
-En la mesa, mirar el acelerómetro **quita el 52 % de la duda** sobre el toque. En la mano, el 24 %, porque la mano siempre se mueve un poco. Y si pongo los toques en momentos al azar, solo el 2 %. **Lo real le gana claramente al azar.**"
+Para saberlo los conté. **De 95 toques en la mesa, 81 vinieron con su sacudida.** Después hice trampa a propósito: corrí los toques a otros momentos, al azar, y volví a contar. Lo normal fue que coincidieran solo 15. Lo repetí 1000 veces y **nunca pasó de 29**. Si lo real fuera suerte, también daría cerca de 15. Dio 81, entonces no es casualidad.
+
+Con la información mutua, que es del curso, eso se vuelve un solo número: cuánta duda sobre el toque me quita mirar el acelerómetro. En la mesa quita **el 52 %**. En la mano, el 24 %, porque la mano siempre se mueve un poco. Y con los toques al azar, 2 % o menos."
 
 *[SI: la información mutua es la ganancia de información de los árboles. Si la profesora pregunta cómo se calcula, piensa en el árbol: entropía del padre menos el promedio ponderado de los hijos.]*
 
-### 10. Límites y conclusión (50 s)
+### 10. Límites y conclusión (45 s)
 
 "También tiene límites. Una máquina lenta, como una lavadora o la réplica de un sismo, parecería una persona. Un toque muy suave en la mesa casi no sacude el teléfono. Una persona inmóvil no se detecta. Y solo probé un teléfono.
 
@@ -149,7 +160,7 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
    Lo detecta: caminar mueve el teléfono despacio y con fuerza, y la regla 3 dice "persona". Acertó 5 de 5. [Idea 3]
 
 4. **¿Un perro o un gato que lo pisa?**
-   No lo probé. Si lo pisa en la pantalla habría toque y golpe, así que probablemente diría "persona". Sería una falsa alarma.
+   No lo probé. Si lo pisa en la pantalla habría toque y sacudida, así que probablemente diría "persona". Sería una falsa alarma.
 
 5. **¿Un temblor no lo confundiría?**
    Sí, ese es el límite principal: un sismo mueve el teléfono lento, como una mano, y la regla 3 diría "persona". No lo probé. [Idea 3]
@@ -180,7 +191,7 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
    Cuánta incertidumbre hay sobre algo, en bits. Una moneda tiene 1 bit porque no se puede adivinar. Si casi nunca hay toque, es fácil adivinar "no hubo", y la entropía es menor: unos 0,56 bits en mis datos. [SI: entropía de los árboles]
 
 3. ★ **¿Qué es la información mutua y cómo la calculaste?**
-   Cuánta incertidumbre sobre el toque se quita al mirar el golpe: I(T;A) = H(T) − H(T|A). Corté el tiempo en casillas de 200 ms, en cada una pregunté "¿hubo toque?" y "¿hubo golpe?", y conté una tabla de 2×2. [Idea 5] [SI: es la ganancia de información: H(padre) − promedio ponderado de H(hijos)]
+   Cuánta incertidumbre sobre el toque se quita al mirar la sacudida: I(T;A) = H(T) − H(T|A). Corté el tiempo en casillas de 200 ms, en cada una pregunté "¿hubo toque?" y "¿hubo sacudida?", y conté una tabla de 2×2. [Idea 5] [SI: es la ganancia de información: H(padre) − promedio ponderado de H(hijos)]
 
 4. ★ **¿Por qué la presentas en porcentaje y no en bits?**
    Porque el máximo no es 1 bit, es H(T): no puedo quitar más duda de la que hay. Entonces divido por H(T): 52 % en la mesa, 24 % en la mano. En la propuesta yo había dicho 1 bit, y eso estaba mal; lo corregí. [Idea 5]
@@ -189,16 +200,16 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
    Para saber qué tan rápido se repite el movimiento. Separa la señal en frecuencias y tomo la más fuerte, la frecuencia dominante. La mano se mueve lento y la máquina rápido. [Ideas 2 y 3]
 
 6. ★ **¿Cómo elegiste los umbrales?**
-   k (el golpe): en grabaciones sin toques medí 1500 instantes al azar, y k es el valor que solo 1 de cada 100 supera. p0 y f0 (fuerza y rapidez): probé todas las parejas y elegí la que más acierta con la exactitud balanceada, tomando el centro de la zona buena. Todo con los datos de diseño. [Idea 6] [SI: costos y umbral]
+   k (la sacudida): en grabaciones sin toques medí 1500 instantes al azar, y k es el valor que solo 1 de cada 100 supera. p0 y f0 (fuerza y rapidez): probé todas las parejas y elegí la que más acierta con la exactitud balanceada, tomando el centro de la zona buena. Todo con los datos de diseño. [Idea 6] [SI: costos y umbral]
 
 7. ★ **¿Por qué exactitud balanceada y no el porcentaje de aciertos?**
    Porque hay 4 situaciones con persona y 3 sin. Un detector que siempre dice "persona" acertaría el 57 % sin mirar nada. La balanceada promedia los aciertos con persona y sin persona, y ahí ese detector saca 50 %, igual que una moneda. [SI: la trampa de la exactitud]
 
 8. ★ **¿Qué es el control con toques desplazados?**
-   Muevo todos los toques juntos a un momento equivocado, 1000 veces. Así veo cuánta relación sale por pura suerte. Lo real le ganó al percentil 99 del azar en las 10 grabaciones. [Idea 4]
+   Muevo todos los toques juntos a un momento equivocado, 1000 veces. Así veo cuánta relación sale por pura suerte. En la mesa coincidieron 81 de 95 toques; corridos al azar, lo normal fue 15 y lo máximo 29. En la mano, 77 de 100 contra 26 y 41. Y en la curva de correlación, lo real le ganó al percentil 99 del azar en las 10 grabaciones. [Idea 4]
 
 9. **¿Qué es la correlación y la curva de desfase?**
-   La correlación r mide si dos señales suben juntas (de −1 a 1). La curva corre una señal respecto a la otra y mide r en cada corrimiento. El pico quedó en 0 ms: el golpe ocurre en el mismo instante que el toque. [Idea 1]
+   La correlación r mide si dos señales suben juntas (de −1 a 1). La curva corre una señal respecto a la otra y mide r en cada corrimiento. El pico quedó en 0 ms: la sacudida ocurre en el mismo instante que el toque. [Idea 1]
 
 10. **¿Qué es la potencia?**
     El promedio del cuadrado del movimiento en 2 segundos, después de quitar el promedio de cada eje, que es la gravedad. Se eleva al cuadrado para que moverse a un lado y al otro no se cancele. [Idea 2]
@@ -209,8 +220,8 @@ Cada respuesta: lo que dices (1 o 2 frases) y, entre corchetes, la idea clave qu
 12. **¿Por qué ventanas de 2 segundos?**
     Es un equilibrio: alcanzan para ver varios pasos o varios temblores de la mano, y además dan una respuesta cada 2 segundos. Con 2 s, la Fourier distingue frecuencias de 0,5 en 0,5 Hz.
 
-13. **¿Por qué el golpe se compara con la calma de antes y no con un número fijo?**
-    Porque en la mano el teléfono nunca está quieto, y en la mesa sí. El mismo golpe se nota distinto, como un grito en una biblioteca o en una fiesta. Uso la mediana porque un salto suelto no la cambia.
+13. **¿Por qué la sacudida se compara con la calma de antes y no con un número fijo?**
+    Porque en la mano el teléfono nunca está quieto, y en la mesa sí. La misma sacudida se nota distinto, como un golpecito bajo los escombros con las máquinas apagadas o prendidas. Uso la mediana porque un salto suelto no la cambia.
 
 14. **¿Por qué falló con el iPhone?**
     Su motor vibra a 62,9 Hz, pero cuando vibraba débil el pico más fuerte salía cerca de 9 Hz, en la zona de las manos, y la regla 3 dijo "persona". No lo comprobé; puede ser un alias o la mesa vibrando de otra forma.
