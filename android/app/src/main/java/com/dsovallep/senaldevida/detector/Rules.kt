@@ -12,7 +12,7 @@ data class Thresholds(val k: Double, val p0: Double, val f0: Double) {
 
 /** The four rules, in the order they are asked. The first one that holds decides the window. */
 enum class Rule(val human: Boolean, val reason: String) {
-    R1(true, "Tu toque produjo un golpe: los dos sensores coinciden"),
+    R1(true, "Tu toque produjo una sacudida: los dos sensores coinciden"),
     R2(false, "Casi no se mueve"),
     R3(true, "Se mueve lento, como una mano o un paso"),
     R4(false, "Vibra rápido, como una máquina"),

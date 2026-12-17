@@ -227,7 +227,7 @@ private fun Question(rule: Rule, w: WindowResult?) {
 }
 
 private fun question(rule: Rule) = when (rule) {
-    Rule.R1 -> "¿Hubo un toque con golpe?"
+    Rule.R1 -> "¿Hubo un toque con sacudida?"
     Rule.R2 -> "¿Está casi quieto?"
     Rule.R3 -> "¿Se mueve lento?"
     Rule.R4 -> "¿Vibra rápido?"
@@ -238,11 +238,15 @@ private fun measured(rule: Rule, w: WindowResult): String {
     val th = Thresholds.FROZEN
     return when (rule) {
         Rule.R1 -> if (w.touches == 0) "sin toques" else
-            "${w.touches} ${if (w.touches == 1) "toque" else "toques"} · golpe ${fmt(w.impulse, 1)} (mínimo ${fmt(th.k, 1)})"
+            "${w.touches} ${if (w.touches == 1) "toque" else "toques"} · sacudida ${fmt(w.impulse, 1)} (mínimo ${fmt(th.k, 1)})"
         Rule.R2 -> "potencia ${fmt(w.power, 4)} (límite ${fmt(th.p0, 4)})"
-        Rule.R3, Rule.R4 -> "${fmt(w.freqHz, 1)} Hz (límite ${fmt(th.f0, 0)} Hz)"
+        // Both questions are only asked when question 2 said no, so the power is always p0 or more.
+        Rule.R3 -> "${fmt(w.freqHz, 1)} Hz (menos de ${fmt(th.f0, 0)} Hz)\n${enoughPower(w, th)}"
+        Rule.R4 -> "${fmt(w.freqHz, 1)} Hz (${fmt(th.f0, 0)} Hz o más)\n${enoughPower(w, th)}"
     }
 }
+
+private fun enoughPower(w: WindowResult, th: Thresholds) = "potencia ${fmt(w.power, 4)} (${fmt(th.p0, 4)} o más)"
 
 /** The last 15 windows (30 s) as blocks, and the verdict a whole recording would get. */
 @Composable

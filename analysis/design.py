@@ -77,9 +77,9 @@ def figure_power_frequency(win, th):
                    alpha=0.6, label=LABELS[name])
     ax.axhline(th["p0"], color=INK, lw=1)
     ax.axvline(th["f0"], color=INK, lw=1)
-    ax.text(1.1, th["p0"] * 0.55, "R2: poca potencia → no", color=MUTED, va="top")
-    ax.text(1.1, 40, "R3: potencia y frecuencia baja → sí", color=MUTED)
-    ax.text(th["f0"] + 1, 40, "R4: potencia y frecuencia alta → no", color=MUTED)
+    ax.text(1.1, 0.0019, "R2: poca potencia → nadie", color=MUTED, va="top")
+    ax.text(1.1, 40, "R3: potencia y frecuencia baja → persona", color=MUTED)
+    ax.text(th["f0"] + 1, 40, "R4: potencia y\nfrecuencia alta → nadie", color=MUTED)
     ax.set(xscale="log", yscale="log", xlabel="Frecuencia dominante (Hz)",
            ylabel="Potencia de la ventana (m²/s⁴)", ylim=(1e-3, 100),
            title="Cada punto es una ventana de 2 s (naranja: con persona; azul: sin persona)")
@@ -101,8 +101,8 @@ def figure_impulses(touch_ratios, null, k):
     ax.axvline(k, color=INK, ls="--", lw=1)
     ax.annotate(f"k = {k:.1f}".replace(".", ","), (k, ax.get_ylim()[1] * 0.9), (4, 0),
                 textcoords="offset points")
-    ax.set(xscale="log", xlabel="Golpe: pico en ±100 ms / mediana de los 500 ms previos",
-           ylabel="Fracción de cada grupo", title="El golpe del dedo frente a instantes cualquiera")
+    ax.set(xscale="log", xlabel="Sacudida: pico en ±100 ms / mediana de los 500 ms previos",
+           ylabel="Fracción de cada grupo", title="La sacudida del toque frente a instantes cualquiera")
     ax.legend()
     fig.savefig(OUT / "2_golpe_del_toque.png", dpi=150)
     plt.close(fig)
