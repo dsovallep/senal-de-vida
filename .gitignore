@@ -18,3 +18,14 @@ local.properties
 *.aux
 *.log
 *.out
+# Personal notes and the sources of the documents: they stay on the author's computer
+docs/plan.md
+docs/guia-graficas.md
+docs/exposicion/
+docs/explicacion/
+docs/articulo/*
+!docs/articulo/articulo.pdf
+docs/presentacion/*
+!docs/presentacion/diapositivas.pdf
+analysis/explainer_data.py
+analysis/steps_data.py
